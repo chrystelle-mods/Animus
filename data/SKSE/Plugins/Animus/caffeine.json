@@ -1,0 +1,18 @@
+{
+  "categories": {
+    "caffeine": {
+      "archetype": "fast-onset-slow-fade",
+      "addictionThreshold": 5.0,
+      "hoursToWithdrawal": 48.0,
+      "addiction":  [ { "av": "StaminaRateMult", "max": 50.0 } ],
+      "withdrawal": [ { "av": "Magicka", "max": 30.0 } ],
+      "acute":      { "threshold": 1.0, "windowHours": 2.0, "effect": "Wired" }
+    }
+  },
+  "consumables": {
+    "GrowableCoffee.esp|0x000805": { "category": "caffeine", "potency": 0.35 },
+    "GrowableCoffee.esp|0x000818": { "category": "caffeine", "potency": 0.4 },
+    "GrowableCoffee.esp|0x00081A": { "category": "caffeine", "potency": 0.4 },
+    "GrowableCoffee.esp|0x00081B": { "category": "caffeine", "potency": 0.4 }
+  }
+}

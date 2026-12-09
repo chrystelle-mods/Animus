@@ -9,12 +9,15 @@ namespace SKSE
     class SerializationInterface;
 }
 
-namespace AddictionFramework
+namespace Animus
 {
+    // Advance the game clock by a_hours (via GameHour; the engine carries days passed + the date). Main thread.
+    void AdvanceGameTime(float a_hours);
+
     // One registered blackout OUTCOME (DESIGN §11), loaded from a JSON file a scenario mod drops in
-    // Data/SKSE/Plugins/AddictionFramework/BlackoutOutcomes/. Declarative, Acheron-style: it names a Quest
+    // Data/SKSE/Plugins/Animus/BlackoutOutcomes/. Declarative, Acheron-style: it names a Quest
     // to Start() on a blackout, gated by which addiction categories it applies to, with a player-adjustable
-    // chance (the Menu slider, §Phase D). No hard AF dependency — the scenario ships its own ESP + quest.
+    // chance (the Menu slider, §Phase D). No hard Animus dependency — the scenario ships its own ESP + quest.
     struct BlackoutOutcome
     {
         std::string              name;         // unique key (the "name" field; falls back to the filename)
@@ -61,7 +64,7 @@ namespace AddictionFramework
 
         // A blackout fired for `a_category` (its group-spell FormID). Weighted-select an outcome; for a
         // SCENARIO, start its quest IMMEDIATELY and hand off (the quest owns the entire visual — its own
-        // fade/teleport/wake-up). Only the built-in DEFAULT (no scenario) runs AF's own fade + time-skip.
+        // fade/teleport/wake-up). Only the built-in DEFAULT (no scenario) runs Animus's own fade + time-skip.
         void OnBlackout(std::uint32_t a_category);
 
         // Is it safe to yank the player right now? A blackout can be reached with arbitrary third-party
@@ -98,16 +101,16 @@ namespace AddictionFramework
         BlackoutManager() = default;
 
         // The DEFAULT outcome's fade FSM only. A scenario self-owns its whole visual (its own fade/teleport/
-        // wake-up), so it never touches this — AF just Start()s its quest and is done.
+        // wake-up), so it never touches this — Animus just Start()s its quest and is done.
         enum class FadePhase
         {
             kIdle,
             kFadingOut,  // fading to black; skip time + reveal once fully black
-            kReveal,     // AF's fade-in animating; → Idle
+            kReveal,     // Animus's fade-in animating; → Idle
         };
 
         void  FadeOut();                    // Trigger the fade-to-black-hold imod (~3s fade, then holds)
-        void  Reveal();                     // stop the hold + trigger AF's fade-back-in
+        void  Reveal();                     // stop the hold + trigger Animus's fade-back-in
         void  AdvanceGameHours(float a_h);  // bump Calendar::gameDaysPassed (the default's time-skip)
         const BlackoutOutcome* Select(std::uint32_t a_category) const;  // weighted draw; nullptr = default
 

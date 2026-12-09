@@ -7,6 +7,7 @@
 #include "Hooks.h"
 #include "Papyrus.h"
 #include "PluginAPI.h"
+#include "Settings.h"
 #include "UI.h"
 
 using namespace SKSE;
@@ -17,9 +18,9 @@ namespace {
     void InitializeLogging() {
         auto path = log_directory();
         if (!path) {
-            report_and_fail("AddictionFramework: unable to lookup SKSE logs directory."sv);
+            report_and_fail("Animus: unable to lookup SKSE logs directory."sv);
         }
-        *path /= PluginDeclaration::GetSingleton()->GetName();  // AddictionFramework.log
+        *path /= PluginDeclaration::GetSingleton()->GetName();  // Animus.log
         *path += L".log";
 
         std::shared_ptr<spdlog::logger> log;
@@ -38,30 +39,35 @@ namespace {
 
     // --- SKSE co-save callbacks (forward to the AddictionManager) ---
     void SaveCallback(SKSE::SerializationInterface* a_intfc) {
-        AddictionFramework::AddictionManager::GetSingleton()->Save(a_intfc);
+        Animus::AddictionManager::GetSingleton()->Save(a_intfc);
     }
     void LoadCallback(SKSE::SerializationInterface* a_intfc) {
-        AddictionFramework::AddictionManager::GetSingleton()->Load(a_intfc);
+        Animus::AddictionManager::GetSingleton()->Load(a_intfc);
     }
     void RevertCallback(SKSE::SerializationInterface* a_intfc) {
-        AddictionFramework::AddictionManager::GetSingleton()->Revert();
+        Animus::AddictionManager::GetSingleton()->Revert();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_msg) {
         switch (a_msg->type) {
             case SKSE::MessagingInterface::kPostLoad:
                 // Pure engine-code vtable hook — safe to install here.
-                AddictionFramework::Hooks::Install();
+                Animus::Hooks::Install();
                 // Push the C++ integration interface to any listener (order-independent: consumers
-                // register their "AddictionFramework"-filtered listener in their own SKSEPlugin_Load).
-                AddictionFramework::PluginAPI::BroadcastInterface();
+                // register their "Animus"-filtered listener in their own SKSEPlugin_Load).
+                Animus::PluginAPI::BroadcastInterface();
+                break;
+            case SKSE::MessagingInterface::kPostLoadGame:
+            case SKSE::MessagingInterface::kNewGame:
+                Animus::AddictionManager::GetSingleton()->CureDisabledCategories();
                 break;
             case SKSE::MessagingInterface::kDataLoaded:
-                AddictionFramework::Config::Load();          // parse JSON, register categories, stamp ENIT
-                AddictionFramework::BlackoutManager::GetSingleton()->Init();  // fade imods + scenario registry
-                AddictionFramework::UI::Register();           // SKSE Menu Framework page (no-op if absent)
-                AddictionFramework::CastingSpike::Install();  // recon: log player casts + school
-                logger::info("kDataLoaded reached — AddictionFramework is live.");
+                Animus::Settings::Load();
+                Animus::Config::Load();          // parse JSON, register categories, stamp ENIT
+                Animus::BlackoutManager::GetSingleton()->Init();  // fade imods + scenario registry
+                Animus::UI::Register();           // SKSE Menu Framework page (no-op if absent)
+                Animus::CastingSpike::Install();  // recon: log player casts + school
+                logger::info("kDataLoaded reached — Animus is live.");
                 break;
             default:
                 break;
@@ -72,7 +78,7 @@ namespace {
 extern "C" DLLEXPORT constinit auto SKSEPlugin_Version = []() {
     SKSE::PluginVersionData v;
     v.PluginVersion(REL::Version("0.1.0.0"sv));
-    v.PluginName("AddictionFramework");
+    v.PluginName("Animus");
     v.UsesAddressLibrary();  // one DLL across SE / AE / VR
     v.UsesNoStructs();
     return v;
@@ -80,7 +86,7 @@ extern "C" DLLEXPORT constinit auto SKSEPlugin_Version = []() {
 
 extern "C" DLLEXPORT bool SKSEPlugin_Query(const SKSE::QueryInterface*, SKSE::PluginInfo* a_info) {
     a_info->infoVersion = SKSE::PluginInfo::kVersion;
-    a_info->name = "AddictionFramework";
+    a_info->name = "Animus";
     a_info->version = 0x00010000;  // 0.1.0.0 packed
     return true;
 }
@@ -98,15 +104,15 @@ extern "C" DLLEXPORT bool SKSEPlugin_Load(const LoadInterface* a_skse) {
     }
 
     if (auto* papyrus = SKSE::GetPapyrusInterface()) {
-        papyrus->Register(AddictionFramework::Papyrus::Bind);
+        papyrus->Register(Animus::Papyrus::Bind);
     }
 
     if (auto* serial = SKSE::GetSerializationInterface()) {
-        serial->SetUniqueID(AddictionFramework::AddictionManager::kSerializationID);
+        serial->SetUniqueID(Animus::AddictionManager::kSerializationID);
         serial->SetSaveCallback(SaveCallback);
         serial->SetLoadCallback(LoadCallback);
         serial->SetRevertCallback(RevertCallback);
-        logger::info("AddictionFramework: registered co-save serialization callbacks.");
+        logger::info("Animus: registered co-save serialization callbacks.");
     }
 
     logger::info("{} finished loading.", plugin->GetName());

@@ -1,4 +1,4 @@
-﻿# AddictionFramework build script.
+﻿# Id build script.
 # Drives the build through the VS 2022 (v143 / 14.4x) developer environment — NOT VS 2026 (14.51 is
 # too new for the pinned deps). vcpkg is separately pinned to VS 2022 in cmake/x64-windows-skse.cmake.
 

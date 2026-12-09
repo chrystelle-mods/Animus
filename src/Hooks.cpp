@@ -14,14 +14,14 @@ namespace
         {
             static REL::Relocation<std::uintptr_t> deltaTimeAddr{ REL::VariantID(523660, 410199, 0x30C3A08) };
             const float delta = *reinterpret_cast<float*>(deltaTimeAddr.address());
-            AddictionFramework::AddictionManager::GetSingleton()->Tick(delta);
+            Animus::AddictionManager::GetSingleton()->Tick(delta);
             func();
         }
         static inline REL::Relocation<decltype(thunk)> func;
     };
 }
 
-void AddictionFramework::Hooks::Install()
+void Animus::Hooks::Install()
 {
     SKSE::AllocTrampoline(64);  // FrameUpdateHook's write_call<5>
     auto& trampoline = SKSE::GetTrampoline();
@@ -30,5 +30,5 @@ void AddictionFramework::Hooks::Install()
     FrameUpdateHook::func = trampoline.write_call<5>(
         mainUpdate.address() + REL::VariantOffset(0x748, 0xC26, 0x7EE).offset(), FrameUpdateHook::thunk);
 
-    logger::info("AddictionFramework: hooks installed (per-frame tick).");
+    logger::info("Animus: hooks installed (per-frame tick).");
 }

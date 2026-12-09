@@ -12,11 +12,11 @@ namespace SKSE
     class SerializationInterface;
 }
 
-namespace AddictionFramework
+namespace Animus
 {
-    // One consequence effect (addiction or withdrawal). `spell` is a CONTAINER spell in AddictionFramework
+    // One consequence effect (addiction or withdrawal). `spell` is a CONTAINER spell in Animus
     // .esm holding a pool of blank PVM+Recover+Detrimental effects; `effects` is the list of actor values
-    // (+ per-AV max) that AF stamps onto those blanks at load (Mechanism B). Empty/invalid = no effect
+    // (+ per-AV max) that Animus stamps onto those blanks at load (Mechanism B). Empty/invalid = no effect
     // (the category's level still tracks). Magnitude at runtime = `max * (level/100)` per sub-effect.
     struct EffectDef
     {
@@ -46,24 +46,26 @@ namespace AddictionFramework
         EffectDef addiction;   // active while addicted
         EffectDef withdrawal;  // active while in withdrawal
 
-        // --- data-out (§9): per-category globals AF drives each tick so any CK/OAR/dialogue condition can
+        // --- data-out (§9): per-category globals Animus drives each tick so any CK/OAR/dialogue condition can
         // read state via GetGlobalValue (uniform across every condition context; encodes stage directly).
         // 0 = no global for that channel.
         RE::FormID levelGlobal = 0;  // GlobalFloat  ← current level (0–100)
         RE::FormID stageGlobal = 0;  // GlobalShort  ← current stage (0 clean / 1 satisfied / 2 withdrawal)
         RE::FormID acutePercentGlobal = 0;  // GlobalFloat  ← acute % over threshold (0 = off; 100 = 2× threshold)
+        RE::FormID         tierGlobal = 0;   // Global ← number of tierThresholds the level has reached
+        std::vector<float> tierThresholds;   // ascending level cut-points
 
-        // --- acute status (§7, the acute axis): a visible marker ability AF toggles when the trailing-window
+        // --- acute status (§7, the acute axis): a visible marker ability Animus toggles when the trailing-window
         // potency SUM crosses a threshold. Orthogonal to the level. The config SELECTS which effect to apply
         // by a stable string key (a shared named effect — Drunk/High/Stoned/Wired — or a bring-your-own
-        // spell); the chosen form carries its own name + keywords (AF_Intoxicated on the inebriation set,
-        // AF_AcuteStatus on all). AF is a pure applicator — it only Add/RemoveSpells the effect, never writes
+        // spell); the chosen form carries its own name + keywords (AnimusIntoxicated on the inebriation set,
+        // AnimusAcuteStatus on all). Animus is a pure applicator — it only Add/RemoveSpells the effect, never writes
         // the MGEF, so a modder's override is never clobbered.
         RE::FormID acuteSpell        = 0;      // the selected effect ability (0 = none)
         float      acuteThreshold    = 0.0f;   // cumulative potency within the window that turns it on
         float      acuteWindowHours  = 0.0f;   // trailing game-time window
         bool       acuteEnabled      = false;  // a config supplied a valid acute block + a resolved effect
-        bool       acuteIsIntoxicated = false; // the chosen effect carries AF_Intoxicated (drives IsIntoxicated)
+        bool       acuteIsIntoxicated = false; // the chosen effect carries AnimusIntoxicated (drives IsIntoxicated)
 
         // --- blackout (§11): a higher-threshold tier on the SAME trailing-window potency sum. Unlike the
         // acute latch, this is EDGE-triggered — crossing blackoutThreshold fires ONE blackout per bender
@@ -88,9 +90,9 @@ namespace AddictionFramework
     // +100% decay speed, withdrawal 100 = fully muted; negative = a potentiator.
     enum class ModKind : std::int32_t
     {
-        kGain       = 0,  // reduce/boost addiction gain per use   (keyword suffix AF_ModGain)
-        kDecay      = 1,  // hasten/slow level decay                (keyword suffix AF_HastenDecay)
-        kWithdrawal = 2,  // suppress/amplify the withdrawal effect (keyword suffix AF_SuppressWithdrawal)
+        kGain       = 0,  // reduce/boost addiction gain per use   (keyword suffix AnimusModGain)
+        kDecay      = 1,  // hasten/slow level decay                (keyword suffix AnimusHastenDecay)
+        kWithdrawal = 2,  // suppress/amplify the withdrawal effect (keyword suffix AnimusSuppressWithdrawal)
     };
 
     // Player-only addiction state, keyed by category (the group-spell FormID at runtime). Decay is
@@ -111,7 +113,7 @@ namespace AddictionFramework
         std::string   NameForKey(std::uint32_t a_groupFormID) const;  // "" if unknown
 
         // Register a shared acute-effect library entry (name → its spell FormID), from Config::Load. Lets
-        // IsAcuteEffectActive resolve a status name (Drunk/High/Stoned/Wired) to the spell AF ref-count-
+        // IsAcuteEffectActive resolve a status name (Drunk/High/Stoned/Wired) to the spell Animus ref-count-
         // applies. Name is stored lowercased for case-insensitive lookup.
         void RegisterAcuteEffect(const std::string& a_name, std::uint32_t a_spellFormID);
         // Is the shared acute effect with this name currently applied to the player? (ref-counted applied
@@ -125,15 +127,18 @@ namespace AddictionFramework
         Stage GetStage(std::uint32_t a_category);
         bool  IsAddicted(std::uint32_t a_category);
         bool  IsInAcuteStatus(std::uint32_t a_category);    // any acute status active (potency sum ≥ threshold)
-        bool  IsIntoxicated(std::uint32_t a_category);      // acute active AND the effect carries AF_Intoxicated
+        bool  IsIntoxicated(std::uint32_t a_category);      // acute active AND the effect carries AnimusIntoxicated
         float GetAcuteLevel(std::uint32_t a_category);       // the current trailing-window potency sum
         float GetAcutePercent(std::uint32_t a_category);     // % over the acute threshold (0 = off; 100 = 2×)
 
         // --- public API surface (§9), driven by the Papyrus `Addiction` natives ---
         float NotifyUse(std::uint32_t a_category, float a_amount);  // trigger-agnostic relay = RegisterUse
         void  AddLevel(std::uint32_t a_category, float a_amount);   // raw level nudge (no use-timestamp)
-        void  Cure(std::uint32_t a_category);                       // level→0, effects off, fire AF_OnCured
-        void  CureAll();                                            // cure EVERY category + strip all AF spells
+        void  Cure(std::uint32_t a_category);                       // level→0, effects off, fire Animus_OnCured
+        void  CureAll();                                            // cure EVERY category + strip all Animus spells
+        bool  HasAnyState() const;                                  // any level, addiction, or acute window
+        void  CureDisabledCategories();                             // cure categories switched off in settings
+        std::vector<std::string> ActiveCategoryNames() const;       // config-activated categories, sorted
         void  ResetWithdrawalTimer(std::uint32_t a_category);       // "Cure Hangover": clear clock, keep level
         std::vector<std::uint32_t> GetActiveAddictions();           // group FormIDs currently addicted
 
@@ -152,7 +157,7 @@ namespace AddictionFramework
         void Load(SKSE::SerializationInterface* a_intfc);
         void Revert();  // clear runtime state (new game / pre-load)
 
-        static constexpr std::uint32_t kSerializationID      = 'AFCT';  // unique record tag
+        static constexpr std::uint32_t kSerializationID      = 'IDCT';  // unique record tag
         static constexpr std::uint32_t kSerializationType    = 'STAT';  // states record
         static constexpr std::uint32_t kModifierType         = 'SMOD';  // script rate-modifier offsets
         static constexpr std::uint32_t kSerializationVersion = 4;  // v4: dropped lastBlackoutHour (no cooldown)
@@ -169,7 +174,7 @@ namespace AddictionFramework
             bool  addicted    = false;
 
             // Acute axis: recent (game-hour, potency) uses for the trailing-window sum, and the current
-            // status latch (edge-detected for AF_OnAcuteStart/AF_OnAcuteEnd). Only tracked for acute-enabled
+            // status latch (edge-detected for Animus_OnAcuteStart/Animus_OnAcuteEnd). Only tracked for acute-enabled
             // categories; pruned to the window.
             std::vector<std::pair<float, float>> recentUses;
             bool                                 inAcuteStatus = false;
@@ -177,6 +182,10 @@ namespace AddictionFramework
             // Blackout tier (§11): edge-trigger latch. `blackoutArmed` clears on a fire and re-arms when the
             // window sum drops back below blackoutThreshold — one blackout per over-threshold bender.
             bool  blackoutArmed = true;
+            // Blackout Chance roll: one roll per consumption while over threshold; a won roll stays pending
+            // until it is safe to fire. Transient (not co-saved).
+            float blackoutRolledHour = -1.0f;
+            bool  blackoutPending    = false;
         };
 
         // Script-owned rate-modifier offsets (§7), summed-percent, per category. Fed by AddModifier;

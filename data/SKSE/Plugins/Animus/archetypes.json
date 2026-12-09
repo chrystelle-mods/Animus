@@ -1,0 +1,9 @@
+{
+  "_comment": "onset = gain (how fast you get hooked); fade = decay (how fast the level drops). gainFalloff shapes the diminishing-returns",
+  "archetypes": {
+    "fast-onset-slow-fade": { "gain":  9.0, "gainFalloff": 1.5, "decay": 0.4 },
+    "fast-onset-fast-fade": { "gain": 12.0, "gainFalloff": 1.5, "decay": 1.2 },
+    "slow-onset-slow-fade": { "gain":  4.0, "gainFalloff": 1.5, "decay": 0.2 },
+    "slow-onset-fast-fade": { "gain":  4.0, "gainFalloff": 1.5, "decay": 1.0 }
+  }
+}

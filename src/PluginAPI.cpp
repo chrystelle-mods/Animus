@@ -1,7 +1,7 @@
 #include "PluginAPI.h"
 
 #include "Addiction.h"
-#include "AddictionFramework_API.h"  // the shipped interface definition (api/)
+#include "Animus_API.h"  // the shipped interface definition (api/)
 
 #include <algorithm>
 #include <cctype>
@@ -10,7 +10,7 @@
 
 namespace
 {
-    using namespace AddictionFramework;
+    using namespace Animus;
 
     // Category name → internal group key. Null / unknown / typo'd → 0, which every manager call treats as
     // a safe no-op (level 0 / not addicted / ignored) — identical to the Papyrus API's behavior.
@@ -40,10 +40,10 @@ namespace
     // The concrete interface. A THIN export layer: every method forwards to AddictionManager, the same
     // singleton src/Papyrus.cpp's API_* natives call — no logic of its own. Main-thread only (documented
     // in the shipped header): these touch the manager, player, and magic effects.
-    class AddictionFrameworkAPIImpl final : public AddictionFrameworkAPI::IVAddictionFramework3
+    class AnimusAPIImpl final : public AnimusAPI::IVAnimus3
     {
     public:
-        std::uint32_t GetVersion() override { return AddictionFrameworkAPI::kInterfaceVersionLatest; }
+        std::uint32_t GetVersion() override { return AnimusAPI::kInterfaceVersionLatest; }
 
         float NotifyUse(const char* a_category, float a_amount) override
         {
@@ -134,31 +134,31 @@ namespace
     };
 
     // Process-lifetime singletons: the interface object + the messaging payload that points at it.
-    AddictionFrameworkAPIImpl               g_apiImpl;
-    AddictionFrameworkAPI::InterfaceMessage g_apiMessage{ AddictionFrameworkAPI::kInterfaceVersionLatest,
+    AnimusAPIImpl               g_apiImpl;
+    AnimusAPI::InterfaceMessage g_apiMessage{ AnimusAPI::kInterfaceVersionLatest,
                                                           &g_apiImpl };
 }
 
-// GetProcAddress target (mechanism A). extern "C" → exported undecorated as "AF_RequestPluginAPI" on x64.
+// GetProcAddress target (mechanism A). extern "C" → exported undecorated as "Animus_RequestPluginAPI" on x64.
 // Returns the singleton, or nullptr if the caller wants a newer ABI than we implement. The singleton uses
 // single inheritance (v3 : v2 : v1), so its address is valid for every interface pointer.
-extern "C" DLLEXPORT void* AF_RequestPluginAPI(std::uint32_t a_abiVersion)
+extern "C" DLLEXPORT void* Animus_RequestPluginAPI(std::uint32_t a_abiVersion)
 {
-    if (a_abiVersion > AddictionFrameworkAPI::kInterfaceVersionLatest) {
+    if (a_abiVersion > AnimusAPI::kInterfaceVersionLatest) {
         return nullptr;
     }
     return &g_apiImpl;
 }
 
-namespace AddictionFramework::PluginAPI
+namespace Animus::PluginAPI
 {
     void BroadcastInterface()
     {
         if (auto* messaging = SKSE::GetMessagingInterface()) {
-            messaging->Dispatch(AddictionFrameworkAPI::kMessage_DeliverInterface, &g_apiMessage,
+            messaging->Dispatch(AnimusAPI::kMessage_DeliverInterface, &g_apiMessage,
                                 sizeof(g_apiMessage), nullptr);  // nullptr receiver = all listeners
             logger::info("PluginAPI: broadcast C++ interface v{} to listeners.",
-                         static_cast<int>(AddictionFrameworkAPI::kInterfaceVersionLatest));
+                         static_cast<int>(AnimusAPI::kInterfaceVersionLatest));
         }
     }
 }

@@ -5,6 +5,7 @@
 
 #include "Addiction.h"  // AddictionManager::CureAll (maintenance page)
 #include "Blackout.h"
+#include "Settings.h"
 #include "SKSEMenuFramework.h"  // vendored: extern/SKSEMenuFramework (header-only, soft-links the DLL)
 
 // This framework fork renames the ImGui namespace to ImGuiMCP (so it can't clash with other ImGui-using
@@ -13,12 +14,43 @@ namespace ImGui = ImGuiMCP;
 
 namespace
 {
+    std::vector<std::string> g_categoryNames;  // fixed after kDataLoaded
+
+    void __stdcall RenderSettings()
+    {
+        ImGui::SeparatorText("Categories");
+        if (g_categoryNames.empty()) {
+            ImGui::TextDisabled("No categories are configured.");
+        }
+        bool changed = false;
+        for (const auto& name : g_categoryNames) {
+            bool on = Animus::Settings::IsCategoryEnabled(name);
+            if (ImGui::Checkbox(name.c_str(), &on)) {
+                Animus::Settings::SetCategoryEnabled(name, on);
+                changed = true;
+            }
+        }
+        ImGui::TextDisabled("Switching a category off cures it and ignores further uses.");
+
+        ImGui::SeparatorText("Blackouts");
+        changed |= ImGui::SliderInt("Blackout Chance", Animus::Settings::BlackoutChancePtr(), 0, 100, "%d%%");
+        ImGui::TextWrapped("Chance of losing consciousness after each consumption once a blackout threshold "
+                           "is reached.");
+
+        if (changed) {
+            Animus::Settings::Save();
+            if (auto* task = SKSE::GetTaskInterface()) {
+                task->AddTask([] { Animus::AddictionManager::GetSingleton()->CureDisabledCategories(); });
+            }
+        }
+    }
+
     // Runs on the framework's ImGui render thread. Edits the per-scenario chances in place (in the
     // BlackoutManager); the selector reads them on the main thread when a blackout fires. Only benign
     // float races (same model as OSafeThread's settings page) — the map's structure is fixed after load.
     void __stdcall RenderBlackoutScenarios()
     {
-        auto*       mgr  = AddictionFramework::BlackoutManager::GetSingleton();
+        auto*       mgr  = Animus::BlackoutManager::GetSingleton();
         const auto& outs = mgr->Outcomes();
 
         ImGui::TextWrapped(
@@ -74,26 +106,28 @@ namespace
     void __stdcall RenderMaintenance()
     {
         ImGui::TextWrapped("If a buggy or auto-consume consumable (from another mod) left you with a stuck "
-                           "Addiction Framework effect, this clears it.");
+                           "Animus effect, this clears it.");
         ImGui::Spacing();
-        if (ImGui::Button("Remove all Addiction Framework effects")) {
+        if (ImGui::Button("Remove all Animus effects")) {
             if (auto* task = SKSE::GetTaskInterface()) {
-                task->AddTask([] { AddictionFramework::AddictionManager::GetSingleton()->CureAll(); });
+                task->AddTask([] { Animus::AddictionManager::GetSingleton()->CureAll(); });
             }
         }
         ImGui::Spacing();
-        ImGui::TextDisabled("Cures every category and strips all AF-applied spells/effects off you.");
+        ImGui::TextDisabled("Cures every category and strips all Animus-applied spells/effects off you.");
     }
 }
 
-void AddictionFramework::UI::Register()
+void Animus::UI::Register()
 {
     if (!SKSEMenuFramework::IsInstalled()) {
-        logger::info("UI: SKSE Menu Framework not installed — Addiction Framework pages not registered.");
+        logger::info("UI: SKSE Menu Framework not installed — Animus pages not registered.");
         return;
     }
-    SKSEMenuFramework::SetSection("Addiction Framework");
+    g_categoryNames = Animus::AddictionManager::GetSingleton()->ActiveCategoryNames();
+    SKSEMenuFramework::SetSection("Animus");
+    SKSEMenuFramework::AddSectionItem("Settings", RenderSettings);
     SKSEMenuFramework::AddSectionItem("Blackout Scenarios", RenderBlackoutScenarios);
     SKSEMenuFramework::AddSectionItem("Maintenance", RenderMaintenance);
-    logger::info("UI: registered the Addiction Framework menu pages (SKSE Menu Framework).");
+    logger::info("UI: registered the Animus menu pages (SKSE Menu Framework).");
 }

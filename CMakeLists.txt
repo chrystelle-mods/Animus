@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 3.21)
 message("Using toolchain file ${CMAKE_TOOLCHAIN_FILE}.")
 
 project(
-    AddictionFramework
+    Animus
     VERSION 0.1.0
-    DESCRIPTION "General-purpose player addiction framework: revives Skyrim's dormant addiction system and exposes it to mods."
+    DESCRIPTION "Acute and persistent drive states for NPCs and the player, fed into SkyrimNet."
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -39,11 +39,12 @@ set(sources
     src/Casting.cpp
     src/UI.cpp
     src/PluginAPI.cpp
+    src/Settings.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${sources}
     src/PCH.h src/Hooks.h src/Papyrus.h src/Addiction.h src/Blackout.h src/Display.h src/Config.h
-    src/Casting.h src/UI.h src/PluginAPI.h api/AddictionFramework_API.h)
+    src/Casting.h src/UI.h src/PluginAPI.h api/Animus_API.h)
 
 target_include_directories(${PROJECT_NAME}
     PRIVATE
@@ -63,7 +64,7 @@ target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
 ########################################################################################################################
 ## Deploy into an MO2 mod folder (root == Data). Override -DOUTPUT_FOLDER=... to change.
 ########################################################################################################################
-set(OUTPUT_FOLDER "C:/Steam/steamapps/common/Skyrim Special Edition/ModOrganizer Data/mods/Addiction Framework"
+set(OUTPUT_FOLDER "C:/Steam/steamapps/common/Skyrim Special Edition/ModOrganizer Data/mods/Animus"
     CACHE PATH "Mod folder to deploy the built DLL/PDB into")
 
 set(DLL_FOLDER "${OUTPUT_FOLDER}/SKSE/Plugins")

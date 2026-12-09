@@ -1,8 +1,8 @@
 #pragma once
 
-// AddictionFramework — Papyrus native registration (the public "Addiction" API class).
+// Animus — Papyrus native registration (the public "Animus" API class).
 
-namespace AddictionFramework::Papyrus
+namespace Animus::Papyrus
 {
     bool Bind(RE::BSScript::IVirtualMachine* a_vm);
 }

@@ -1,9 +1,9 @@
-// AddictionFramework_API.h — public C++ integration header for Addiction Framework (AF).
+// Animus_API.h — public C++ integration header for Animus.
 //
-// Drop this single, self-contained header into your own SKSE plugin project to drive AF's addiction
+// Drop this single, self-contained header into your own SKSE plugin project to drive Animus's addiction
 // categories at runtime from native C++: report uses, read levels/stages, and push rate modifiers —
-// WITHOUT taking AddictionFramework.esm as a master, WITHOUT linking AF's DLL, and WITHOUT a Papyrus
-// round-trip. It mirrors AF's string-keyed Papyrus `Addiction.*` API 1:1; both delegate to the same
+// WITHOUT taking Animus.esm as a master, WITHOUT linking Animus's DLL, and WITHOUT a Papyrus
+// round-trip. It mirrors Animus's string-keyed Papyrus `Addiction.*` API 1:1; both delegate to the same
 // core (AddictionManager), so the C++ and Papyrus paths are interchangeable.
 //
 // Only dependency: <cstdint> and (for the GetProcAddress helper) <Windows.h>. No CommonLibSSE / SKSE
@@ -17,30 +17,30 @@
 // singleton. Pick one:
 //
 //  (A) GetProcAddress — the simplest. One call, any time from your SKSEPlugin_Load onward (SKSE has
-//      already loaded every plugin DLL into the process by then, so this is order-independent). If AF
+//      already loaded every plugin DLL into the process by then, so this is order-independent). If Animus
 //      isn't installed you get nullptr. Recommended for most consumers:
 //
-//          #include "AddictionFramework_API.h"
-//          static AddictionFrameworkAPI::IVAddictionFramework1* g_af = nullptr;
+//          #include "Animus_API.h"
+//          static AnimusAPI::IVAnimus1* g_af = nullptr;
 //          // ... at your kPostLoad or kDataLoaded (or even in SKSEPlugin_Load):
-//          g_af = AddictionFrameworkAPI::GetAPI();          // nullptr if AF absent / too old
+//          g_af = AnimusAPI::GetAPI();          // nullptr if Animus absent / too old
 //          if (g_af) g_af->NotifyUse("sex", 1.0f);
 //
 //  (B) SKSE messaging (InterfaceExchange) — if you prefer the push model. In your SKSEPlugin_Load,
-//      register a listener FILTERED to AF's plugin name, then catch the delivery message. AF broadcasts
+//      register a listener FILTERED to Animus's plugin name, then catch the delivery message. Animus broadcasts
 //      its interface to all listeners at its own kPostLoad. This is order-independent: SKSE finishes
 //      every plugin's SKSEPlugin_Load (where you register the listener below) BEFORE it dispatches any
-//      kPostLoad, so you always have a listener in place when AF broadcasts — whether AF loads before or
+//      kPostLoad, so you always have a listener in place when Animus broadcasts — whether Animus loads before or
 //      after you:
 //
 //          // in SKSEPlugin_Load, BEFORE messaging begins:
 //          SKSE::GetMessagingInterface()->RegisterListener(
-//              AddictionFrameworkAPI::kPluginName, AF_MessageListener);
+//              AnimusAPI::kPluginName, Animus_MessageListener);
 //
-//          void AF_MessageListener(SKSE::MessagingInterface::Message* m) {
-//              if (m->type == AddictionFrameworkAPI::kMessage_DeliverInterface && m->data) {
-//                  auto* msg = static_cast<AddictionFrameworkAPI::InterfaceMessage*>(m->data);
-//                  if (msg->abiVersion >= AddictionFrameworkAPI::kInterfaceVersion1) g_af = msg->api;
+//          void Animus_MessageListener(SKSE::MessagingInterface::Message* m) {
+//              if (m->type == AnimusAPI::kMessage_DeliverInterface && m->data) {
+//                  auto* msg = static_cast<AnimusAPI::InterfaceMessage*>(m->data);
+//                  if (msg->abiVersion >= AnimusAPI::kInterfaceVersion1) g_af = msg->api;
 //              }
 //          }
 //
@@ -51,7 +51,7 @@
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 // THREADING CONTRACT  (READ THIS)
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
-// EVERY method on IVAddictionFramework1 must be called from the MAIN GAME THREAD. They touch the
+// EVERY method on IVAnimus1 must be called from the MAIN GAME THREAD. They touch the
 // AddictionManager singleton, the player, magic effects, and (for NotifyUse/AddLevel/Cure/…) apply or
 // remove spells — none of which is thread-safe. Call them from an SKSE task (SKSE::GetTaskInterface()
 // ->AddTask), a Papyrus native, a game-event sink that already runs on the main thread, or your
@@ -67,7 +67,7 @@
 
 #include <cstdint>
 
-namespace AddictionFrameworkAPI
+namespace AnimusAPI
 {
     // ABI version of the interface below. Bumped only when the interface changes. New versions are
     // APPEND-ONLY (methods added at the end, never reordered/removed), so a pointer to a newer provider
@@ -75,42 +75,42 @@ namespace AddictionFrameworkAPI
     enum InterfaceVersion : std::uint32_t
     {
         kInterfaceVersion1 = 1,
-        kInterfaceVersion2 = 2,  // adds IsAcuteEffectActive (IVAddictionFramework2)
-        kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAddictionFramework3)
+        kInterfaceVersion2 = 2,  // adds IsAcuteEffectActive (IVAnimus2)
+        kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAnimus3)
 
         kInterfaceVersionLatest = kInterfaceVersion3,
     };
 
-    // AF's SKSE plugin name — the sender to filter on (mechanism B) and the DLL to look up (mechanism A).
-    inline constexpr const char* kPluginName = "AddictionFramework";
+    // Animus's SKSE plugin name — the sender to filter on (mechanism B) and the DLL to look up (mechanism A).
+    inline constexpr const char* kPluginName = "Animus";
 
     // The exported acquisition function's name (mechanism A, resolved via GetProcAddress).
-    inline constexpr const char* kRequestAPIExport = "AF_RequestPluginAPI";
+    inline constexpr const char* kRequestAPIExport = "Animus_RequestPluginAPI";
 
-    class IVAddictionFramework1;
+    class IVAnimus1;
 
-    // SKSE message id (mechanism B). Distinctive high value to avoid clashing with AF's own internals.
-    // AF broadcasts one of these to all listeners at its kPostLoad; the message's `data` is an
-    // InterfaceMessage*. (There is no consumer→AF request id: AF's own listener only hears SKSE-core
+    // SKSE message id (mechanism B). Distinctive high value to avoid clashing with Animus's own internals.
+    // Animus broadcasts one of these to all listeners at its kPostLoad; the message's `data` is an
+    // InterfaceMessage*. (There is no consumer→Animus request id: Animus's own listener only hears SKSE-core
     // messages, so it can't service arbitrary requesters — use GetAPI() for late/lazy acquisition.)
     enum : std::uint32_t
     {
-        kMessage_DeliverInterface = 0xAF000001,  // AF → you: data = InterfaceMessage*
+        kMessage_DeliverInterface = 0xAF000001,  // Animus → you: data = InterfaceMessage*
     };
 
     // Payload of a kMessage_DeliverInterface message (the message's `data` points to one of these).
     struct InterfaceMessage
     {
         std::uint32_t          abiVersion;  // == api->GetVersion()
-        IVAddictionFramework1* api;         // the AF singleton (stable for the process lifetime)
+        IVAnimus1* api;         // the Animus singleton (stable for the process lifetime)
     };
 
     // ───────────────────────────────────────────────────────────────────────────────────────────────
-    // The interface. A stable, pure-virtual ABI over AF's string-keyed core. Categories are addressed
-    // by their config name (a C-string: "skooma", "alcohol", "sex", "gestation", …), matching AF's
+    // The interface. A stable, pure-virtual ABI over Animus's string-keyed core. Categories are addressed
+    // by their config name (a C-string: "skooma", "alcohol", "sex", "gestation", …), matching Animus's
     // master-free, string-first design. All calls are MAIN-THREAD ONLY (see the contract above).
     // ───────────────────────────────────────────────────────────────────────────────────────────────
-    class IVAddictionFramework1
+    class IVAnimus1
     {
     public:
         // The ABI version this instance implements (one of InterfaceVersion). Guard against mismatch.
@@ -139,7 +139,7 @@ namespace AddictionFrameworkAPI
         // Accumulate a script-owned rate modifier for (category, kind). `a_kind` is "gain", "decay",
         // or "withdrawal" (case-insensitive). Percent is summed with any keyword-derived modifiers into
         // one aggregate: gain 100 = fully block addiction gain, decay 100 = +100% decay speed,
-        // withdrawal 100 = fully mute the withdrawal effect; negative = potentiate. Persists in AF's
+        // withdrawal 100 = fully mute the withdrawal effect; negative = potentiate. Persists in Animus's
         // co-save. Bad kind or unknown category → no-op. (See ClearModifier to reset.)
         virtual void AddModifier(const char* a_category, const char* a_kind, float a_percent) = 0;
 
@@ -150,7 +150,7 @@ namespace AddictionFrameworkAPI
         // Bad kind or unknown category → 0.
         [[nodiscard]] virtual float GetModifier(const char* a_category, const char* a_kind) = 0;
 
-        // Cure one category: level → 0, effects off, fires AF_OnCured. Unknown → no-op.
+        // Cure one category: level → 0, effects off, fires Animus_OnCured. Unknown → no-op.
         virtual void Cure(const char* a_category) = 0;
 
         // "Cure hangover": clear the withdrawal clock (reset time-since-last-use) but KEEP the level, so
@@ -165,14 +165,14 @@ namespace AddictionFrameworkAPI
         // category (trailing-window potency ≥ threshold). Unknown → false.
         [[nodiscard]] virtual bool IsInAcuteStatus(const char* a_category) = 0;
 
-        // As above, but true only when the active acute effect carries AF's inebriation keyword
+        // As above, but true only when the active acute effect carries Animus's inebriation keyword
         // (Drunk/High/Stoned — NOT Wired). Unknown → false.
         [[nodiscard]] virtual bool IsIntoxicated(const char* a_category) = 0;
 
         // The current trailing-window potency sum for the acute axis. Unknown → 0.
         [[nodiscard]] virtual float GetAcuteLevel(const char* a_category) = 0;
 
-        // Cure EVERY category and strip all AF-applied spells off the player (the panic/cleanup button).
+        // Cure EVERY category and strip all Animus-applied spells off the player (the panic/cleanup button).
         virtual void CureAll() = 0;
 
         // (v1 intentionally omits an "enumerate active categories" call: returning a container across the
@@ -183,13 +183,13 @@ namespace AddictionFrameworkAPI
     // ───────────────────────────────────────────────────────────────────────────────────────────────
     // v2 — append-only extension of v1. Single-inheritance, so a v2 pointer and its v1 base share one
     // address: an instance is safe to use through either interface. Acquire with GetAPI2() (GetProcAddress)
-    // or, over messaging, static_cast the delivered `api` to IVAddictionFramework2* once abiVersion >= 2.
+    // or, over messaging, static_cast the delivered `api` to IVAnimus2* once abiVersion >= 2.
     // ───────────────────────────────────────────────────────────────────────────────────────────────
-    class IVAddictionFramework2 : public IVAddictionFramework1
+    class IVAnimus2 : public IVAnimus1
     {
     public:
         // Is the shared acute-status EFFECT with this key currently applied to the player? `a_effectKey` is
-        // a named status from AF's shared library — "Drunk", "High", "Stoned", or "Wired" (case-insensitive)
+        // a named status from Animus's shared library — "Drunk", "High", "Stoned", or "Wired" (case-insensitive)
         // — which any number of categories may drive. Returns the ref-counted applied state: true iff some
         // active category is driving that effect right now. Unknown key → false.
         //
@@ -204,21 +204,21 @@ namespace AddictionFrameworkAPI
     // v1/v2 bases. Acquire with GetAPI3() (GetProcAddress) or static_cast a delivered `api` once
     // abiVersion >= 3.
     // ───────────────────────────────────────────────────────────────────────────────────────────────
-    class IVAddictionFramework3 : public IVAddictionFramework2
+    class IVAnimus3 : public IVAnimus2
     {
     public:
         // Acute intensity as a PERCENT OVER the acute threshold — a category-agnostic, potency-scale-free
         // signal for conditioning on "how affected right now": 0 = off / exactly at threshold, 100 = twice
         // the threshold, 200 = three times, unbounded above. Prefer this over GetAcuteLevel when you want a
         // standardized number across categories whose potency scales differ. Mirrored by the per-category
-        // `AF<Cat>AcutePercent` GlobalFloat (for CK/OAR/dialogue conditions). Unknown / not-acute → 0.
+        // `Animus<Cat>AcutePercent` GlobalFloat (for CK/OAR/dialogue conditions). Unknown / not-acute → 0.
         [[nodiscard]] virtual float GetAcutePercent(const char* a_category) = 0;
     };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Mechanism (A) helper: acquire the interface via GetProcAddress. Header-only, needs only <Windows.h>.
-// Returns nullptr if AF isn't loaded or doesn't support the requested ABI version. Caches the result.
+// Returns nullptr if Animus isn't loaded or doesn't support the requested ABI version. Caches the result.
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
 #ifndef ADDICTIONFRAMEWORK_API_NO_GETPROC
 
@@ -232,51 +232,51 @@ namespace AddictionFrameworkAPI
         #undef ADDICTIONFRAMEWORK_API_DEFINED_WLM
     #endif
 
-namespace AddictionFrameworkAPI
+namespace AnimusAPI
 {
-    // The exported signature: extern "C" void* AF_RequestPluginAPI(std::uint32_t abiVersion).
+    // The exported signature: extern "C" void* Animus_RequestPluginAPI(std::uint32_t abiVersion).
     using RequestAPIFn = void* (*)(std::uint32_t);
 
-    // Raw acquisition against a specific ABI version. nullptr = AF absent, too old to export the API, or
+    // Raw acquisition against a specific ABI version. nullptr = Animus absent, too old to export the API, or
     // too old to provide the requested version. The returned void* points at the singleton; cast it to the
     // interface matching the version you requested.
     [[nodiscard]] inline void* RequestAPIRaw(std::uint32_t a_abiVersion)
     {
-        const HMODULE handle = GetModuleHandleA("AddictionFramework.dll");
+        const HMODULE handle = GetModuleHandleA("Animus.dll");
         if (!handle) {
-            return nullptr;  // AF not installed / not loaded
+            return nullptr;  // Animus not installed / not loaded
         }
         const auto request = reinterpret_cast<RequestAPIFn>(GetProcAddress(handle, kRequestAPIExport));
         if (!request) {
-            return nullptr;  // AF too old to export the C++ API
+            return nullptr;  // Animus too old to export the C++ API
         }
         return request(a_abiVersion);
     }
 
-    // Acquire the v1 interface. Safe to call repeatedly (cached). nullptr = AF not present. A v2+ AF still
+    // Acquire the v1 interface. Safe to call repeatedly (cached). nullptr = Animus not present. A v2+ Animus still
     // answers this (v1 is the base subobject), so existing v1 consumers are unaffected.
-    [[nodiscard]] inline IVAddictionFramework1* GetAPI()
+    [[nodiscard]] inline IVAnimus1* GetAPI()
     {
-        static IVAddictionFramework1* cached =
-            static_cast<IVAddictionFramework1*>(RequestAPIRaw(kInterfaceVersion1));
+        static IVAnimus1* cached =
+            static_cast<IVAnimus1*>(RequestAPIRaw(kInterfaceVersion1));
         return cached;
     }
 
-    // Acquire the v2 interface (adds IsAcuteEffectActive). Cached. nullptr = AF absent OR older than v2 —
+    // Acquire the v2 interface (adds IsAcuteEffectActive). Cached. nullptr = Animus absent OR older than v2 —
     // so a non-null return doubles as the version guard.
-    [[nodiscard]] inline IVAddictionFramework2* GetAPI2()
+    [[nodiscard]] inline IVAnimus2* GetAPI2()
     {
-        static IVAddictionFramework2* cached =
-            static_cast<IVAddictionFramework2*>(RequestAPIRaw(kInterfaceVersion2));
+        static IVAnimus2* cached =
+            static_cast<IVAnimus2*>(RequestAPIRaw(kInterfaceVersion2));
         return cached;
     }
 
-    // Acquire the v3 interface (adds GetAcutePercent). Cached. nullptr = AF absent OR older than v3 —
+    // Acquire the v3 interface (adds GetAcutePercent). Cached. nullptr = Animus absent OR older than v3 —
     // so a non-null return doubles as the version guard.
-    [[nodiscard]] inline IVAddictionFramework3* GetAPI3()
+    [[nodiscard]] inline IVAnimus3* GetAPI3()
     {
-        static IVAddictionFramework3* cached =
-            static_cast<IVAddictionFramework3*>(RequestAPIRaw(kInterfaceVersion3));
+        static IVAnimus3* cached =
+            static_cast<IVAnimus3*>(RequestAPIRaw(kInterfaceVersion3));
         return cached;
     }
 }

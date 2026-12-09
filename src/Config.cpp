@@ -21,16 +21,16 @@ namespace fs = std::filesystem;
 namespace
 {
     // Under MO2's VFS this resolves to the merged virtual Data folder.
-    const fs::path kConfigDir = fs::path("Data") / "SKSE" / "Plugins" / "AddictionFramework";
+    const fs::path kConfigDir = fs::path("Data") / "SKSE" / "Plugins" / "Animus";
 
     // ---- baked form roster (retired _AF_roster.json, 2026-08-18) -------------------------------------
-    // Every form below lives in AddictionFramework.esm — AF's own plugin, authored by AF and shipped in
+    // Every form below lives in Animus.esm — Animus's own plugin, authored by Animus and shipped in
     // lockstep with this DLL, so its LOCAL FormIDs are stable. They are resolved at runtime via
-    // TESDataHandler::LookupForm(id, kAFPlugin); the load-order (FE/xx) byte is NEVER baked (it isn't
+    // TESDataHandler::LookupForm(id, kAnimusPlugin); the load-order (FE/xx) byte is NEVER baked (it isn't
     // stable across launches). This is a name→forms MAP only — a category stays INERT until a config
     // supplies an archetype + effects (see SeedRoster: it never sets `activated`). Extending the shipped
     // roster means authoring the forms in the .esm AND adding a row here, then rebuilding.
-    constexpr const char* kAFPlugin = "AddictionFramework.esm";
+    constexpr const char* kAnimusPlugin = "Animus.esm";
 
     struct RosterForms
     {
@@ -44,7 +44,7 @@ namespace
     };
     // Transcribed 1:1 from the old _AF_roster.json (skooma/caffeine/alcohol hand-allocated; the reserved
     // namespace 0xDA5–0xEB2 is sequential per 15-form block but written out explicitly to stay verifiable).
-    // acutePct globals (0xEB3–0xEC7) were authored after the roster block; AF drives them each tick.
+    // acutePct globals (0xEB3–0xEC7) were authored after the roster block; Animus drives them each tick.
     constexpr RosterForms kRoster[] = {
         //  name          group   level   stage   addSpell  wdSpell  acutePct
         { "skooma",      0x805,  0x813,  0x814,  0x812,    0x80C,   0xEB3 },
@@ -83,7 +83,7 @@ namespace
         { "Wired",  0x842 },
     };
 
-    constexpr RE::FormID kIntoxicatedKeyword = 0x815;  // AF_Intoxicated (marks which acute effects intoxicate)
+    constexpr RE::FormID kIntoxicatedKeyword = 0x815;  // AnimusIntoxicated (marks which acute effects intoxicate)
 
     // ---- merged (string-keyed) config, before form/AV resolution ----
     struct RawSubEffect
@@ -159,6 +159,8 @@ namespace
         std::string levelGlobal;      // from the roster manifest; GlobalFloat data-out channel (§9)
         std::string stageGlobal;      // from the roster manifest; GlobalShort data-out channel (§9)
         std::string acutePercentGlobal;  // roster; GlobalFloat: acute % over threshold, standardized data-out
+        std::string        tierGlobal;      // "Plugin.esp|0xID" of a third-party global (e.g. an SW patch)
+        std::vector<float> tierThresholds;
         std::string addictionSpell;   // container spell (blank pool) — from the roster manifest
         std::string withdrawalSpell;  // container spell (blank pool) — from the roster manifest
         RawEffect   addiction;
@@ -180,7 +182,7 @@ namespace
         bool        gainFalloffSet = false;
         bool        decaySet       = false;
         // A config gave this category an archetype / curve / effects (not just roster forms). ONLY
-        // activated categories register — so AF core (forms only) does nothing until a config enables one.
+        // activated categories register — so Animus core (forms only) does nothing until a config enables one.
         bool        activated      = false;
     };
 
@@ -323,12 +325,12 @@ namespace
         return e;
     }
 
-    // Format a baked AddictionFramework.esm local FormID as the "Plugin|0xID" ref string ResolveForm reads.
-    std::string AFRef(RE::FormID a_id)
+    // Format a baked Animus.esm local FormID as the "Plugin|0xID" ref string ResolveForm reads.
+    std::string AnimusRef(RE::FormID a_id)
     {
         char buf[16];
         std::snprintf(buf, sizeof(buf), "0x%X", static_cast<unsigned>(a_id));
-        return std::string(kAFPlugin) + "|" + buf;
+        return std::string(kAnimusPlugin) + "|" + buf;
     }
 
     // Seed the baked roster into the raw maps — exactly what _AF_roster.json used to supply. Called BEFORE
@@ -340,21 +342,21 @@ namespace
     {
         for (const auto& r : kRoster) {
             RawCategory& cat    = a_categories[std::string(r.name)];
-            cat.group           = AFRef(r.group);
-            cat.levelGlobal     = AFRef(r.levelGlobal);
-            cat.stageGlobal     = AFRef(r.stageGlobal);
-            cat.acutePercentGlobal = AFRef(r.acutePercentGlobal);
-            cat.addictionSpell  = AFRef(r.addictionSpell);
-            cat.withdrawalSpell = AFRef(r.withdrawalSpell);
+            cat.group           = AnimusRef(r.group);
+            cat.levelGlobal     = AnimusRef(r.levelGlobal);
+            cat.stageGlobal     = AnimusRef(r.stageGlobal);
+            cat.acutePercentGlobal = AnimusRef(r.acutePercentGlobal);
+            cat.addictionSpell  = AnimusRef(r.addictionSpell);
+            cat.withdrawalSpell = AnimusRef(r.withdrawalSpell);
         }
         for (const auto& a : kAcuteLibrary) {
-            a_acuteEffects[std::string(a.key)] = AFRef(a.spell);
+            a_acuteEffects[std::string(a.key)] = AnimusRef(a.spell);
         }
-        a_intoxKeyword = AFRef(kIntoxicatedKeyword);
+        a_intoxKeyword = AnimusRef(kIntoxicatedKeyword);
     }
 
     // Parse one file into the merged maps (last call wins). Roster forms (group/level/stage/containers,
-    // the acute library, AF keywords) are NOT read from files — they come from the baked roster (SeedRoster).
+    // the acute library, Animus keywords) are NOT read from files — they come from the baked roster (SeedRoster).
     void MergeFile(const fs::path& a_path, std::map<std::string, RawCategory>& a_categories,
                    std::map<std::string, RawConsumable>& a_consumables,
                    std::map<std::string, ArchetypeCurve>& a_archetypes,
@@ -469,6 +471,19 @@ namespace
                     cat.blackoutSet         = true;
                     cat.activated           = true;
                 }
+                // Tier data-out: { global, thresholds[] }. Output only — does not activate the category.
+                if (auto tx = c.find("tiers"); tx != c.end() && tx->is_object()) {
+                    cat.tierGlobal = tx->value("global", cat.tierGlobal);
+                    if (auto th = tx->find("thresholds"); th != tx->end() && th->is_array()) {
+                        cat.tierThresholds.clear();
+                        for (const auto& v : *th) {
+                            if (v.is_number()) {
+                                cat.tierThresholds.push_back(v.get<float>());
+                            }
+                        }
+                        std::sort(cat.tierThresholds.begin(), cat.tierThresholds.end());
+                    }
+                }
             }
         }
 
@@ -493,7 +508,7 @@ namespace
     }
 }
 
-namespace AddictionFramework
+namespace Animus
 {
     void Config::Load()
     {
@@ -516,10 +531,10 @@ namespace AddictionFramework
         std::map<std::string, RawConsumable>  rawConsumables;
         std::map<std::string, ArchetypeCurve> rawArchetypes;
         std::map<std::string, std::string>    rawAcuteEffects;  // named acute effect → spell formref
-        std::string                           rawIntoxKeyword;  // AF_Intoxicated formref
+        std::string                           rawIntoxKeyword;  // AnimusIntoxicated formref
         std::vector<std::string>              rawExcludeQuests; // blackout-safety quest exclusions (formrefs)
 
-        // Baked roster first (name→forms, acute library, AF keyword); modder configs merge on top.
+        // Baked roster first (name→forms, acute library, Animus keyword); modder configs merge on top.
         SeedRoster(rawCategories, rawAcuteEffects, rawIntoxKeyword);
 
         for (auto& f : files) {
@@ -550,7 +565,7 @@ namespace AddictionFramework
             }
         }
 
-        // Resolve the AF_Intoxicated keyword (used to mark which acute effects count as intoxication).
+        // Resolve the AnimusIntoxicated keyword (used to mark which acute effects count as intoxication).
         RE::BGSKeyword* intoxKeyword = rawIntoxKeyword.empty() ? nullptr : ResolveForm<RE::BGSKeyword>(rawIntoxKeyword);
 
         // 2) resolve categories → register with the manager; build name → (groupFormID, groupSpell).
@@ -563,7 +578,7 @@ namespace AddictionFramework
         auto*                              mgr = AddictionManager::GetSingleton();
 
         for (auto& [name, rc] : rawCategories) {
-            // AF core does nothing on its own: a category with only roster forms (no archetype/curve/
+            // Animus core does nothing on its own: a category with only roster forms (no archetype/curve/
             // effects from a config) stays inert.
             if (!rc.activated) {
                 logger::info("Config: category '{}' has roster forms but no archetype/effects — inert.", name);
@@ -600,7 +615,7 @@ namespace AddictionFramework
             group = ResolveForm<RE::SpellItem>(rc.group);
             if (!group) {
                 logger::error("Config: category '{}' group '{}' did not resolve to a Spell (is "
-                              "AddictionFramework.esm active?) — skipping category.",
+                              "Animus.esm active?) — skipping category.",
                               name, rc.group);
                 continue;
             }
@@ -623,8 +638,8 @@ namespace AddictionFramework
                 if (!re.present || re.tombstone || re.subs.empty()) {
                     return def;
                 }
-                // The container spell (a blank-pool spell in AddictionFramework.esm) holds the PVM effects
-                // AF retargets from the sub-effect list. It's a category-level field ("<which>Spell").
+                // The container spell (a blank-pool spell in Animus.esm) holds the PVM effects
+                // Animus retargets from the sub-effect list. It's a category-level field ("<which>Spell").
                 auto* spell = ResolveForm<RE::SpellItem>(a_container);
                 if (!spell) {
                     logger::error("Config: category '{}' {} needs a container spell ('{}Spell') — '{}' did not "
@@ -649,7 +664,7 @@ namespace AddictionFramework
                 def.valid       = true;
 
                 // Configure the container's blank pool from the sub-effects: retarget each blank's actor
-                // value, set the Detrimental sign, stamp AF's name, and hide the unused blanks (§5.1 / B).
+                // value, set the Detrimental sign, stamp Animus's name, and hide the unused blanks (§5.1 / B).
                 const std::string display = EffectName(name, suffix, re.name);
                 EffectManager::GetSingleton()->ConfigureEffect(def.spell, subs, def.detrimental, display);
                 return def;
@@ -657,8 +672,8 @@ namespace AddictionFramework
             cat.addiction  = buildEffect(rc.addiction, rc.addictionSpell, "addiction", "Addiction");
             cat.withdrawal = buildEffect(rc.withdrawal, rc.withdrawalSpell, "withdrawal", "Withdrawal");
 
-            // Optional data-out globals (§9): AF drives Level (0–100) + Stage (0/1/2) each tick, the
-            // canonical CK/OAR condition surface. Resolving needs AddictionFramework.esm active.
+            // Optional data-out globals (§9): Animus drives Level (0–100) + Stage (0/1/2) each tick, the
+            // canonical CK/OAR condition surface. Resolving needs Animus.esm active.
             if (!rc.levelGlobal.empty()) {
                 if (auto* g = ResolveForm<RE::TESGlobal>(rc.levelGlobal)) {
                     cat.levelGlobal = g->GetFormID();
@@ -683,10 +698,19 @@ namespace AddictionFramework
                                   name, rc.acutePercentGlobal);
                 }
             }
+            if (!rc.tierGlobal.empty() && !rc.tierThresholds.empty()) {
+                if (auto* g = ResolveForm<RE::TESGlobal>(rc.tierGlobal)) {
+                    cat.tierGlobal     = g->GetFormID();
+                    cat.tierThresholds = rc.tierThresholds;
+                } else {
+                    logger::info("Config: category '{}' tier global '{}' is not loaded — tier channel off.", name,
+                                 rc.tierGlobal);
+                }
+            }
 
             // Acute status (§7): resolve the selected effect — a named library key (from acuteEffects) OR a
             // bring-your-own "Plugin.esp|0xID" spell — then apply it when the trailing-window potency sum
-            // crosses the threshold. acuteIsIntoxicated is derived from the effect's AF_Intoxicated keyword.
+            // crosses the threshold. acuteIsIntoxicated is derived from the effect's AnimusIntoxicated keyword.
             if (rc.acuteSet) {
                 if (rc.acuteThreshold <= 0.0f || rc.acuteWindowHours <= 0.0f) {
                     logger::error("Config: category '{}' acute needs threshold>0 and windowHours>0 (got "
@@ -766,9 +790,9 @@ namespace AddictionFramework
             }
 
             float potency = rc.potency;
-            if (potency < 0.0f || potency > 1.0f) {
-                logger::warn("Config: consumable '{}' potency {:.2f} out of [0,1] — clamping.", form, potency);
-                potency = std::clamp(potency, 0.0f, 1.0f);
+            if (potency < 0.0f) {
+                logger::warn("Config: consumable '{}' potency {:.2f} is negative — using 0.", form, potency);
+                potency = 0.0f;
             }
 
             alch->data.addictionItem   = cit->second.groupSpell;  // group spell = the category key

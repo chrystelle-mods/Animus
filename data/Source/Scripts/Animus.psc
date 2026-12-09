@@ -1,19 +1,19 @@
-Scriptname Addiction Hidden
+Scriptname Animus Hidden
 
-; Addiction Framework — public Papyrus API (global natives). Categories are addressed by their config
+; Animus — public Papyrus API (global natives). Categories are addressed by their config
 ; STRING (the category key, e.g. "Caffeine") — stable, ASCII, treated like a function name. No Forms and
 ; no master required. An unknown/typo'd name is a safe no-op (level 0 / not addicted). Player-only; no
 ; actor arg.
 ;
 ; Mod events (RegisterForModEvent), sent as SKSE mod-callback events. The category STRING rides in the
 ; string arg, so handlers stay master-free:
-;   "AF_OnUse"          (string asCategory, float afGained)   ; every use, any trigger source
-;   "AF_OnStageChanged" (string asCategory, float afStage)    ; new stage: 0 clean / 1 satisfied / 2 withdrawal
-;   "AF_OnCured"        (string asCategory, float afZero)
-;   "AF_OnAcuteStart"   (string asCategory, float afOne)      ; acute status turned ON (Drunk/High/Wired/…)
-;   "AF_OnAcuteEnd"     (string asCategory, float afZero)     ; acute status turned OFF
-;   "AF_OnBlackout"     (string asCategory, float afPotency)  ; the player passed out (blackout tier crossed).
-;                                                             ; A general notification for any mod. AF fades to
+;   "Animus_OnUse"          (string asCategory, float afGained)   ; every use, any trigger source
+;   "Animus_OnStageChanged" (string asCategory, float afStage)    ; new stage: 0 clean / 1 satisfied / 2 withdrawal
+;   "Animus_OnCured"        (string asCategory, float afZero)
+;   "Animus_OnAcuteStart"   (string asCategory, float afOne)      ; acute status turned ON (Drunk/High/Wired/…)
+;   "Animus_OnAcuteEnd"     (string asCategory, float afZero)     ; acute status turned OFF
+;   "Animus_OnBlackout"     (string asCategory, float afPotency)  ; the player passed out (blackout tier crossed).
+;                                                             ; A general notification for any mod. Animus fades to
 ;                                                             ; black and (separately) STARTS the chosen
 ;                                                             ; scenario's quest, or runs the default fade +
 ;                                                             ; time-skip. This is NOT the scenario trigger —
@@ -26,8 +26,9 @@ float    function GetLevel(string asCategory) global native            ; 0-100, 
 int      function GetStage(string asCategory) global native            ; 0 clean, 1 satisfied, 2 withdrawal
 bool     function IsAddicted(string asCategory) global native
 bool     function IsInAcuteStatus(string asCategory) global native     ; any acute status active (trailing-window potency >= threshold)
-bool     function IsIntoxicated(string asCategory) global native       ; acute active AND the effect is an inebriation one (carries AF_Intoxicated)
+bool     function IsIntoxicated(string asCategory) global native       ; acute active AND the effect is an inebriation one (carries AnimusIntoxicated)
 float    function GetAcuteLevel(string asCategory) global native       ; current trailing-window potency sum
+float    function GetAcutePercent(string asCategory) global native     ; % over the acute threshold (0 = at/below, 100 = 2x)
 ; asEffect here is an acute STATUS name, not a category: "Drunk" / "High" / "Stoned" / "Wired" (the shared
 ; effect library). True if that effect is applied to the player from ANY category (the cross-category
 ; complement to IsInAcuteStatus, which is per-category). Unknown name is a safe no-op (false).
@@ -35,10 +36,11 @@ bool     function IsAcuteEffectActive(string asEffect) global native
 string[] function GetActiveAddictions() global native                  ; category names currently addicted
 
 ; --- mutate ---
-float function NotifyUse(string asCategory, float afAmount) global native  ; relay a use (potency 0-1); returns new level
+float function NotifyUse(string asCategory, float afAmount) global native  ; relay a use (potency, 1 = a standard dose); returns new level
 function AddLevel(string asCategory, float afAmount) global native         ; raw level nudge (no use-timestamp)
-function Cure(string asCategory) global native                            ; level->0, effects off, fires AF_OnCured
-function CureAll() global native                                          ; cure EVERY category + strip all AF spells/effects from the player (cleanup)
+function SkipHours(float afHours) global native                             ; advance the game clock (main thread, via GameHour)
+function Cure(string asCategory) global native                            ; level->0, effects off, fires Animus_OnCured
+function CureAll() global native                                          ; cure EVERY category + strip all Animus spells/effects from the player (cleanup)
 function ResetWithdrawalTimer(string asCategory) global native            ; "Cure Hangover": clear the withdrawal clock (level unchanged)
 
 ; --- ongoing rate modifiers (blunt, script-owned — think Actor.ModActorValue: you apply it, you remove it).

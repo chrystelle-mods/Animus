@@ -30,7 +30,7 @@ namespace
             if (auto* alch = RE::TESForm::LookupByID<RE::AlchemyItem>(a_event->spell)) {
                 if (auto* addict = alch->data.addictionItem) {
                     const float chance = alch->data.addictionChance;
-                    AddictionFramework::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance);
+                    Animus::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance);
                     logger::info("Consume(player): '{}' addictionItem=[{:08X}] chance={}", alch->GetName(),
                                  addict->GetFormID(), chance);
                 }
@@ -51,7 +51,7 @@ namespace
     };
 }
 
-namespace AddictionFramework::CastingSpike
+namespace Animus::CastingSpike
 {
     void Install()
     {

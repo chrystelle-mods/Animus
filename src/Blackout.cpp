@@ -16,10 +16,10 @@ namespace fs = std::filesystem;
 
 namespace
 {
-    // Scenario registration files live beside AF's config packs, in their own subfolder so third-party
-    // scenario mods don't mingle with AF's own JSON. Under MO2's VFS this is the merged virtual Data.
+    // Scenario registration files live beside Animus's config packs, in their own subfolder so third-party
+    // scenario mods don't mingle with Animus's own JSON. Under MO2's VFS this is the merged virtual Data.
     const fs::path kOutcomeDir =
-        fs::path("Data") / "SKSE" / "Plugins" / "AddictionFramework" / "BlackoutOutcomes";
+        fs::path("Data") / "SKSE" / "Plugins" / "Animus" / "BlackoutOutcomes";
 
     // Base-game fade imods (resolved by FormID — EditorID lookup needs a runtime cache we can't assume).
     constexpr RE::FormID    kFadeHoldID = 0x0F756E;  // FadeToBlackHoldImod (fade out, hold black)
@@ -30,7 +30,7 @@ namespace
     // kFadeOutHold gives it that long (+ a beat) so the OUTCOME fires under FULL black, not mid-fade — that
     // "teleport before the screen is black" was the whole reason the blackout felt instant.
     constexpr float kFadeOutHoldSeconds    = 3.5f;   // fade-to-black before the default's time-skip
-    constexpr float kFadeInSeconds         = 1.5f;   // AF's own fade-in window before Idle (default path)
+    constexpr float kFadeInSeconds         = 1.5f;   // Animus's own fade-in window before Idle (default path)
     constexpr float kDefaultSkipHours      = 6.0f;   // "you were out for ~6 hours"
 
     std::string ToLower(std::string a_s)
@@ -86,7 +86,7 @@ namespace
     constexpr std::string_view kHabitationKeyword = "LocTypeHabitation"sv;
 }
 
-namespace AddictionFramework
+namespace Animus
 {
     BlackoutManager* BlackoutManager::GetSingleton()
     {
@@ -410,9 +410,9 @@ namespace AddictionFramework
     void BlackoutManager::OnBlackout(std::uint32_t a_category)
     {
         if (const BlackoutOutcome* chosen = Select(a_category)) {
-            // SCENARIO: hand off IMMEDIATELY at the moment of the blackout. AF just Start()s the quest; its
+            // SCENARIO: hand off IMMEDIATELY at the moment of the blackout. Animus just Start()s the quest; its
             // start-up-stage fragment owns the entire visual (its own fade-to-black, teleport, and wake-up).
-            // No AF fade, no reveal contract — maximum flexibility for the scenario author.
+            // No Animus fade, no reveal contract — maximum flexibility for the scenario author.
             auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(chosen->quest);
             if (quest && quest->Start()) {
                 logger::info("Blackout: handed off to scenario '{}' (quest {:08X}).", chosen->name, chosen->quest);
@@ -423,7 +423,7 @@ namespace AddictionFramework
                          chosen->name, chosen->quest);
         }
 
-        // DEFAULT (no scenario, or the scenario couldn't start): AF's own best-effort imod fade + time-skip.
+        // DEFAULT (no scenario, or the scenario couldn't start): Animus's own best-effort imod fade + time-skip.
         // Guard against overlapping with an in-progress default fade.
         if (_phase != FadePhase::kIdle) {
             return;
@@ -450,15 +450,23 @@ namespace AddictionFramework
             RE::ImageSpaceModifierInstanceForm::Stop(_holdImod);
         }
         if (_backImod) {
-            RE::ImageSpaceModifierInstanceForm::Trigger(_backImod, 1.0f, nullptr);  // AF's own fade-in
+            RE::ImageSpaceModifierInstanceForm::Trigger(_backImod, 1.0f, nullptr);  // Animus's own fade-in
         }
     }
 
     void BlackoutManager::AdvanceGameHours(float a_h)
     {
+        AdvanceGameTime(a_h);
+    }
+
+    // Advance the clock through GameHour only: the engine folds a GameHour change into GameDaysPassed and rolls
+    // the date over itself (verified in game). Writing GameDaysPassed or Calendar::rawDaysPassed as well
+    // double-counts or is overwritten. Main thread only.
+    void AdvanceGameTime(float a_hours)
+    {
         auto* cal = RE::Calendar::GetSingleton();
-        if (cal && cal->gameDaysPassed) {
-            cal->gameDaysPassed->value += a_h / 24.0f;  // bumps the master clock (gameHour derives from it)
+        if (cal && cal->gameHour && a_hours > 0.0f) {
+            cal->gameHour->value += a_hours;
         }
     }
 
@@ -472,6 +480,16 @@ namespace AddictionFramework
         auto* player = RE::PlayerCharacter::GetSingleton();
         if (!player || player->IsDead()) {
             return false;
+        }
+        // A previous blackout is still playing out: the default fade, or any scenario quest still running.
+        if (_phase != FadePhase::kIdle) {
+            return false;
+        }
+        for (const auto& o : _outcomes) {
+            if (auto* quest = o.quest ? RE::TESForm::LookupByID<RE::TESQuest>(o.quest) : nullptr;
+                quest && !quest->IsStopped()) {
+                return false;
+            }
         }
         // (4) movement controls disabled → a scripted scene/animation owns the player (OStim, SexLab, vanilla
         // sequences, carriage rides, etc.). The broadest guard.
@@ -492,7 +510,7 @@ namespace AddictionFramework
         }
         // (3) a config-listed transport-unsafe quest is running.
         for (auto q : _excludeQuests) {
-            if (auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(q); quest && quest->IsRunning()) {
+            if (auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(q); quest && !quest->IsStopped()) {
                 return false;
             }
         }

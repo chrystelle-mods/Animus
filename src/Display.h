@@ -4,7 +4,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace AddictionFramework
+namespace Animus
 {
     // One actor-value reduction within a consequence effect. A container spell's blank pool is stamped
     // from a list of these at load (Mechanism B): each used blank gets one SubEffect's actor value, and
@@ -17,9 +17,9 @@ namespace AddictionFramework
     };
 
     // Applies each addiction/withdrawal consequence as a CONTAINER spell whose blank Peak-Value-Modifier
-    // effects AF retargets to the configured actor values at load (DESIGN §5.1 + Mechanism B, proven by
+    // effects Animus retargets to the configured actor values at load (DESIGN §5.1 + Mechanism B, proven by
     // Spike C: editing `EffectSetting::data.primaryAV` before AddSpell retargets which AV the effect hits).
-    // Used blanks are visible + AF-named; unused blanks are hidden (HideInUI). Each blank's magnitude IS
+    // Used blanks are visible + Animus-named; unused blanks are hidden (HideInUI). Each blank's magnitude IS
     // the real reduction and scales with level; the spell is re-applied only on a meaningful drift.
     //
     // Keyed by container-spell FormID, so any number of categories are handled independently.
@@ -29,7 +29,7 @@ namespace AddictionFramework
         static EffectManager* GetSingleton();
 
         // Configure a container spell's blank pool from a sub-effect list (ONCE, at load): retarget each
-        // used blank's actor value, set its Detrimental sign, stamp AF's display name, and HIDE the unused
+        // used blank's actor value, set its Detrimental sign, stamp Animus's display name, and HIDE the unused
         // blanks. Stores the sub-effects for later scaling. `a_spellID` = the container spell.
         void ConfigureEffect(RE::FormID a_spellID, const std::vector<SubEffect>& a_effects, bool a_detrimental,
                              const std::string& a_name);

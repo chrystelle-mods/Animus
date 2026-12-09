@@ -1,4 +1,7 @@
 #include "Addiction.h"
+#include "Settings.h"
+
+#include <random>
 
 #include "Blackout.h"
 #include "Display.h"
@@ -20,8 +23,8 @@ namespace
     }
 
     // Case-sensitive suffix test (callers lowercase first). Used for the OStim `nostrip`-style keyword
-    // match: a modifier keyword's editorID need only END WITH the AF token, so a modder's own
-    // `MyMod_AF_ModGain` (their plugin, no AF master) is recognized (§7).
+    // match: a modifier keyword's editorID need only END WITH the Animus token, so a modder's own
+    // `MyModIdModGain` (their plugin, no Animus master) is recognized (§7).
     bool EndsWith(const std::string& a_s, const std::string& a_suffix)
     {
         return a_s.size() >= a_suffix.size() &&
@@ -29,7 +32,7 @@ namespace
     }
 }
 
-namespace AddictionFramework
+namespace Animus
 {
     // How often (real seconds) the tick refreshes applied effects.
     static constexpr float kTickIntervalSec = 2.0f;
@@ -166,7 +169,7 @@ namespace AddictionFramework
         DriveGlobals(a_cat, a_st, stage, a_now);
 
         // Blackout tier: edge-detect the higher threshold FIRST, so a fire's window-clear is seen by the
-        // acute pass below (dropping the Drunk status + firing AF_OnAcuteEnd in the same update).
+        // acute pass below (dropping the Drunk status + firing Animus_OnAcuteEnd in the same update).
         DriveBlackout(a_category, a_st, a_cat, a_now);
 
         // Acute axis: toggle the (possibly shared) marker ability from the trailing-window potency sum. Runs
@@ -176,7 +179,7 @@ namespace AddictionFramework
         if (stage != a_st.lastStage) {
             logger::info("Stage change cat={:08X}: {} -> {}", a_category, static_cast<std::int32_t>(a_st.lastStage),
                          static_cast<std::int32_t>(stage));
-            FireEvent("AF_OnStageChanged", a_category, static_cast<float>(static_cast<std::int32_t>(stage)));
+            FireEvent("Animus_OnStageChanged", a_category, static_cast<float>(static_cast<std::int32_t>(stage)));
             a_st.lastStage = stage;
         }
     }
@@ -218,6 +221,19 @@ namespace AddictionFramework
                 }
             }
         }
+        if (a_cat.tierGlobal) {
+            float tier = 0.0f;
+            for (const float t : a_cat.tierThresholds) {
+                if (a_st.level >= t) {
+                    tier += 1.0f;
+                }
+            }
+            if (auto* g = RE::TESForm::LookupByID<RE::TESGlobal>(a_cat.tierGlobal)) {
+                if (g->value != tier) {
+                    g->value = tier;
+                }
+            }
+        }
     }
 
     // --- acute status (§7) ---------------------------------------------------------------------------
@@ -244,13 +260,13 @@ namespace AddictionFramework
         // Per-category edge event (fires for THIS category regardless of the shared-spell state below).
         if (want != a_st.inAcuteStatus) {
             a_st.inAcuteStatus = want;  // a_st aliases the _states entry, so the reconcile below sees it
-            FireEvent(want ? "AF_OnAcuteStart" : "AF_OnAcuteEnd", a_category, want ? 1.0f : 0.0f);
+            FireEvent(want ? "Animus_OnAcuteStart" : "Animus_OnAcuteEnd", a_category, want ? 1.0f : 0.0f);
             logger::info("Acute {}: cat={:08X} (sum {:.2f} vs threshold {:.2f})", want ? "ON" : "off", a_category,
                          RecentPotency(a_st, a_cat.acuteWindowHours, a_now), a_cat.acuteThreshold);
         }
 
         // Reconcile the (possibly SHARED) effect ability: on iff ANY acute-enabled category selecting this
-        // same spell is currently active. AF is a pure applicator — only Add/RemoveSpell, never the MGEF.
+        // same spell is currently active. Animus is a pure applicator — only Add/RemoveSpell, never the MGEF.
         bool anyActive = false;
         for (const auto& [key, other] : _states) {
             const Category* oc = FindCategory(key);
@@ -282,11 +298,30 @@ namespace AddictionFramework
         const bool  over = sum >= a_cat.blackoutThreshold;
 
         if (!over) {
-            a_st.blackoutArmed = true;  // re-arm once the window falls back below the threshold
+            a_st.blackoutArmed   = true;  // re-arm once the window falls back below the threshold
+            a_st.blackoutPending = false;
             return;
         }
         if (!a_st.blackoutArmed) {
             return;  // already fired this bender — wait for the window to drain below threshold and re-arm
+        }
+        // Blackout Chance: roll once per consumption (starting with the one that reached the threshold).
+        if (!a_st.blackoutPending) {
+            if (a_st.lastUseHour <= a_st.blackoutRolledHour) {
+                return;  // no new consumption since the last roll
+            }
+            a_st.blackoutRolledHour = a_st.lastUseHour;
+            const int chance = Settings::BlackoutChance();
+            if (chance < 100) {
+                static thread_local std::mt19937 rng{ std::random_device{}() };
+                const int roll = std::uniform_int_distribution<int>(1, 100)(rng);
+                if (roll > chance) {
+                    logger::info("Blackout roll: cat={:08X} roll {} > chance {} — stayed conscious.", a_category,
+                                 roll, chance);
+                    return;
+                }
+            }
+            a_st.blackoutPending = true;
         }
         // Safety: a blackout yanks the player (teleport/fade), which is unsafe mid-dialogue, on a mount, in a
         // scene/animation, etc. DEFER without disarming — so it fires the moment it's safe again, as long as
@@ -297,13 +332,14 @@ namespace AddictionFramework
 
         // Fire ONE blackout. Disarm (re-arms only after the window drains below threshold — sober off and
         // chug again to re-trigger), then CLEAR the acute window so the player "sleeps it off": DriveAcute
-        // (called right after, in UpdateState) then sees the empty window and drops Drunk + fires AF_OnAcuteEnd.
-        a_st.blackoutArmed = false;
+        // (called right after, in UpdateState) then sees the empty window and drops Drunk + fires Animus_OnAcuteEnd.
+        a_st.blackoutArmed   = false;
+        a_st.blackoutPending = false;
         a_st.recentUses.clear();
 
         logger::info("BLACKOUT: cat={:08X} (window sum {:.2f} >= threshold {:.2f})", a_category, sum,
                      a_cat.blackoutThreshold);
-        FireEvent("AF_OnBlackout", a_category, sum);
+        FireEvent("Animus_OnBlackout", a_category, sum);
 
         // Hand off to the outcome selector: a registered scenario quest, or the built-in default fade+skip.
         BlackoutManager::GetSingleton()->OnBlackout(a_category);
@@ -326,8 +362,8 @@ namespace AddictionFramework
     }
 
     // Scan the player's active magic effects; sum the magnitude of every effect carrying a keyword whose
-    // editorID ends with this kind's AF token (global) or `<token>_<category>` (category-specific). Flexible
-    // suffix match (OStim `nostrip` model) → a modder's own keyword works with no AF master. Self-healing:
+    // editorID ends with this kind's Animus token (global) or `<token>_<category>` (category-specific). Flexible
+    // suffix match (OStim `nostrip` model) → a modder's own keyword works with no Animus master. Self-healing:
     // an inactive/dispelled effect is skipped, so a removed modifier drops out on its own.
     float AddictionManager::KeywordModifierPercent(std::uint32_t a_key, ModKind a_kind) const
     {
@@ -343,9 +379,9 @@ namespace AddictionFramework
 
         const char* token = nullptr;
         switch (a_kind) {
-        case ModKind::kGain:       token = "af_modgain"; break;
-        case ModKind::kDecay:      token = "af_hastendecay"; break;
-        case ModKind::kWithdrawal: token = "af_suppresswithdrawal"; break;
+        case ModKind::kGain:       token = "animusmodgain"; break;
+        case ModKind::kDecay:      token = "animushastendecay"; break;
+        case ModKind::kWithdrawal: token = "animussuppresswithdrawal"; break;
         default:                   return 0.0f;
         }
         const std::string globalTok  = token;
@@ -397,6 +433,9 @@ namespace AddictionFramework
             logger::warn("RegisterUse: no category registered for {:08X} — ignoring use.", a_category);
             return 0.0f;
         }
+        if (!Settings::IsCategoryEnabled(NameForKey(a_category))) {
+            return 0.0f;
+        }
         const float now = Now();
         auto&       st  = _states[a_category];
 
@@ -422,7 +461,7 @@ namespace AddictionFramework
         }
 
         UpdateState(a_category, st, *cat, now);
-        FireEvent("AF_OnUse", a_category, gain);  // fired for every use (any trigger source, §12)
+        FireEvent("Animus_OnUse", a_category, gain);  // fired for every use (any trigger source, §12)
 
         logger::info("RegisterUse: cat={:08X} potency={:.2f} gain={:.2f} -> level={:.2f}", a_category, a_potency, gain,
                      st.level);
@@ -527,7 +566,7 @@ namespace AddictionFramework
         }
         auto* player = RE::PlayerCharacter::GetSingleton();
         auto* spell  = RE::TESForm::LookupByID<RE::SpellItem>(it->second);
-        // AF ref-count-applies the shared acute spell in DriveAcute, so HasSpell IS the live "is this status
+        // Animus ref-count-applies the shared acute spell in DriveAcute, so HasSpell IS the live "is this status
         // active across any category" answer.
         return player && spell && player->HasSpell(spell);
     }
@@ -566,13 +605,42 @@ namespace AddictionFramework
         it->second.level    = 0.0f;
         it->second.addicted = false;
         UpdateState(a_category, it->second, *cat, now);  // strips effects, fires stage→clean
-        FireEvent("AF_OnCured", a_category, 0.0f);
+        FireEvent("Animus_OnCured", a_category, 0.0f);
         logger::info("Cure: cat={:08X}.", a_category);
+    }
+
+    bool AddictionManager::HasAnyState() const
+    {
+        return std::ranges::any_of(_states, [](const auto& a_kv) {
+            return a_kv.second.level > 0.0f || a_kv.second.addicted || !a_kv.second.recentUses.empty();
+        });
+    }
+
+    void AddictionManager::CureDisabledCategories()
+    {
+        for (const auto& [name, key] : _categoryNames) {
+            const auto it = _states.find(key);
+            if (it != _states.end() && !Settings::IsCategoryEnabled(name) &&
+                (it->second.level > 0.0f || it->second.addicted || it->second.inAcuteStatus)) {
+                Cure(key);
+            }
+        }
+    }
+
+    std::vector<std::string> AddictionManager::ActiveCategoryNames() const
+    {
+        std::vector<std::string> names;
+        names.reserve(_categoryNames.size());
+        for (const auto& [name, key] : _categoryNames) {
+            names.push_back(name);
+        }
+        std::ranges::sort(names);
+        return names;
     }
 
     void AddictionManager::CureAll()
     {
-        // Player-facing cleanup ("remove all Addiction Framework effects"): cure every category the player has
+        // Player-facing cleanup ("remove all Animus effects"): cure every category the player has
         // state for (level→0, latch off, acute window cleared) — UpdateState then strips the consequence +
         // acute spells and cleans the data-out globals — then belt-and-suspenders strip every category's
         // applied effect + acute spell straight off the player.
@@ -587,7 +655,7 @@ namespace AddictionFramework
             st.addicted = false;
             st.recentUses.clear();
             UpdateState(key, st, *cat, now);
-            FireEvent("AF_OnCured", key, 0.0f);
+            FireEvent("Animus_OnCured", key, 0.0f);
             ++cured;
         }
         EffectManager::GetSingleton()->ClearAll();
@@ -601,7 +669,7 @@ namespace AddictionFramework
                 }
             }
         }
-        logger::info("CureAll: cured {} categor(ies) + stripped all AF effects from the player.", cured);
+        logger::info("CureAll: cured {} categor(ies) + stripped all Animus effects from the player.", cured);
     }
 
     void AddictionManager::ResetWithdrawalTimer(std::uint32_t a_category)
@@ -715,7 +783,7 @@ namespace AddictionFramework
     void AddictionManager::Save(SKSE::SerializationInterface* a_intfc)
     {
         if (!a_intfc->OpenRecord(kSerializationType, kSerializationVersion)) {
-            logger::error("AF: failed to open save record.");
+            logger::error("Animus: failed to open save record.");
             return;
         }
 
@@ -744,7 +812,7 @@ namespace AddictionFramework
             const std::uint8_t barmed = st.blackoutArmed ? 1 : 0;
             a_intfc->WriteRecordData(&barmed, sizeof(barmed));
         }
-        logger::info("AF: saved {} state(s).", count);
+        logger::info("Animus: saved {} state(s).", count);
 
         // Script rate-modifier offsets (§7) — a separate record, keyed by the same group FormID.
         if (a_intfc->OpenRecord(kModifierType, kSerializationVersion)) {
@@ -756,9 +824,9 @@ namespace AddictionFramework
                 a_intfc->WriteRecordData(&m.decay, sizeof(m.decay));
                 a_intfc->WriteRecordData(&m.withdrawal, sizeof(m.withdrawal));
             }
-            logger::info("AF: saved {} script-modifier set(s).", mcount);
+            logger::info("Animus: saved {} script-modifier set(s).", mcount);
         } else {
-            logger::error("AF: failed to open script-modifier save record.");
+            logger::error("Animus: failed to open script-modifier save record.");
         }
 
         // Blackout scenario chances (§11 / Menu) — a separate 'BLKO' record on the same co-save stream.
@@ -775,7 +843,7 @@ namespace AddictionFramework
         std::uint32_t length  = 0;
         while (a_intfc->GetNextRecordInfo(type, version, length)) {
             if (version != kSerializationVersion) {
-                logger::warn("AF: record {:08X} version {} != {}, skipping.", type, version, kSerializationVersion);
+                logger::warn("Animus: record {:08X} version {} != {}, skipping.", type, version, kSerializationVersion);
                 continue;
             }
 
@@ -814,7 +882,7 @@ namespace AddictionFramework
                     // Consequence effects are re-derived by the tick from level/stage after load.
                     std::uint32_t newKey = key;
                     if (!a_intfc->ResolveFormID(key, newKey)) {
-                        logger::warn("AF: could not resolve category {:08X}; dropping state.", key);
+                        logger::warn("Animus: could not resolve category {:08X}; dropping state.", key);
                         continue;
                     }
                     _states[newKey] = st;
@@ -831,7 +899,7 @@ namespace AddictionFramework
                     a_intfc->ReadRecordData(&m.withdrawal, sizeof(m.withdrawal));
                     std::uint32_t newKey = key;
                     if (!a_intfc->ResolveFormID(key, newKey)) {
-                        logger::warn("AF: could not resolve modifier category {:08X}; dropping.", key);
+                        logger::warn("Animus: could not resolve modifier category {:08X}; dropping.", key);
                         continue;
                     }
                     _scriptModifiers[newKey] = m;
@@ -839,10 +907,10 @@ namespace AddictionFramework
             } else if (type == BlackoutManager::kChancesRecord) {  // blackout scenario chances (§11 / Menu)
                 BlackoutManager::GetSingleton()->ReadChances(a_intfc);
             } else {
-                logger::warn("AF: unexpected record {:08X}, skipping.", type);
+                logger::warn("Animus: unexpected record {:08X}, skipping.", type);
             }
         }
-        logger::info("AF: loaded {} state(s), {} script-modifier set(s).", _states.size(), _scriptModifiers.size());
+        logger::info("Animus: loaded {} state(s), {} script-modifier set(s).", _states.size(), _scriptModifiers.size());
     }
 
     void AddictionManager::Revert()
@@ -852,6 +920,6 @@ namespace AddictionFramework
         _tickAccum = 0.0f;
         BlackoutManager::GetSingleton()->RevertChances();  // scenario chances → authored defaults
         BlackoutManager::GetSingleton()->ResetFade();      // stop any in-progress fade
-        logger::info("AF: reverted state.");
+        logger::info("Animus: reverted state.");
     }
 }

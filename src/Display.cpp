@@ -13,7 +13,7 @@ namespace
     // magnitude — e.g. "Stamina reduced by 50. Health reduced by 50. Magicka reduced by 50." One MGEF can
     // only expand its own <mag>, so the numbers are computed and baked here (refreshed on each drift-apply)
     // rather than left as a <mag> token.
-    std::string ComposeDescription(const std::vector<AddictionFramework::SubEffect>& a_effects, bool a_detrimental,
+    std::string ComposeDescription(const std::vector<Animus::SubEffect>& a_effects, bool a_detrimental,
                                    float a_level)
     {
         std::string out;
@@ -31,7 +31,7 @@ namespace
     }
 }
 
-namespace AddictionFramework
+namespace Animus
 {
     EffectManager* EffectManager::GetSingleton()
     {
@@ -130,7 +130,7 @@ namespace AddictionFramework
 
         // All Add/RemoveSpell go through the task queue: the active-effect mutation (and the HUD
         // onEffectRemoved/onEffectAdded it dispatches) then lands at the engine's main-thread task
-        // point, not inside AF's inline frame hook or on whatever thread a Papyrus/event caller used.
+        // point, not inside Animus's inline frame hook or on whatever thread a Papyrus/event caller used.
         auto* task = SKSE::GetTaskInterface();
         if (!task) {
             return;  // no safe point to defer to — leave bookkeeping untouched so the next tick retries

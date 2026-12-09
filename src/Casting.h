@@ -1,6 +1,6 @@
 #pragma once
 
-namespace AddictionFramework::CastingSpike
+namespace Animus::CastingSpike
 {
     // Recon spike for the planned CASTING trigger (DESIGN §12): detect a PLAYER spell cast and read its
     // school, to prove the seam before wiring it to the level engine. Log-only — no engine effect yet.

@@ -1,0 +1,41 @@
+{
+  "categories": {
+    "alcohol": {
+      "archetype": "fast-onset-fast-fade",
+      "addictionThreshold": 2.0,
+      "hoursToWithdrawal": 12.0,
+      "addiction":  [ { "av": "MagickaRateMult", "max": 100.0 } ],
+      "withdrawal": [ { "av": "StaminaRateMult", "max": 100.0 } ],
+      "acute":    { "threshold": 0.5, "windowHours": 1.0, "effect": "Drunk" },
+      "blackout": { "threshold": 0.8, "windowHours": 1.0 }
+    }
+  },
+  "consumables": {
+    "Skyrim.esm|0x034C5E":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x09380D":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x02C35A":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x0F693F":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x0508CA":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x034C5D":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x0555E8":      { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x107A8A":      { "category": "alcohol", "potency": 0.15 },
+    "Dragonborn.esm|0x03572F":  { "category": "alcohol", "potency": 0.15 },
+    "Dragonborn.esm|0x0248CE":  { "category": "alcohol", "potency": 0.15 },
+    "Dragonborn.esm|0x0248CC":  { "category": "alcohol", "potency": 0.15 },
+    "Skyrim.esm|0x01895F":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x085368":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x03133B":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x0C5349":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x03133C":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x0C5348":      { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x0F257E":      { "category": "alcohol", "potency": 0.25 },
+    "HearthFires.esm|0x003536": { "category": "alcohol", "potency": 0.25 },
+    "HearthFires.esm|0x003535": { "category": "alcohol", "potency": 0.25 },
+    "Dragonborn.esm|0x0320DF":  { "category": "alcohol", "potency": 0.25 },
+    "Skyrim.esm|0x0D055E":      { "category": "alcohol", "potency": 0.4 },
+    "Skyrim.esm|0x036D53":      { "category": "alcohol", "potency": 0.4 },
+    "Skyrim.esm|0x0B91D7":      { "category": "alcohol", "potency": 0.4 },
+    "Dragonborn.esm|0x024E0B":  { "category": "alcohol", "potency": 0.4 },
+    "Dragonborn.esm|0x0207E6":  { "category": "alcohol", "potency": 0.4 }
+  }
+}
