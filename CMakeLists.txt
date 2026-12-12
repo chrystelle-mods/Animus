@@ -34,12 +34,25 @@ set(sources
     src/Papyrus.cpp
     src/Addiction.cpp
     src/Blackout.cpp
+    src/OStimScene.cpp
     src/Display.cpp
     src/Config.cpp
     src/Casting.cpp
     src/UI.cpp
     src/PluginAPI.cpp
     src/Settings.cpp
+    src/Psyche/Model.cpp
+    src/Psyche/Personality.cpp
+    src/Psyche/Definitions.cpp
+    src/Psyche/Engine.cpp
+    src/Psyche/World.cpp
+    src/Psyche/Bus.cpp
+    src/Psyche/Runtime.cpp
+    src/Psyche/PapyrusPsyche.cpp
+    src/Psyche/Inspector.cpp
+    src/Psyche/ExternalArousal.cpp
+    src/Psyche/Scenes.cpp
+    src/SkyrimNet/Bridge.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${sources}
@@ -50,6 +63,7 @@ target_include_directories(${PROJECT_NAME}
     PRIVATE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/api>                        # shipped C++ API header
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/extern/OStim>               # vendored OStim plugin interface
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/extern/SKSEMenuFramework>)  # vendored menu header
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)

@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "substances": {
+    "alcohol": {
+      "keyword": "AnimusAlcohol",
+      "windowHours": 4.0,
+      "threshold": 1.5,
+      "offsets": {
+        "Prudence": -0.6,
+        "SocialBoldness": { "base": 0.3, "terms": { "Sociability": 0.4 } },
+        "Patience": { "base": -0.3, "terms": { "Patience": 0.4 } },
+        "Liveliness": { "base": 0.0, "terms": { "Liveliness": 0.6 } },
+        "Anxiety": -0.4,
+        "Fearfulness": -0.3
+      }
+    },
+    "skooma": {
+      "keyword": "AnimusSkooma",
+      "windowHours": 6.0,
+      "threshold": 1.0,
+      "offsets": {
+        "Prudence": -0.7,
+        "SocialBoldness": 0.3,
+        "Patience": -0.3,
+        "Liveliness": 0.5,
+        "Anxiety": -0.5,
+        "Fearfulness": -0.5,
+        "SocialSelfEsteem": 0.4
+      }
+    },
+    "cannabis": {
+      "keyword": "AnimusCannabis",
+      "windowHours": 3.0,
+      "threshold": 1.0,
+      "offsets": {
+        "Prudence": -0.2,
+        "Patience": 0.3,
+        "Liveliness": { "base": -0.2, "terms": { "Liveliness": 0.3 } },
+        "Anxiety": { "base": -0.3, "terms": { "Anxiety": 0.6 } },
+        "Diligence": -0.4,
+        "AestheticAppreciation": 0.3,
+        "Inquisitiveness": 0.3
+      }
+    },
+    "caffeine": {
+      "windowHours": 4.0,
+      "threshold": 1.5,
+      "inebriating": false,
+      "offsets": { "Liveliness": 0.3, "Diligence": 0.2, "Anxiety": 0.1 }
+    },
+    "gambling": {
+      "windowHours": 3.0,
+      "threshold": 2.0,
+      "inebriating": false,
+      "offsets": { "Prudence": -0.2 }
+    },
+    "combat": {
+      "inebriating": false,
+      "offsets": {
+        "Anxiety": 0.4,
+        "Patience": -0.4,
+        "Fearfulness": { "base": 0.1, "terms": { "Fearfulness": 0.6, "SocialBoldness": -0.4 } }
+      }
+    },
+    "stress": {
+      "inebriating": false,
+      "offsets": { "Anxiety": 0.5, "Patience": -0.3, "Liveliness": -0.4 }
+    }
+  }
+}

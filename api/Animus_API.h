@@ -67,6 +67,11 @@
 
 #include <cstdint>
 
+namespace RE
+{
+    class Actor;
+}
+
 namespace AnimusAPI
 {
     // ABI version of the interface below. Bumped only when the interface changes. New versions are
@@ -77,8 +82,10 @@ namespace AnimusAPI
         kInterfaceVersion1 = 1,
         kInterfaceVersion2 = 2,  // adds IsAcuteEffectActive (IVAnimus2)
         kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAnimus3)
+        kInterfaceVersion4 = 4,  // adds the NPC model: personality, mood, vectors, Id, arousal (IVAnimus4)
+        kInterfaceVersion5 = 5,  // adds blackout state and blocking (IVAnimus5)
 
-        kInterfaceVersionLatest = kInterfaceVersion3,
+        kInterfaceVersionLatest = kInterfaceVersion5,
     };
 
     // Animus's SKSE plugin name — the sender to filter on (mechanism B) and the DLL to look up (mechanism A).
@@ -214,6 +221,52 @@ namespace AnimusAPI
         // `Animus<Cat>AcutePercent` GlobalFloat (for CK/OAR/dialogue conditions). Unknown / not-acute → 0.
         [[nodiscard]] virtual float GetAcutePercent(const char* a_category) = 0;
     };
+
+    // ───────────────────────────────────────────────────────────────────────────────────────────────
+    // v4 — the NPC model (DESIGN §4). Actor-keyed; every value 0–100 (50 = average, or neutral for mood).
+    // Names are case-insensitive ("SocialBoldness", "drink", "grief"). Main-thread only.
+    // ───────────────────────────────────────────────────────────────────────────────────────────────
+    class IVAnimus4 : public IVAnimus3
+    {
+    public:
+        [[nodiscard]] virtual float GetFacet(RE::Actor* a_actor, const char* a_facet, bool a_baseline) = 0;
+        [[nodiscard]] virtual float GetFactor(RE::Actor* a_actor, const char* a_factor, bool a_baseline) = 0;
+        // All 25 facets at once, in the DESIGN §2.1 order (Sincerity … Altruism).
+        virtual void GetFacets(RE::Actor* a_actor, float a_out[25], bool a_baseline) = 0;
+        [[nodiscard]] virtual float GetMood(RE::Actor* a_actor, const char* a_dimension) = 0;
+        [[nodiscard]] virtual float GetVector(RE::Actor* a_actor, const char* a_vector, RE::Actor* a_target, bool a_baseline) = 0;
+        [[nodiscard]] virtual float GetAttraction(RE::Actor* a_actor, RE::Actor* a_target) = 0;
+        [[nodiscard]] virtual float GetInterest(RE::Actor* a_actor, RE::Actor* a_target) = 0;
+        [[nodiscard]] virtual float GetArousal(RE::Actor* a_actor) = 0;
+        [[nodiscard]] virtual float GetStress(RE::Actor* a_actor) = 0;
+        [[nodiscard]] virtual float GetSubstanceLevel(RE::Actor* a_actor, const char* a_substance) = 0;
+        [[nodiscard]] virtual bool  IsActorIntoxicated(RE::Actor* a_actor) = 0;
+        [[nodiscard]] virtual bool  HasIdEntry(RE::Actor* a_actor, const char* a_kind, std::uint32_t a_targetFormID) = 0;
+        virtual void NotifyActorUse(RE::Actor* a_actor, const char* a_substance, float a_amount) = 0;
+        // Types: attack, insult, gift, help, trade, theft, rescue, betrayal, scene, victim, pregnancy.
+        virtual void ReportGameEvent(const char* a_type, RE::Actor* a_subject, RE::Actor* a_cause, float a_strength) = 0;
+        virtual void AddStress(RE::Actor* a_actor, float a_amount, std::uint32_t a_cueFormID) = 0;
+        virtual void AddIdEntry(RE::Actor* a_actor, const char* a_kind, std::uint32_t a_targetFormID, float a_strength,
+                                const char* a_visibility) = 0;
+        virtual void NudgeMood(RE::Actor* a_actor, float a_pleasure, float a_activation, float a_dominance) = 0;
+        virtual void TriggerCue(RE::Actor* a_actor, std::uint32_t a_cueFormID) = 0;
+        virtual void AddArousal(RE::Actor* a_actor, float a_amount) = 0;
+        virtual void RegisterClimax(RE::Actor* a_actor) = 0;
+    };
+
+    // v5 — blackouts. Listen for the "Animus_OnBlackout" mod event and cancel anything in progress; the
+    // outcome (teleport, time-skip) starts about a second later. Main-thread only.
+    class IVAnimus5 : public IVAnimus4
+    {
+    public:
+        // True from the moment a blackout fires until its fade or scenario quest has finished.
+        [[nodiscard]] virtual bool IsBlackoutActive() = 0;
+        // Hold blackouts back while your event runs. False = one is already under way: cancel your event.
+        // Expires by itself after a_seconds of unpaused real time (0 = 60, max 300); call again to renew.
+        // Cleared on load. Only the player can black out, so a block on an NPC always returns true.
+        virtual bool BlockBlackout(RE::Actor* a_actor, const char* a_modName, float a_seconds) = 0;
+        virtual void ReleaseBlackout(RE::Actor* a_actor, const char* a_modName) = 0;
+    };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -277,6 +330,22 @@ namespace AnimusAPI
     {
         static IVAnimus3* cached =
             static_cast<IVAnimus3*>(RequestAPIRaw(kInterfaceVersion3));
+        return cached;
+    }
+
+    // Acquire the v4 interface (the NPC model). Cached. nullptr = Animus absent OR older than v4.
+    [[nodiscard]] inline IVAnimus4* GetAPI4()
+    {
+        static IVAnimus4* cached =
+            static_cast<IVAnimus4*>(RequestAPIRaw(kInterfaceVersion4));
+        return cached;
+    }
+
+    // Acquire the v5 interface (blackouts). Cached. nullptr = Animus absent OR older than v5.
+    [[nodiscard]] inline IVAnimus5* GetAPI5()
+    {
+        static IVAnimus5* cached =
+            static_cast<IVAnimus5*>(RequestAPIRaw(kInterfaceVersion5));
         return cached;
     }
 }

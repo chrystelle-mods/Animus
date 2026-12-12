@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "vectors": {
+    "drink": {
+      "inputs": {
+        "facet.Anxiety": 0.3, "mood.pleasure": -0.4, "facet.Liveliness": 0.3, "facet.Sociability": 0.3,
+        "facet.Prudence": -0.4, "acute.alcohol": 0.4, "id.addiction:alcohol": 1.5
+      }
+    },
+    "gamble": {
+      "inputs": {
+        "facet.Prudence": -0.5, "facet.GreedAvoidance": -0.5, "mood.activation": 0.2,
+        "facet.SocialBoldness": 0.2, "id.addiction:gambling": 1.5
+      }
+    },
+    "aggression": {
+      "target": true,
+      "inputs": {
+        "facet.Patience": -0.5, "facet.Forgivingness": -0.4, "facet.Gentleness": -0.4, "mood.activation": 0.4,
+        "mood.pleasure": -0.3, "facet.Fearfulness": -0.2, "combat": 0.5, "stress": 0.2,
+        "target.grudge": 1.5, "target.relationship": -0.4
+      }
+    },
+    "flee": {
+      "inputs": {
+        "facet.Fearfulness": 0.5, "mood.dominance": -0.4, "mood.activation": 0.3, "id.trauma": 1.5, "stress": 0.5
+      }
+    },
+    "approach": {
+      "target": true,
+      "gate": "attraction",
+      "inputs": {
+        "facet.SocialBoldness": 0.5, "facet.SocialSelfEsteem": 0.3, "facet.Prudence": -0.3, "facet.Modesty": -0.2,
+        "arousal": 0.4, "mood.pleasure": 0.2, "target.interest": 1.0, "target.relationship": 0.2,
+        "target.revealing": 0.2, "target.drunk": 0.1, "bias": -0.3
+      }
+    },
+    "arousal": {
+      "inputs": {
+        "arousal": 1.5, "sex.libido": 0.4, "facet.Unconventionality": 0.2, "facet.Fearfulness": -0.2,
+        "mood.pleasure": 0.2, "bias": -0.9
+      }
+    }
+  }
+}

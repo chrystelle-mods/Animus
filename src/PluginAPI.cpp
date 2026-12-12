@@ -1,7 +1,9 @@
 #include "PluginAPI.h"
 
 #include "Addiction.h"
+#include "Blackout.h"
 #include "Animus_API.h"  // the shipped interface definition (api/)
+#include "Psyche/Engine.h"
 
 #include <algorithm>
 #include <cctype>
@@ -40,7 +42,7 @@ namespace
     // The concrete interface. A THIN export layer: every method forwards to AddictionManager, the same
     // singleton src/Papyrus.cpp's API_* natives call — no logic of its own. Main-thread only (documented
     // in the shipped header): these touch the manager, player, and magic effects.
-    class AnimusAPIImpl final : public AnimusAPI::IVAnimus3
+    class AnimusAPIImpl final : public AnimusAPI::IVAnimus5
     {
     public:
         std::uint32_t GetVersion() override { return AnimusAPI::kInterfaceVersionLatest; }
@@ -130,6 +132,89 @@ namespace
         float GetAcutePercent(const char* a_category) override
         {
             return AddictionManager::GetSingleton()->GetAcutePercent(KeyOf(a_category));
+        }
+
+        // --- v4: the NPC model ---
+        static Psyche::Engine* E() { return Psyche::Engine::GetSingleton(); }
+        static std::string S(const char* a) { return a ? a : ""; }
+        float GetFacet(RE::Actor* a, const char* facet, bool baseline) override
+        {
+            auto f = Psyche::ParseFacet(S(facet));
+            return a && f ? Psyche::ToPublic(E()->EffectiveFacets(a, baseline)[static_cast<std::size_t>(*f)]) : 50.0f;
+        }
+        float GetFactor(RE::Actor* a, const char* factor, bool baseline) override
+        {
+            auto i = Psyche::ParseFactor(S(factor));
+            return a && i ? Psyche::ToPublic(Psyche::FactorOf(E()->EffectiveFacets(a, baseline), *i)) : 50.0f;
+        }
+        void GetFacets(RE::Actor* a, float out[25], bool baseline) override
+        {
+            const auto f = a ? E()->EffectiveFacets(a, baseline) : Psyche::Facets{};
+            for (std::size_t i = 0; i < Psyche::kFacetCount; ++i) out[i] = Psyche::ToPublic(f[i]);
+        }
+        float GetMood(RE::Actor* a, const char* dim) override
+        {
+            auto d = Psyche::ParseMood(S(dim));
+            return a && d ? Psyche::ToPublic(E()->GetMood(a).Get(*d)) : 50.0f;
+        }
+        float GetVector(RE::Actor* a, const char* v, RE::Actor* t, bool baseline) override { return a ? E()->Vector(a, S(v), t, baseline) : 50.0f; }
+        float GetAttraction(RE::Actor* a, RE::Actor* t) override { return E()->Attraction(a, t) * 100.0f; }
+        float GetInterest(RE::Actor* a, RE::Actor* t) override { return E()->Interest(a, t) * 100.0f; }
+        float GetArousal(RE::Actor* a) override { return a ? E()->Arousal(a) * 100.0f : 0.0f; }
+        float GetStress(RE::Actor* a) override { return a ? E()->Stress(a) * 100.0f : 0.0f; }
+        float GetSubstanceLevel(RE::Actor* a, const char* sub) override { return a ? E()->SubstanceLevel(a, S(sub)) * 100.0f : 0.0f; }
+        bool  IsActorIntoxicated(RE::Actor* a) override { return a && E()->IsIntoxicated(a); }
+        bool  HasIdEntry(RE::Actor* a, const char* kind, std::uint32_t target) override
+        {
+            auto k = Psyche::ParseIdKind(S(kind));
+            if (!a || !k) return false;
+            for (const auto& e : E()->IdEntries(a)) {
+                if (e.kind == *k && (!target || e.target == target)) return true;
+            }
+            return false;
+        }
+        void NotifyActorUse(RE::Actor* a, const char* sub, float amount) override { E()->NotifyUse(a, S(sub), amount); }
+        void ReportGameEvent(const char* type, RE::Actor* subject, RE::Actor* cause, float strength) override
+        {
+            if (!subject) return;
+            const auto t = Psyche::Normalize(S(type));
+            const float s = std::clamp(strength, 0.0f, 3.0f);
+            if (t == "attack") E()->NoteAttacked(subject, cause);
+            else if (t == "insult" || t == "humiliation") E()->AddShift(subject, -0.2f * s, 0.3f * s, -0.3f * s);
+            else if (t == "gift") E()->AddShift(subject, 0.3f * s, 0.0f, 0.1f * s);
+            else if (t == "help" || t == "healed") E()->AddShift(subject, 0.2f * s, -0.1f * s, 0.1f * s);
+            else if (t == "trade") E()->AddShift(subject, 0.1f * s, 0.0f, 0.0f);
+            else if (t == "theft" || t == "robbed") E()->AddShift(subject, -0.2f * s, 0.2f * s, -0.2f * s);
+            else if (t == "rescue") E()->NoteRescue(subject, cause);
+            else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID());
+            else if (t == "scene" || t == "consensualscene") E()->AddShift(subject, 0.3f * s, -0.3f * s, 0.0f);
+            else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0);
+            else if (t == "pregnant" || t == "pregnancy") E()->AddShift(subject, 0.1f * s, 0.1f * s, 0.0f);
+        }
+        void AddStress(RE::Actor* a, float amount, std::uint32_t cue) override { E()->AddStress(a, std::clamp(amount, 0.0f, 100.0f) / 100.0f, cue); }
+        void AddIdEntry(RE::Actor* a, const char* kind, std::uint32_t target, float strength, const char* vis) override
+        {
+            auto k = Psyche::ParseIdKind(S(kind));
+            if (!a || !k) return;
+            Psyche::IdEntry e;
+            e.kind = *k; e.target = target; e.strength = std::clamp(strength, 0.0f, 100.0f) / 100.0f;
+            e.visibility = Psyche::ParseVisibility(S(vis)).value_or(Psyche::Visibility::Private);
+            E()->AddIdEntry(a, e);
+        }
+        void NudgeMood(RE::Actor* a, float p, float act, float d) override { E()->AddShift(a, p / 100.0f, act / 100.0f, d / 100.0f); }
+        void TriggerCue(RE::Actor* a, std::uint32_t cue) override { E()->TriggerCue(a, cue, 1.0f); }
+        void AddArousal(RE::Actor* a, float amount) override { E()->AddArousal(a, amount / 100.0f); }
+        void RegisterClimax(RE::Actor* a) override { E()->RegisterClimax(a); }
+
+        // --- v5: blackouts ---
+        bool IsBlackoutActive() override { return BlackoutManager::GetSingleton()->IsActive(); }
+        bool BlockBlackout(RE::Actor* a, const char* mod, float seconds) override
+        {
+            return a && (!a->IsPlayerRef() || BlackoutManager::GetSingleton()->Block(S(mod), seconds));
+        }
+        void ReleaseBlackout(RE::Actor* a, const char* mod) override
+        {
+            if (a && a->IsPlayerRef()) BlackoutManager::GetSingleton()->Release(S(mod));
         }
     };
 

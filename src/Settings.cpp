@@ -16,6 +16,7 @@ namespace
     std::mutex                  g_lock;
     std::map<std::string, bool> g_categories;
     int                         g_blackoutChance = 100;
+    Animus::Settings::PsycheSettings g_psyche;
 
     std::string Lower(std::string a_s)
     {
@@ -31,6 +32,7 @@ namespace Animus::Settings
         std::scoped_lock lk(g_lock);
         g_categories.clear();
         g_blackoutChance = 100;
+        g_psyche         = {};
 
         std::error_code ec;
         if (!fs::exists(kPath, ec)) {
@@ -48,6 +50,24 @@ namespace Animus::Settings
                     }
                 }
             }
+            if (auto p = j.find("psyche"); p != j.end() && p->is_object()) {
+                auto& s = g_psyche;
+                s.sameSexPercent     = std::clamp(p->value("sameSexPercent", s.sameSexPercent), 0, 100);
+                s.bisexualPercent    = std::clamp(p->value("bisexualPercent", s.bisexualPercent), 0, 100);
+                s.worldLibido        = std::clamp(p->value("worldLibido", s.worldLibido), -50.0f, 50.0f);
+                s.faithfulness       = std::clamp(p->value("faithfulness", s.faithfulness), 0, 2);
+                s.useBodyGender      = p->value("useBodyGender", s.useBodyGender);
+                s.worldEvents        = p->value("worldEvents", s.worldEvents);
+                s.worldEventStrength = std::clamp(p->value("worldEventStrength", s.worldEventStrength), 0, 2);
+                s.romance            = p->value("romance", s.romance);
+                s.approachMen        = p->value("approachMen", s.approachMen);
+                s.approachWomen      = p->value("approachWomen", s.approachWomen);
+                s.spousesInterested  = p->value("spousesInterested", s.spousesInterested);
+                s.reactToPlayerState = p->value("reactToPlayerState", s.reactToPlayerState);
+                s.cravingMessages    = p->value("cravingMessages", s.cravingMessages);
+                s.snPulls            = p->value("snPulls", s.snPulls);
+                s.snNudges           = std::clamp(p->value("snNudges", s.snNudges), 0, 3);
+            }
             logger::info("Settings: loaded (blackoutChance {}, {} category switch(es)).", g_blackoutChance,
                          g_categories.size());
         } catch (const std::exception& e) {
@@ -62,6 +82,16 @@ namespace Animus::Settings
             std::scoped_lock lk(g_lock);
             j["blackoutChance"] = g_blackoutChance;
             j["categories"]     = g_categories;
+            const auto& s       = g_psyche;
+            j["psyche"]         = {
+                { "sameSexPercent", s.sameSexPercent }, { "bisexualPercent", s.bisexualPercent },
+                { "worldLibido", s.worldLibido }, { "faithfulness", s.faithfulness },
+                { "useBodyGender", s.useBodyGender }, { "worldEvents", s.worldEvents },
+                { "worldEventStrength", s.worldEventStrength }, { "romance", s.romance },
+                { "approachMen", s.approachMen }, { "approachWomen", s.approachWomen },
+                { "spousesInterested", s.spousesInterested }, { "reactToPlayerState", s.reactToPlayerState },
+                { "cravingMessages", s.cravingMessages }, { "snPulls", s.snPulls }, { "snNudges", s.snNudges }
+            };
         }
         try {
             std::ofstream out(kPath);
@@ -88,4 +118,6 @@ namespace Animus::Settings
     int BlackoutChance() { return g_blackoutChance; }
 
     int* BlackoutChancePtr() { return &g_blackoutChance; }
+
+    PsycheSettings& Psyche() { return g_psyche; }
 }

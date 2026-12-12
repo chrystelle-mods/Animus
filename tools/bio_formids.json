@@ -1,0 +1,5161 @@
+{
+ "abelone_750": {
+  "key": "Skyrim.esm|0x08774F",
+  "name": "Abelone",
+  "editorid": "Abelone"
+ },
+ "acolyte_jenssen_E7A": {
+  "key": "Skyrim.esm|0x0D3E79",
+  "name": "Acolyte Jenssen",
+  "editorid": "AcolyteJenssen"
+ },
+ "adara_306": {
+  "key": "Skyrim.esm|0x013385",
+  "name": "Adara",
+  "editorid": "Adara"
+ },
+ "addvar_8D4": {
+  "key": "Skyrim.esm|0x013255",
+  "name": "Addvar",
+  "editorid": "Addvar"
+ },
+ "addvild_E01": {
+  "key": "Skyrim.esm|0x019DC7",
+  "name": "Addvild",
+  "editorid": "Addvild"
+ },
+ "adeber_1AE": {
+  "key": "Skyrim.esm|0x0661AD",
+  "name": "Adeber",
+  "editorid": "Adeber"
+ },
+ "adelaisa_vendicci_13E": {
+  "key": "Skyrim.esm|0x01411D",
+  "name": "Adelaisa Vendicci",
+  "editorid": "Adelaisa"
+ },
+ "adisla_970": {
+  "key": "Skyrim.esm|0x01411E",
+  "name": "Adisla",
+  "editorid": "Adisla"
+ },
+ "adonato_leotelli_119": {
+  "key": "Skyrim.esm|0x01413C",
+  "name": "Adonato Leotelli",
+  "editorid": "AdonatoLeotelli"
+ },
+ "adrianne_avenicci_67C": {
+  "key": "Skyrim.esm|0x013BB9",
+  "name": "Adrianne Avenicci",
+  "editorid": "AdrianneAvenicci"
+ },
+ "adril_arano_281": {
+  "key": "Dragonborn.esm|0x018280",
+  "name": "Adril Arano",
+  "editorid": "DLC2RRAdrilArano"
+ },
+ "aduri_sarethi_E12": {
+  "key": "Skyrim.esm|0x019BFF",
+  "name": "Aduri Sarethi",
+  "editorid": "AduriSarethi"
+ },
+ "aela_the_huntress_697": {
+  "key": "Skyrim.esm|0x01A696",
+  "name": "Aela the Huntress",
+  "editorid": "AelaTheHuntress"
+ },
+ "aeri_6D2": {
+  "key": "Skyrim.esm|0x01360B",
+  "name": "Aeri",
+  "editorid": "Aeri"
+ },
+ "aerin_DF8": {
+  "key": "Skyrim.esm|0x013346",
+  "name": "Aerin",
+  "editorid": "Aerin"
+ },
+ "aeta_FCE": {
+  "key": "Dragonborn.esm|0x018FCA",
+  "name": "Aeta",
+  "editorid": "DLC2SVAeta"
+ },
+ "affable_gent_199": {
+  "key": "Skyrim.esm|0x0FC198",
+  "name": "Affable Gent",
+  "editorid": "WarehouseNPCWAllAmbush"
+ },
+ "afflicted_2A4": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "afflicted_35A": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "afflicted_3A9": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "afflicted_400": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "afflicted_413": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "afflicted_43D": {
+  "key": "Skyrim.esm|0x064A42",
+  "name": "Afflicted",
+  "editorid": "DA13EncAfflicted00Template"
+ },
+ "agent_lorcalin_99D": {
+  "key": "Skyrim.esm|0x0DD99E",
+  "name": "Agent Lorcalin",
+  "editorid": "dunPOITundra_LvlThalmor01"
+ },
+ "agmaer_474": {
+  "key": "Dawnguard.esm|0x00336E",
+  "name": "Agmaer",
+  "editorid": "DLC1Agmaer"
+ },
+ "agna_37F": {
+  "key": "Skyrim.esm|0x0A9599",
+  "name": "Agna",
+  "editorid": "Agna"
+ },
+ "agni_A5F": {
+  "key": "Skyrim.esm|0x0135E5",
+  "name": "Agni",
+  "editorid": "Agni"
+ },
+ "agnis_045": {
+  "key": "Skyrim.esm|0x020044",
+  "name": "Agnis",
+  "editorid": "Agnis"
+ },
+ "agrius_B18": {
+  "key": "Skyrim.esm|0x083B19",
+  "name": "Agrius",
+  "editorid": "dunHalldirsDeadBandit03"
+ },
+ "ahjisi_09C": {
+  "key": "Skyrim.esm|0x0CE086",
+  "name": "Ahjisi",
+  "editorid": "DA05Hunter11_04Melee_Ahjisi"
+ },
+ "ahkari_34A": {
+  "key": "Skyrim.esm|0x01B1D6",
+  "name": "Ahkari",
+  "editorid": "Ahkari"
+ },
+ "ahtar_8B0": {
+  "key": "Skyrim.esm|0x01325F",
+  "name": "Ahtar",
+  "editorid": "Ahtar"
+ },
+ "aia_arria_8D0": {
+  "key": "Skyrim.esm|0x01325C",
+  "name": "Aia Arria",
+  "editorid": "AiaArria"
+ },
+ "aicantar_909": {
+  "key": "Skyrim.esm|0x01402E",
+  "name": "Aicantar",
+  "editorid": "Aicantar"
+ },
+ "ainethach_931": {
+  "key": "Skyrim.esm|0x013B69",
+  "name": "Ainethach",
+  "editorid": "Ainethach"
+ },
+ "akar_9CA": {
+  "key": "Dragonborn.esm|0x01F9C3",
+  "name": "Akar",
+  "editorid": "DLC2dunFrostmoonAkar"
+ },
+ "alain_dufont_AFF": {
+  "key": "Skyrim.esm|0x01B074",
+  "name": "Alain Dufont",
+  "editorid": "AlainDufont"
+ },
+ "alding_26A": {
+  "key": "Skyrim.esm|0x052268",
+  "name": "Alding",
+  "editorid": "MS10Pirate1"
+ },
+ "alea_quintus_3F2": {
+  "key": "Skyrim.esm|0x02E3EF",
+  "name": "Alea Quintus",
+  "editorid": "DB02Captive2"
+ },
+ "alesan_F73": {
+  "key": "HearthFires.esm|0x00403C",
+  "name": "Alesan",
+  "editorid": "BYOHUrchin_Alesan"
+ },
+ "alessandra_DD9": {
+  "key": "Skyrim.esm|0x013347",
+  "name": "Alessandra",
+  "editorid": "Alessandra"
+ },
+ "alethius_70B": {
+  "key": "Skyrim.esm|0x0C370C",
+  "name": "Alethius",
+  "editorid": "dunNchuandAlethiusCorpse"
+ },
+ "alexia_vici_B2A": {
+  "key": "Skyrim.esm|0x060B29",
+  "name": "Alexia Vici",
+  "editorid": "AlexiaVici"
+ },
+ "alfarinn_7C8": {
+  "key": "Skyrim.esm|0x09B7AB",
+  "name": "Alfarinn",
+  "editorid": "CarriageDriverWindhelm"
+ },
+ "alfhild_battle-born_68B": {
+  "key": "Skyrim.esm|0x013BB0",
+  "name": "Alfhild Battle-Born",
+  "editorid": "AlfhildBattleBorn"
+ },
+ "alik_r_prisoner_5F6": {
+  "key": "Skyrim.esm|0x0215F5",
+  "name": "Alik'r Prisoner",
+  "editorid": "MS08AlikrPrisoner"
+ },
+ "alva_A5C": {
+  "key": "Skyrim.esm|0x0135E6",
+  "name": "Alva",
+  "editorid": "Alva"
+ },
+ "alvide_8B7": {
+  "key": "Dawnguard.esm|0x0198B6",
+  "name": "Alvide",
+  "editorid": "DLC1RefugeeAlvide"
+ },
+ "alvor_482": {
+  "key": "Skyrim.esm|0x013475",
+  "name": "Alvor",
+  "editorid": "Alvor"
+ },
+ "ambarys_rendar_128": {
+  "key": "Skyrim.esm|0x01413E",
+  "name": "Ambarys Rendar",
+  "editorid": "AmbarysRendar"
+ },
+ "amren_66A": {
+  "key": "Skyrim.esm|0x013BAA",
+  "name": "Amren",
+  "editorid": "Amren"
+ },
+ "ancano_7D8": {
+  "key": "Skyrim.esm|0x01E7D7",
+  "name": "Ancano",
+  "editorid": "Ancano"
+ },
+ "ancarion_8C7": {
+  "key": "Dragonborn.esm|0x01CAF3",
+  "name": "Ancarion",
+  "editorid": "DLC2SV02Ancarion"
+ },
+ "anders_225": {
+  "key": "Skyrim.esm|0x0FF224",
+  "name": "Anders",
+  "editorid": "TG09TreasCorpseAnders"
+ },
+ "andurs_68D": {
+  "key": "Skyrim.esm|0x013BA8",
+  "name": "Andurs",
+  "editorid": "Andurs"
+ },
+ "angeline_morrard_8D2": {
+  "key": "Skyrim.esm|0x013260",
+  "name": "Angeline Morrard",
+  "editorid": "AngelineMorrard"
+ },
+ "angi_B2E": {
+  "key": "Skyrim.esm|0x0CAB2F",
+  "name": "Angi",
+  "editorid": "dunAngiREF"
+ },
+ "angrenor_once-honored_138": {
+  "key": "Skyrim.esm|0x014137",
+  "name": "Angrenor Once-Honored",
+  "editorid": "Angrenor"
+ },
+ "angvid_77F": {
+  "key": "Skyrim.esm|0x0AE77D",
+  "name": "Angvid",
+  "editorid": "Angvid"
+ },
+ "anise_F87": {
+  "key": "Skyrim.esm|0x0DDF86",
+  "name": "Anise",
+  "editorid": "dunPOIWitchAnise"
+ },
+ "annekke_crag-jumper_092": {
+  "key": "Skyrim.esm|0x013666",
+  "name": "Annekke Crag-Jumper",
+  "editorid": "Annekke"
+ },
+ "anoriath_680": {
+  "key": "Skyrim.esm|0x013B97",
+  "name": "Anoriath",
+  "editorid": "Anoriath"
+ },
+ "anska_3F2": {
+  "key": "Skyrim.esm|0x0443F3",
+  "name": "Anska",
+  "editorid": "Anska"
+ },
+ "anton_virane_90A": {
+  "key": "Skyrim.esm|0x013387",
+  "name": "Anton Virane",
+  "editorid": "Anton"
+ },
+ "anuriel_DEE": {
+  "key": "Skyrim.esm|0x013349",
+  "name": "Anuriel",
+  "editorid": "Anuriel"
+ },
+ "anwen_902": {
+  "key": "Skyrim.esm|0x013386",
+  "name": "Anwen",
+  "editorid": "Anwen"
+ },
+ "aphia_velothi_27D": {
+  "key": "Dragonborn.esm|0x01827C",
+  "name": "Aphia Velothi",
+  "editorid": "DLC2RRAphiaVelothi"
+ },
+ "aquillius_aeresius_AD9": {
+  "key": "Skyrim.esm|0x0D6AD8",
+  "name": "Aquillius Aeresius",
+  "editorid": "AquilliusAeresius"
+ },
+ "aranea_ienith_AD1": {
+  "key": "Skyrim.esm|0x028AD0",
+  "name": "Aranea Ienith",
+  "editorid": "DA01Aranea"
+ },
+ "arcadia_66D": {
+  "key": "Skyrim.esm|0x013BA4",
+  "name": "Arcadia",
+  "editorid": "Arcadia"
+ },
+ "arch-curate_vyrthur_C13": {
+  "key": "Dawnguard.esm|0x003788",
+  "name": "Arch-Curate Vyrthur",
+  "editorid": "DLC1AlthadanVyrthur"
+ },
+ "arcturus_6CF": {
+  "key": "Skyrim.esm|0x04D6CA",
+  "name": "Arcturus",
+  "editorid": "DB10_LvlPenitusOculatus_NazirFighter"
+ },
+ "argis_the_bulwark_C92": {
+  "key": "Skyrim.esm|0x0A2C8C",
+  "name": "Argis the Bulwark",
+  "editorid": "HousecarlMarkarth"
+ },
+ "ari_1CD": {
+  "key": "Skyrim.esm|0x0411CF",
+  "name": "Ari",
+  "editorid": "dunMossMotherHunter01"
+ },
+ "aringoth_E13": {
+  "key": "Skyrim.esm|0x01334A",
+  "name": "Aringoth",
+  "editorid": "Aringoth"
+ },
+ "arivanya_144": {
+  "key": "Skyrim.esm|0x014127",
+  "name": "Arivanya",
+  "editorid": "Arivanya"
+ },
+ "arnbjorn_DE7": {
+  "key": "Skyrim.esm|0x01BDB0",
+  "name": "Arnbjorn"
+ },
+ "arngeir_6B3": {
+  "key": "Skyrim.esm|0x02C6C7",
+  "name": "Arngeir",
+  "editorid": "Arngeir"
+ },
+ "arniel_s_shade_1AB": {
+  "key": "Skyrim.esm|0x06A152",
+  "name": "Arniel's Shade",
+  "editorid": "MGArnielSummon"
+ },
+ "arnskar_ember-master_9E9": {
+  "key": "Skyrim.esm|0x029DAD",
+  "name": "Arnskar Ember-Master",
+  "editorid": "Arnskar"
+ },
+ "arob_92A": {
+  "key": "Skyrim.esm|0x013B7B",
+  "name": "Arob",
+  "editorid": "Arob"
+ },
+ "arondil_D81": {
+  "key": "Skyrim.esm|0x037D80",
+  "name": "Arondil",
+  "editorid": "dunYngvildWarlock"
+ },
+ "asbjorn_fire-tamer_DF3": {
+  "key": "Skyrim.esm|0x019DF2",
+  "name": "Asbjorn Fire-Tamer",
+  "editorid": "Asbjorn"
+ },
+ "asgeir_snow-shod_DCD": {
+  "key": "Skyrim.esm|0x01334B",
+  "name": "Asgeir Snow-Shod",
+  "editorid": "Asgeir"
+ },
+ "aslfur_A68": {
+  "key": "Skyrim.esm|0x0135E7",
+  "name": "Aslfur",
+  "editorid": "Aslfur"
+ },
+ "assur_1B7": {
+  "key": "Skyrim.esm|0x01C18A",
+  "name": "Assur",
+  "editorid": "Assur"
+ },
+ "asta_CC5": {
+  "key": "Skyrim.esm|0x015D2B",
+  "name": "Asta",
+  "editorid": "dunEldergleamPilgrimNordF"
+ },
+ "astrid_DE8": {
+  "key": "Skyrim.esm|0x01BDB4",
+  "name": "Astrid"
+ },
+ "ataf_14D": {
+  "key": "Skyrim.esm|0x013295",
+  "name": "Ataf",
+  "editorid": "AtAfAlan"
+ },
+ "atahbah_341": {
+  "key": "Skyrim.esm|0x01B1DA",
+  "name": "Atahbah",
+  "editorid": "Atahba"
+ },
+ "atar_2E7": {
+  "key": "Skyrim.esm|0x0622E5",
+  "name": "Atar",
+  "editorid": "Atar"
+ },
+ "athis_6D6": {
+  "key": "Skyrim.esm|0x01A6D5",
+  "name": "Athis",
+  "editorid": "Athis"
+ },
+ "atmah_DBF": {
+  "key": "Skyrim.esm|0x0B8786",
+  "name": "Atmah",
+  "editorid": "MG07AtmahGhost"
+ },
+ "atub_E19": {
+  "key": "Skyrim.esm|0x019E18",
+  "name": "Atub",
+  "editorid": "Atub"
+ },
+ "augur_of_dunlain_D7C": {
+  "key": "Skyrim.esm|0x02BCE8",
+  "name": "Augur of Dunlain",
+  "editorid": "MG04Augur"
+ },
+ "aval_atheron_124": {
+  "key": "Skyrim.esm|0x014140",
+  "name": "Aval Atheron",
+  "editorid": "AvalAtheron"
+ },
+ "aventus_aretino_121": {
+  "key": "Skyrim.esm|0x014132",
+  "name": "Aventus Aretino",
+  "editorid": "AventusAretino"
+ },
+ "avrusa_sarethi_E11": {
+  "key": "Skyrim.esm|0x019BFE",
+  "name": "Avrusa Sarethi",
+  "editorid": "AvrusaSarethi"
+ },
+ "avulstein_gray-mane_686": {
+  "key": "Skyrim.esm|0x013B9A",
+  "name": "Avulstein Gray-Mane",
+  "editorid": "AvulsteinGrayMane"
+ },
+ "azura_AEA": {
+  "key": "Skyrim.esm|0x028AE9",
+  "name": "Azura",
+  "editorid": "DA01AzuraVoice"
+ },
+ "azzada_lylvieve_A2B": {
+  "key": "Skyrim.esm|0x019A2A",
+  "name": "Azzada Lylvieve",
+  "editorid": "AzzadaLylvieve"
+ },
+ "azzadal_C82": {
+  "key": "Skyrim.esm|0x0B3C81",
+  "name": "Azzadal",
+  "editorid": "dunBardsLeapSummitGhost"
+ },
+ "babette_4BC": {
+  "key": "Skyrim.esm|0x01D4B7",
+  "name": "Babette",
+  "editorid": "Babette"
+ },
+ "badnir_77A": {
+  "key": "Skyrim.esm|0x0AE779",
+  "name": "Badnir",
+  "editorid": "Badnir"
+ },
+ "bagrak_689": {
+  "key": "Skyrim.esm|0x019955",
+  "name": "Bagrak",
+  "editorid": "Bagrak"
+ },
+ "balagog_gro-nolob_C6F": {
+  "key": "Skyrim.esm|0x038C6E",
+  "name": "Balagog gro-Nolob",
+  "editorid": "BalagogGroNolob"
+ },
+ "baldor_iron-shaper_FB8": {
+  "key": "Dragonborn.esm|0x018FB5",
+  "name": "Baldor Iron-Shaper",
+  "editorid": "DLC2SVBaldorIronShaper"
+ },
+ "balgruuf_the_greater_677": {
+  "key": "Skyrim.esm|0x013BBD",
+  "name": "Balgruuf the Greater",
+  "editorid": "BalgruuftheGreater"
+ },
+ "balimund_DF1": {
+  "key": "Skyrim.esm|0x01334C",
+  "name": "Balimund",
+  "editorid": "Balimund"
+ },
+ "banning_7A9": {
+  "key": "Skyrim.esm|0x09A7A8",
+  "name": "Banning",
+  "editorid": "Banning"
+ },
+ "baral_sendu_99C": {
+  "key": "Skyrim.esm|0x0E799D",
+  "name": "Baral Sendu",
+  "editorid": "dunFortDunstadBarkeepCorpse"
+ },
+ "barbas_535": {
+  "key": "Skyrim.esm|0x01BFC5",
+  "name": "Barbas",
+  "editorid": "DA03Barbas"
+ },
+ "bassianus_axius_E08": {
+  "key": "Skyrim.esm|0x0136C1",
+  "name": "Bassianus Axius",
+  "editorid": "BassianusAxius"
+ },
+ "batum_gra-bar_5C0": {
+  "key": "Skyrim.esm|0x0CE09C",
+  "name": "Batum gra-Bar",
+  "editorid": "DA05Hunter16_01DeadMissile_Batum"
+ },
+ "beautiful_barbarian_321": {
+  "key": "Skyrim.esm|0x087B9E",
+  "name": "Beautiful Barbarian",
+  "editorid": "DBRecurringTarget10GraniteHill"
+ },
+ "beirand_8D8": {
+  "key": "Skyrim.esm|0x013261",
+  "name": "Beirand",
+  "editorid": "Beirand"
+ },
+ "beitild_6B6": {
+  "key": "Skyrim.esm|0x013612",
+  "name": "Beitild",
+  "editorid": "Beitild"
+ },
+ "belchimac_934": {
+  "key": "Skyrim.esm|0x013B6B",
+  "name": "Belchimac",
+  "editorid": "Belchimac"
+ },
+ "belethor_672": {
+  "key": "Skyrim.esm|0x013BA1",
+  "name": "Belethor",
+  "editorid": "Belethor"
+ },
+ "beleval_C14": {
+  "key": "Dawnguard.esm|0x01541C",
+  "name": "Beleval",
+  "editorid": "DLC1Beleval"
+ },
+ "belrand_988": {
+  "key": "Skyrim.esm|0x0B9981",
+  "name": "Belrand",
+  "editorid": "HirelingBelrand"
+ },
+ "belyn_hlaalu_127": {
+  "key": "Skyrim.esm|0x014138",
+  "name": "Belyn Hlaalu",
+  "editorid": "BelynHlaalu"
+ },
+ "bendt_7DB": {
+  "key": "Skyrim.esm|0x0E77CB",
+  "name": "Bendt",
+  "editorid": "Bendt"
+ },
+ "benor_A65": {
+  "key": "Skyrim.esm|0x0135E8",
+  "name": "Benor",
+  "editorid": "Benor"
+ },
+ "bergritte_battle-born_688": {
+  "key": "Skyrim.esm|0x013BB3",
+  "name": "Bergritte Battle-Born",
+  "editorid": "BergritteBattleBorn"
+ },
+ "bersi_honey-hand_DD0": {
+  "key": "Skyrim.esm|0x01334D",
+  "name": "Bersi Honey-Hand",
+  "editorid": "Bersi"
+ },
+ "betrid_silver-blood_8E7": {
+  "key": "Skyrim.esm|0x013388",
+  "name": "Betrid Silver-Blood",
+  "editorid": "Betrid"
+ },
+ "big_laborer_CD3": {
+  "key": "Skyrim.esm|0x087B96",
+  "name": "Big Laborer",
+  "editorid": "DBRecurringTarget2KatlasFarm"
+ },
+ "birna_18C": {
+  "key": "Skyrim.esm|0x01C187",
+  "name": "Birna",
+  "editorid": "Birna"
+ },
+ "bjartur_8BE": {
+  "key": "Skyrim.esm|0x013262",
+  "name": "Bjartur",
+  "editorid": "Bjartur"
+ },
+ "bjorlam_698": {
+  "key": "Skyrim.esm|0x013669",
+  "name": "Bjorlam",
+  "editorid": "CarriageDriverWhiterun"
+ },
+ "bjornolfr_237": {
+  "key": "Dragonborn.esm|0x02B236",
+  "name": "Bjornolfr",
+  "editorid": "DLC2BjornolfrCorpse"
+ },
+ "blaise_F54": {
+  "key": "HearthFires.esm|0x003F56",
+  "name": "Blaise",
+  "editorid": "BYOHUrchin_Blaise"
+ },
+ "blasphemous_priest_318": {
+  "key": "Skyrim.esm|0x087B91",
+  "name": "Blasphemous Priest",
+  "editorid": "DBRecurringContact6Whiterun"
+ },
+ "bodil_6DD": {
+  "key": "Skyrim.esm|0x0876DC",
+  "name": "Bodil",
+  "editorid": "Bodil"
+ },
+ "bolar_097": {
+  "key": "Skyrim.esm|0x01B076",
+  "name": "Bolar",
+  "editorid": "Bolar"
+ },
+ "bolfrida_brandy-mug_97A": {
+  "key": "Skyrim.esm|0x014126",
+  "name": "Bolfrida Brandy-Mug",
+  "editorid": "Bolfrida"
+ },
+ "bolgeir_bearclaw_8C3": {
+  "key": "Skyrim.esm|0x013264",
+  "name": "Bolgeir Bearclaw",
+  "editorid": "BolgeirBearclaw"
+ },
+ "bolli_DD7": {
+  "key": "Skyrim.esm|0x01334E",
+  "name": "Bolli",
+  "editorid": "Bolli"
+ },
+ "bolund_81F": {
+  "key": "Skyrim.esm|0x013651",
+  "name": "Bolund",
+  "editorid": "Bolund"
+ },
+ "bor_8E2": {
+  "key": "Skyrim.esm|0x0C78E1",
+  "name": "Bor",
+  "editorid": "Bor"
+ },
+ "borgakh_the_steel_heart_688": {
+  "key": "Skyrim.esm|0x019959",
+  "name": "Borgakh the Steel Heart",
+  "editorid": "Borgakh"
+ },
+ "borgny_7B3": {
+  "key": "Skyrim.esm|0x0877B2",
+  "name": "Borgny",
+  "editorid": "Borgny"
+ },
+ "borkul_the_beast_915": {
+  "key": "Skyrim.esm|0x01338A",
+  "name": "Borkul the Beast",
+  "editorid": "Borkul"
+ },
+ "borri_6B4": {
+  "key": "Skyrim.esm|0x02C6CE",
+  "name": "Borri",
+  "editorid": "Borri"
+ },
+ "borvir_048": {
+  "key": "Skyrim.esm|0x013BC2",
+  "name": "Borvir",
+  "editorid": "POIMageBorvir"
+ },
+ "bothela_8F7": {
+  "key": "Skyrim.esm|0x01338B",
+  "name": "Bothela",
+  "editorid": "Bothela"
+ },
+ "boti_E05": {
+  "key": "Skyrim.esm|0x0136BE",
+  "name": "Boti",
+  "editorid": "Boti"
+ },
+ "bradyn_7ED": {
+  "key": "Dragonborn.esm|0x0277EE",
+  "name": "Bradyn",
+  "editorid": "DLC2dunKolbjornMiner_Bradyn"
+ },
+ "braig_911": {
+  "key": "Skyrim.esm|0x013389",
+  "name": "Braig",
+  "editorid": "Braig"
+ },
+ "braith_66B": {
+  "key": "Skyrim.esm|0x013BA9",
+  "name": "Braith",
+  "editorid": "Braith"
+ },
+ "bralsa_drel_F16": {
+  "key": "Dragonborn.esm|0x018F15",
+  "name": "Bralsa Drel",
+  "editorid": "DLC2RRBralsaDrel"
+ },
+ "brand-shei_5A1": {
+  "key": "Skyrim.esm|0x01334F",
+  "name": "Brand-Shei",
+  "editorid": "BrandShei"
+ },
+ "brandish_DDC": {
+  "key": "Skyrim.esm|0x0CD64C",
+  "name": "Brandish",
+  "editorid": "dunFortNeugradBanditWizard"
+ },
+ "brelas_F39": {
+  "key": "Skyrim.esm|0x069F38",
+  "name": "Brelas",
+  "editorid": "Brelas"
+ },
+ "brelyna_maryon_1A4": {
+  "key": "Skyrim.esm|0x01C196",
+  "name": "Brelyna Maryon",
+  "editorid": "BrelynaMaryon"
+ },
+ "brenuin_90F": {
+  "key": "Skyrim.esm|0x013BA7",
+  "name": "Brenuin",
+  "editorid": "Brenuin"
+ },
+ "briehl_5FC": {
+  "key": "Skyrim.esm|0x0585FB",
+  "name": "Briehl",
+  "editorid": "Briehl"
+ },
+ "brill_6A3": {
+  "key": "Skyrim.esm|0x01A6A2",
+  "name": "Brill",
+  "editorid": "Brill"
+ },
+ "brina_merilis_6B8": {
+  "key": "Skyrim.esm|0x01A6B7",
+  "name": "Brina Merilis",
+  "editorid": "BrinaMerilis"
+ },
+ "britte_6AC": {
+  "key": "Skyrim.esm|0x0136B9",
+  "name": "Britte",
+  "editorid": "Britte"
+ },
+ "brother_verulus_B8F": {
+  "key": "Skyrim.esm|0x01338C",
+  "name": "Brother Verulus",
+  "editorid": "BrotherVerulus"
+ },
+ "brunwulf_free-winter_117": {
+  "key": "Skyrim.esm|0x014149",
+  "name": "Brunwulf Free-Winter",
+  "editorid": "Brunwulf"
+ },
+ "bryling_8BF": {
+  "key": "Skyrim.esm|0x013265",
+  "name": "Bryling",
+  "editorid": "Bryling"
+ },
+ "brynjolf_545": {
+  "key": "Skyrim.esm|0x01B07D",
+  "name": "Brynjolf",
+  "editorid": "Brynjolf"
+ },
+ "bulfrek_6C2": {
+  "key": "Skyrim.esm|0x013613",
+  "name": "Bulfrek",
+  "editorid": "Bulfrek"
+ },
+ "cairine_702": {
+  "key": "Skyrim.esm|0x0D66FE",
+  "name": "Cairine",
+  "editorid": "Cairine"
+ },
+ "calcelmo_908": {
+  "key": "Skyrim.esm|0x01338E",
+  "name": "Calcelmo",
+  "editorid": "Calcelmo"
+ },
+ "calder_C96": {
+  "key": "Skyrim.esm|0x0A2C90",
+  "name": "Calder",
+  "editorid": "HousecarlWindhelm"
+ },
+ "calixto_corrium_11D": {
+  "key": "Skyrim.esm|0x01414A",
+  "name": "Calixto Corrium",
+  "editorid": "Calixto"
+ },
+ "camilla_valerius_488": {
+  "key": "Skyrim.esm|0x01347B",
+  "name": "Camilla Valerius",
+  "editorid": "CamillaValerius"
+ },
+ "captain_aldis_FB9": {
+  "key": "Skyrim.esm|0x041FB8",
+  "name": "Captain Aldis",
+  "editorid": "CaptainAldis"
+ },
+ "captain_aquilius_4E6": {
+  "key": "Skyrim.esm|0x0154E7",
+  "name": "Captain Aquilius",
+  "editorid": "dunMarkarthWizardSecurity_Melee_Captain"
+ },
+ "captain_avidius_03C": {
+  "key": "Skyrim.esm|0x0C603D",
+  "name": "Captain Avidius",
+  "editorid": "dunKatariahCaptain"
+ },
+ "captain_hargar_486": {
+  "key": "Skyrim.esm|0x01E38B",
+  "name": "Captain Hargar",
+  "editorid": "dunBrokenOarHargar"
+ },
+ "captain_lonely-gale_5D1": {
+  "key": "Skyrim.esm|0x014134",
+  "name": "Captain Lonely-Gale",
+  "editorid": "CaptainLonelyGale"
+ },
+ "captain_valmir_5B7": {
+  "key": "Skyrim.esm|0x07E5B4",
+  "name": "Captain Valmir",
+  "editorid": "ValmirBASE"
+ },
+ "captain_veleth_2AD": {
+  "key": "Dragonborn.esm|0x0182AC",
+  "name": "Captain Veleth",
+  "editorid": "DLC2RRModynVeleth"
+ },
+ "captain_wayfinder_7AB": {
+  "key": "Skyrim.esm|0x013296",
+  "name": "Captain Wayfinder",
+  "editorid": "LeifWayfinder"
+ },
+ "carlotta_valentia_675": {
+  "key": "Skyrim.esm|0x013B99",
+  "name": "Carlotta Valentia",
+  "editorid": "CarlottaValentia"
+ },
+ "cedran_8F0": {
+  "key": "Skyrim.esm|0x01338F",
+  "name": "Cedran",
+  "editorid": "Cedran"
+ },
+ "celann_C15": {
+  "key": "Dawnguard.esm|0x01541E",
+  "name": "Celann",
+  "editorid": "DLC1Celann"
+ },
+ "champion_of_boethiah_4FF": {
+  "key": "Skyrim.esm|0x0834FE",
+  "name": "Champion of Boethiah",
+  "editorid": "DA02Champion"
+ },
+ "chief_burguk_928": {
+  "key": "Skyrim.esm|0x013B79",
+  "name": "Chief Burguk",
+  "editorid": "Burguk"
+ },
+ "chief_larak_683": {
+  "key": "Skyrim.esm|0x019951",
+  "name": "Chief Larak",
+  "editorid": "Larak"
+ },
+ "chief_mauhulakh_098": {
+  "key": "Skyrim.esm|0x01B075",
+  "name": "Chief Mauhulakh",
+  "editorid": "Mauhulakh"
+ },
+ "chief_yamarz_C27": {
+  "key": "Skyrim.esm|0x03BC26",
+  "name": "Chief Yamarz",
+  "editorid": "Yamarz"
+ },
+ "christer_73E": {
+  "key": "Skyrim.esm|0x090738",
+  "name": "Christer",
+  "editorid": "dunMistwatchChrister"
+ },
+ "cicero_CB0": {
+  "key": "Skyrim.esm|0x01BDB1",
+  "name": "Cicero"
+ },
+ "cindiri_arano_283": {
+  "key": "Dragonborn.esm|0x018282",
+  "name": "Cindiri Arano",
+  "editorid": "DLC2RRCindiriArano"
+ },
+ "clinton_lylvieve_A2D": {
+  "key": "Skyrim.esm|0x019A2C",
+  "name": "Clinton Lylvieve",
+  "editorid": "ClintonLylvieve"
+ },
+ "coldhearted_gravedigger_31F": {
+  "key": "Skyrim.esm|0x087B9D",
+  "name": "Coldhearted Gravedigger",
+  "editorid": "DBRecurringTarget9Windhelm"
+ },
+ "colette_marence_1A8": {
+  "key": "Skyrim.esm|0x01C19A",
+  "name": "Colette Marence",
+  "editorid": "ColetteMarence"
+ },
+ "commander_caius_258": {
+  "key": "Skyrim.esm|0x038257",
+  "name": "Commander Caius",
+  "editorid": "CommanderCaius"
+ },
+ "commander_maro_CC5": {
+  "key": "Skyrim.esm|0x01D4B5",
+  "name": "Commander Maro",
+  "editorid": "CommanderMaro"
+ },
+ "constance_michel_DE5": {
+  "key": "Skyrim.esm|0x013350",
+  "name": "Constance Michel",
+  "editorid": "ConstanceMichel"
+ },
+ "corpulus_vinius_8A0": {
+  "key": "Skyrim.esm|0x013266",
+  "name": "Corpulus Vinius",
+  "editorid": "CorpulusVinius"
+ },
+ "corrupt_agent_30F": {
+  "key": "Skyrim.esm|0x087B8C",
+  "name": "Corrupt Agent",
+  "editorid": "DBRecurringContact3DragonBridge"
+ },
+ "cosnach_8FA": {
+  "key": "Skyrim.esm|0x013390",
+  "name": "Cosnach",
+  "editorid": "Cosnach"
+ },
+ "crescius_caerellius_27B": {
+  "key": "Dragonborn.esm|0x018278",
+  "name": "Crescius Caerellius",
+  "editorid": "DLC2RRCresciusCaerellius"
+ },
+ "cynric_endell_FDA": {
+  "key": "Skyrim.esm|0x0D4FD8",
+  "name": "Cynric Endell",
+  "editorid": "CynricEndell"
+ },
+ "dagny_67A": {
+  "key": "Skyrim.esm|0x01434B",
+  "name": "Dagny",
+  "editorid": "Dagny"
+ },
+ "dagur_18D": {
+  "key": "Skyrim.esm|0x01C183",
+  "name": "Dagur",
+  "editorid": "Dagur"
+ },
+ "daighre_9B3": {
+  "key": "Skyrim.esm|0x013391",
+  "name": "Daighre",
+  "editorid": "Daighre"
+ },
+ "dalan_merchad_7A7": {
+  "key": "Skyrim.esm|0x0132A4",
+  "name": "Dalan Merchad",
+  "editorid": "DalanMerchad"
+ },
+ "danica_pure-spring_69F": {
+  "key": "Skyrim.esm|0x013BA5",
+  "name": "Danica Pure-Spring",
+  "editorid": "DanicaPureSpring"
+ },
+ "daynas_valen_1A1": {
+  "key": "Skyrim.esm|0x04CEDF",
+  "name": "Daynas Valen",
+  "editorid": "dunFolgunthurDaynas"
+ },
+ "deeja_8B8": {
+  "key": "Skyrim.esm|0x013268",
+  "name": "Deeja",
+  "editorid": "Deeja"
+ },
+ "deekus_5C3": {
+  "key": "Skyrim.esm|0x020040",
+  "name": "Deekus",
+  "editorid": "Deekus"
+ },
+ "degaine_325": {
+  "key": "Skyrim.esm|0x013392",
+  "name": "Degaine",
+  "editorid": "Degaine"
+ },
+ "delacourt_667": {
+  "key": "Skyrim.esm|0x072663",
+  "name": "Delacourt",
+  "editorid": "Delacourt"
+ },
+ "delphine_485": {
+  "key": "Skyrim.esm|0x013478",
+  "name": "Delphine",
+  "editorid": "Delphine"
+ },
+ "delvin_mallory_A41": {
+  "key": "Skyrim.esm|0x01CB78",
+  "name": "Delvin Mallory",
+  "editorid": "DelvinMallory"
+ },
+ "dengeir_of_stuhn_81B": {
+  "key": "Skyrim.esm|0x01365A",
+  "name": "Dengeir of Stuhn",
+  "editorid": "Dengeir"
+ },
+ "deor_woodcutter_FA8": {
+  "key": "Dragonborn.esm|0x018FA5",
+  "name": "Deor Woodcutter",
+  "editorid": "DLC2SVDeor"
+ },
+ "derkeethus_08D": {
+  "key": "Skyrim.esm|0x01403E",
+  "name": "Derkeethus",
+  "editorid": "Derkeethus"
+ },
+ "dervenin_8DC": {
+  "key": "Skyrim.esm|0x01327C",
+  "name": "Dervenin",
+  "editorid": "Dervenin"
+ },
+ "desperate_gambler_316": {
+  "key": "Skyrim.esm|0x087B8E",
+  "name": "Desperate Gambler",
+  "editorid": "DBRecurringContact5Windhelm"
+ },
+ "dexion_evicus_B88": {
+  "key": "Dawnguard.esm|0x0058B0",
+  "name": "Dexion Evicus",
+  "editorid": "DLC1Dexion"
+ },
+ "dinya_balu_DD6": {
+  "key": "Skyrim.esm|0x013352",
+  "name": "Dinya Balu",
+  "editorid": "Dinya"
+ },
+ "dirge_DFA": {
+  "key": "Skyrim.esm|0x01336D",
+  "name": "Dirge",
+  "editorid": "Dirge"
+ },
+ "dishonored_skald_31A": {
+  "key": "Skyrim.esm|0x087B92",
+  "name": "Dishonored Skald",
+  "editorid": "DBRecurringContact7Solitude"
+ },
+ "domnamagia_813": {
+  "key": "Skyrim.esm|0x058FB7",
+  "name": "DomnaMagia",
+  "editorid": "DomnaMagia"
+ },
+ "donnel_73D": {
+  "key": "Skyrim.esm|0x0D673A",
+  "name": "Donnel",
+  "editorid": "Donnel"
+ },
+ "dorian_525": {
+  "key": "Skyrim.esm|0x0AF524",
+  "name": "Dorian",
+  "editorid": "SailorDorian"
+ },
+ "dorthe_484": {
+  "key": "Skyrim.esm|0x013477",
+  "name": "Dorthe",
+  "editorid": "Dorthe"
+ },
+ "drahff_FDE": {
+  "key": "Skyrim.esm|0x095F7E",
+  "name": "Drahff",
+  "editorid": "Drahff"
+ },
+ "drascua_0D8": {
+  "key": "Skyrim.esm|0x0240D7",
+  "name": "Drascua",
+  "editorid": "Drascua"
+ },
+ "dravin_llanith_E15": {
+  "key": "Skyrim.esm|0x013353",
+  "name": "Dravin Llanith",
+  "editorid": "Dravin"
+ },
+ "drelas_A75": {
+  "key": "Skyrim.esm|0x0E76C9",
+  "name": "Drelas",
+  "editorid": "dunDrelas_LvlWarlockElementalAggro1024"
+ },
+ "dremora_butler_F27": {
+  "key": "Dragonborn.esm|0x01FF20",
+  "name": "Dremora Butler",
+  "editorid": "DLC2DremoraButler"
+ },
+ "dremora_merchant_EC1": {
+  "key": "Dragonborn.esm|0x01EEB1",
+  "name": "Dremora Merchant",
+  "editorid": "DLC2DremoraMerchant"
+ },
+ "drevis_neloren_1A6": {
+  "key": "Skyrim.esm|0x01C198",
+  "name": "Drevis Neloren",
+  "editorid": "DrevisNeloren"
+ },
+ "dreyla_alor_295": {
+  "key": "Dragonborn.esm|0x018294",
+  "name": "Dreyla Alor",
+  "editorid": "DLC2RRDreylaAlor"
+ },
+ "drifa_DCF": {
+  "key": "Skyrim.esm|0x013354",
+  "name": "Drifa",
+  "editorid": "Drifa"
+ },
+ "dro_marash_347": {
+  "key": "Skyrim.esm|0x01B1CF",
+  "name": "Dro'marash",
+  "editorid": "Dromarash"
+ },
+ "drovas_relvi_43D": {
+  "key": "Dragonborn.esm|0x017779",
+  "name": "Drovas Relvi",
+  "editorid": "DLC2Drovas"
+ },
+ "drunk_cultist_B2F": {
+  "key": "Skyrim.esm|0x01CB2E",
+  "name": "Drunk Cultist",
+  "editorid": "DA14Cultist"
+ },
+ "dryston_713": {
+  "key": "Skyrim.esm|0x0D6711",
+  "name": "Dryston",
+  "editorid": "Dryston"
+ },
+ "duach_912": {
+  "key": "Skyrim.esm|0x013393",
+  "name": "Duach",
+  "editorid": "Duach"
+ },
+ "dulug_8C1": {
+  "key": "Skyrim.esm|0x0C78C0",
+  "name": "Dulug",
+  "editorid": "Dulug"
+ },
+ "durak_C16": {
+  "key": "Dawnguard.esm|0x01541D",
+  "name": "Durak",
+  "editorid": "DLC1Durak"
+ },
+ "dushnamub_099": {
+  "key": "Skyrim.esm|0x01B079",
+  "name": "Dushnamub",
+  "editorid": "Dushnamub"
+ },
+ "east_empire_dockmaster_81F": {
+  "key": "Skyrim.esm|0x0132A0",
+  "name": "East Empire Dockmaster",
+  "editorid": "TG04EECDockmaster"
+ },
+ "ebony_warrior_CC9": {
+  "key": "Dragonborn.esm|0x0285C3",
+  "name": "Ebony Warrior",
+  "editorid": "DLC2EbonyWarrior"
+ },
+ "edda_A8D": {
+  "key": "Skyrim.esm|0x013356",
+  "name": "Edda",
+  "editorid": "Edda"
+ },
+ "edith_7B0": {
+  "key": "Skyrim.esm|0x0877AF",
+  "name": "Edith",
+  "editorid": "Edith"
+ },
+ "edla_FC0": {
+  "key": "Dragonborn.esm|0x018FBD",
+  "name": "Edla",
+  "editorid": "DLC2SVEdla"
+ },
+ "eimar_978": {
+  "key": "Skyrim.esm|0x0B2977",
+  "name": "Eimar",
+  "editorid": "Eimar"
+ },
+ "einarth_6B5": {
+  "key": "Skyrim.esm|0x02C6CC",
+  "name": "Einarth",
+  "editorid": "Einarth"
+ },
+ "eirid_18F": {
+  "key": "Skyrim.esm|0x01C185",
+  "name": "Eirid",
+  "editorid": "Eirid"
+ },
+ "eisa_blackthorn_01B": {
+  "key": "Skyrim.esm|0x0D001A",
+  "name": "Eisa Blackthorn",
+  "editorid": "dunFrostmereCryptEisa"
+ },
+ "elda_early-dawn_118": {
+  "key": "Skyrim.esm|0x01412A",
+  "name": "Elda Early-Dawn",
+  "editorid": "Elda"
+ },
+ "elder_othreloth_28B": {
+  "key": "Dragonborn.esm|0x01828A",
+  "name": "Elder Othreloth",
+  "editorid": "DLC2RRElderOthreloth"
+ },
+ "elenwen_8BC": {
+  "key": "Skyrim.esm|0x013269",
+  "name": "Elenwen",
+  "editorid": "Elenwen"
+ },
+ "elgrim_DFB": {
+  "key": "Skyrim.esm|0x013357",
+  "name": "Elgrim",
+  "editorid": "Elgrim"
+ },
+ "elisif_the_fair_8C1": {
+  "key": "Skyrim.esm|0x01326A",
+  "name": "Elisif the Fair",
+  "editorid": "ElisifTheFair"
+ },
+ "elmus_51B": {
+  "key": "Dragonborn.esm|0x01A51A",
+  "name": "Elmus",
+  "editorid": "DLC2Elmus"
+ },
+ "elrindir_681": {
+  "key": "Skyrim.esm|0x013B9E",
+  "name": "Elrindir",
+  "editorid": "Elrindir"
+ },
+ "eltrys_8FD": {
+  "key": "Skyrim.esm|0x013394",
+  "name": "Eltrys",
+  "editorid": "Eltrys"
+ },
+ "elvali_veren_DC0": {
+  "key": "Skyrim.esm|0x0B878B",
+  "name": "Elvali Veren",
+  "editorid": "MG07ElvaliGhost"
+ },
+ "elynea_mothren_7DC": {
+  "key": "Dragonborn.esm|0x017778",
+  "name": "Elynea Mothren",
+  "editorid": "DLC2Elynea"
+ },
+ "embry_50C": {
+  "key": "Skyrim.esm|0x03550B",
+  "name": "Embry",
+  "editorid": "Embry"
+ },
+ "endarie_8AD": {
+  "key": "Skyrim.esm|0x01326F",
+  "name": "Endarie",
+  "editorid": "Endarie"
+ },
+ "endon_8F1": {
+  "key": "Skyrim.esm|0x013395",
+  "name": "Endon",
+  "editorid": "Endon"
+ },
+ "endrast_3F2": {
+  "key": "Skyrim.esm|0x03B0E4",
+  "name": "Endrast",
+  "editorid": "dunAlftandEndrast"
+ },
+ "engar_E0C": {
+  "key": "HearthFires.esm|0x00BE12",
+  "name": "Engar",
+  "editorid": "BYOHCarriageDriver2"
+ },
+ "enmon_935": {
+  "key": "Skyrim.esm|0x013B6C",
+  "name": "Enmon",
+  "editorid": "Enmon"
+ },
+ "ennis_B2B": {
+  "key": "Skyrim.esm|0x01B3B5",
+  "name": "Ennis",
+  "editorid": "Ennis"
+ },
+ "ennoc_9B5": {
+  "key": "Skyrim.esm|0x013396",
+  "name": "Ennoc",
+  "editorid": "Ennoc"
+ },
+ "ennodius_papius_04A": {
+  "key": "Skyrim.esm|0x01360C",
+  "name": "Ennodius Papius",
+  "editorid": "EnnodiusPapius"
+ },
+ "enthir_1AA": {
+  "key": "Skyrim.esm|0x01C19C",
+  "name": "Enthir",
+  "editorid": "Enthir"
+ },
+ "eola_B8E": {
+  "key": "Skyrim.esm|0x01990F",
+  "name": "Eola",
+  "editorid": "Eola"
+ },
+ "eorlund_gray-mane_683": {
+  "key": "Skyrim.esm|0x013B9D",
+  "name": "Eorlund Gray-Mane",
+  "editorid": "EorlundGrayMane"
+ },
+ "erandur_280": {
+  "key": "Skyrim.esm|0x02427D",
+  "name": "Erandur",
+  "editorid": "Erandur"
+ },
+ "erdi_8C7": {
+  "key": "Skyrim.esm|0x013271",
+  "name": "Erdi",
+  "editorid": "Erdi"
+ },
+ "eriana_BC5": {
+  "key": "Skyrim.esm|0x02ABC4",
+  "name": "Eriana",
+  "editorid": "DA05Hunter03_Eriana"
+ },
+ "erik_0B8": {
+  "key": "Skyrim.esm|0x0350A7",
+  "name": "Erik",
+  "editorid": "Erik"
+ },
+ "erik_the_slayer_6E2": {
+  "key": "Skyrim.esm|0x065657",
+  "name": "Erik the Slayer",
+  "editorid": "HirelingErikTheSlayer"
+ },
+ "erikur_8A9": {
+  "key": "Skyrim.esm|0x013272",
+  "name": "Erikur",
+  "editorid": "Erikur"
+ },
+ "eris_526": {
+  "key": "Skyrim.esm|0x0AF522",
+  "name": "Eris",
+  "editorid": "SailorEris"
+ },
+ "erith_9B4": {
+  "key": "Skyrim.esm|0x0133AB",
+  "name": "Erith",
+  "editorid": "Erith"
+ },
+ "erj_857": {
+  "key": "Skyrim.esm|0x093858",
+  "name": "Erj",
+  "editorid": "dunNchuandErj"
+ },
+ "erlendr_C09": {
+  "key": "Skyrim.esm|0x0EA71F",
+  "name": "Erlendr",
+  "editorid": "MQ305Erlendr"
+ },
+ "esbern_DFD": {
+  "key": "Skyrim.esm|0x013358",
+  "name": "Esbern",
+  "editorid": "Esbern"
+ },
+ "esmond_tyne_D3A": {
+  "key": "Dragonborn.esm|0x02AD30",
+  "name": "Esmond Tyne",
+  "editorid": "DLC2RREsmondTyne"
+ },
+ "estormo_D98": {
+  "key": "Skyrim.esm|0x034D97",
+  "name": "Estormo",
+  "editorid": "Estormo"
+ },
+ "etienne_rarnis_1D6": {
+  "key": "Skyrim.esm|0x03A1D3",
+  "name": "Etienne Rarnis",
+  "editorid": "EtienneRarnis"
+ },
+ "evette_san_8B3": {
+  "key": "Skyrim.esm|0x013273",
+  "name": "Evette San",
+  "editorid": "EvetteSan"
+ },
+ "evul_seloth_D12": {
+  "key": "Dragonborn.esm|0x039D10",
+  "name": "Evul Seloth",
+  "editorid": "DLC2RRMinerEvul"
+ },
+ "faendal_48C": {
+  "key": "Skyrim.esm|0x013480",
+  "name": "Faendal",
+  "editorid": "Faendal"
+ },
+ "faida_A29": {
+  "key": "Skyrim.esm|0x019A28",
+  "name": "Faida",
+  "editorid": "Faida"
+ },
+ "falas_selvayn_861": {
+  "key": "Dragonborn.esm|0x031862",
+  "name": "Falas Selvayn",
+  "editorid": "DLC2MerchMerchant"
+ },
+ "faleen_905": {
+  "key": "Skyrim.esm|0x013397",
+  "name": "Faleen",
+  "editorid": "Faleen"
+ },
+ "falion_A5E": {
+  "key": "Skyrim.esm|0x0135E9",
+  "name": "Falion",
+  "editorid": "Falion"
+ },
+ "falk_firebeard_8C2": {
+  "key": "Skyrim.esm|0x013274",
+  "name": "Falk Firebeard",
+  "editorid": "FalkFirebeard"
+ },
+ "fanari_strong-voice_FCF": {
+  "key": "Dragonborn.esm|0x018FC5",
+  "name": "Fanari Strong-Voice",
+  "editorid": "DLC2SVFanariStrongVoice"
+ },
+ "faralda_1A5": {
+  "key": "Skyrim.esm|0x01C197",
+  "name": "Faralda",
+  "editorid": "Faralda"
+ },
+ "farengar_secret-fire_67E": {
+  "key": "Skyrim.esm|0x013BBB",
+  "name": "Farengar Secret-Fire",
+  "editorid": "FarengarSecretFire"
+ },
+ "farkas_693": {
+  "key": "Skyrim.esm|0x01A692",
+  "name": "Farkas",
+  "editorid": "Farkas"
+ },
+ "faryl_atheron_125": {
+  "key": "Skyrim.esm|0x014131",
+  "name": "Faryl Atheron",
+  "editorid": "FarylAtheron"
+ },
+ "fastred_E06": {
+  "key": "Skyrim.esm|0x0136BF",
+  "name": "Fastred",
+  "editorid": "Fastred"
+ },
+ "fenrig_288": {
+  "key": "Skyrim.esm|0x038287",
+  "name": "Fenrig",
+  "editorid": "T02Fenrig"
+ },
+ "feral_vampire_BAE": {
+  "key": "Dawnguard.esm|0x00CADF",
+  "name": "Feral Vampire",
+  "editorid": "DLC1VCDungeonFeralVampire"
+ },
+ "feran_sadri_3AA": {
+  "key": "Dawnguard.esm|0x003366",
+  "name": "Feran Sadri",
+  "editorid": "DLC1FeranSadri"
+ },
+ "fethis_alor_293": {
+  "key": "Dragonborn.esm|0x018292",
+  "name": "Fethis Alor",
+  "editorid": "DLC2RRFethisAlor"
+ },
+ "fianna_6E2": {
+  "key": "Skyrim.esm|0x0D16DD",
+  "name": "Fianna",
+  "editorid": "Fianna"
+ },
+ "fihada_8B1": {
+  "key": "Skyrim.esm|0x013275",
+  "name": "Fihada",
+  "editorid": "Fihada"
+ },
+ "filnjar_E09": {
+  "key": "Skyrim.esm|0x0136C3",
+  "name": "Filnjar",
+  "editorid": "Filnjar"
+ },
+ "firir_703": {
+  "key": "Skyrim.esm|0x0976FB",
+  "name": "Firir",
+  "editorid": "dunChillwindFalmerPrisonerFirir"
+ },
+ "first_mate_F36": {
+  "key": "Skyrim.esm|0x0E5F37",
+  "name": "First Mate",
+  "editorid": "dunDaintySload_LvlSailorCaptain"
+ },
+ "fjotra_82D": {
+  "key": "Skyrim.esm|0x01E82C",
+  "name": "Fjotra",
+  "editorid": "Fjotra"
+ },
+ "florentius_baenius_476": {
+  "key": "Dawnguard.esm|0x00336D",
+  "name": "Florentius Baenius",
+  "editorid": "DLC1FlorentiusBaenius"
+ },
+ "frabbi_8ED": {
+  "key": "Skyrim.esm|0x013398",
+  "name": "Frabbi",
+  "editorid": "Frabbi"
+ },
+ "fralia_gray-mane_684": {
+  "key": "Skyrim.esm|0x013B9C",
+  "name": "Fralia Gray-Mane",
+  "editorid": "FraliaGrayMane"
+ },
+ "francois_beaufort_DE6": {
+  "key": "Skyrim.esm|0x013359",
+  "name": "Francois Beaufort",
+  "editorid": "Francois"
+ },
+ "frea_A0D": {
+  "key": "Dragonborn.esm|0x017934",
+  "name": "Frea",
+  "editorid": "DLC2Frea"
+ },
+ "freir_8A6": {
+  "key": "Skyrim.esm|0x013277",
+  "name": "Freir",
+  "editorid": "Freir"
+ },
+ "frida_6B5": {
+  "key": "Skyrim.esm|0x013614",
+  "name": "Frida",
+  "editorid": "Frida"
+ },
+ "fridrika_8D6": {
+  "key": "Skyrim.esm|0x013278",
+  "name": "Fridrika",
+  "editorid": "Fridrika"
+ },
+ "frodnar_48B": {
+  "key": "Skyrim.esm|0x01347E",
+  "name": "Frodnar",
+  "editorid": "Frodnar"
+ },
+ "frofnir_trollsbane_8AC": {
+  "key": "Skyrim.esm|0x03E8AD",
+  "name": "Frofnir Trollsbane",
+  "editorid": "dunPOIReachTrollslayer"
+ },
+ "froki_whetted-blade_5F5": {
+  "key": "Skyrim.esm|0x0185F6",
+  "name": "Froki Whetted-Blade",
+  "editorid": "dunHunterFroki"
+ },
+ "from-deepest-fathoms_DE2": {
+  "key": "Skyrim.esm|0x01335A",
+  "name": "From-Deepest-Fathoms",
+  "editorid": "FromDeepestFathoms"
+ },
+ "frost_E1F": {
+  "key": "Skyrim.esm|0x097E1E",
+  "name": "Frost",
+  "editorid": "MS03Horse"
+ },
+ "frothar_679": {
+  "key": "Skyrim.esm|0x01434C",
+  "name": "Frothar",
+  "editorid": "Frothar"
+ },
+ "fruki_6C5": {
+  "key": "Skyrim.esm|0x013615",
+  "name": "Fruki",
+  "editorid": "Fruki"
+ },
+ "fultheim_28B": {
+  "key": "Skyrim.esm|0x0DA68A",
+  "name": "Fultheim",
+  "editorid": "Fultheim"
+ },
+ "fultheim_the_fearless_3F1": {
+  "key": "Skyrim.esm|0x02E3E8",
+  "name": "Fultheim the Fearless",
+  "editorid": "DB02Captive1"
+ },
+ "fura_bloodmouth_3B2": {
+  "key": "Dawnguard.esm|0x003363",
+  "name": "Fura Bloodmouth",
+  "editorid": "DLC1FuraBloodmouth"
+ },
+ "gadba_gro-largash_09B": {
+  "key": "Skyrim.esm|0x01B09A",
+  "name": "Gadba gro-Largash",
+  "editorid": "GadbaGroLargash"
+ },
+ "gadnor_B59": {
+  "key": "Skyrim.esm|0x02EB58",
+  "name": "Gadnor",
+  "editorid": "Gadnor"
+ },
+ "gaius_maro_051": {
+  "key": "Skyrim.esm|0x044050",
+  "name": "Gaius Maro",
+  "editorid": "GaiusMaro"
+ },
+ "galathil_979": {
+  "key": "Dawnguard.esm|0x006978",
+  "name": "Galathil",
+  "editorid": "DLC1Surgeon"
+ },
+ "galdrus_hlervu_28D": {
+  "key": "Dragonborn.esm|0x01828C",
+  "name": "Galdrus Hlervu",
+  "editorid": "DLC2RRGaldrusHlervu"
+ },
+ "galmar_stone-fist_133": {
+  "key": "Skyrim.esm|0x014128",
+  "name": "Galmar Stone-Fist"
+ },
+ "ganna_uriel_089": {
+  "key": "Skyrim.esm|0x01365D",
+  "name": "Ganna Uriel",
+  "editorid": "GannaUriel"
+ },
+ "garakh_E1D": {
+  "key": "Skyrim.esm|0x019E1C",
+  "name": "Garakh",
+  "editorid": "Garakh"
+ },
+ "garan_marethi_3AB": {
+  "key": "Dawnguard.esm|0x003364",
+  "name": "Garan Marethi",
+  "editorid": "DLC1GaranMarethi"
+ },
+ "garthar_084": {
+  "key": "Skyrim.esm|0x0B03A3",
+  "name": "Garthar",
+  "editorid": "Garthar"
+ },
+ "garvey_704": {
+  "key": "Skyrim.esm|0x0D6703",
+  "name": "Garvey",
+  "editorid": "Garvey"
+ },
+ "garyn_ienth_2A0": {
+  "key": "Dragonborn.esm|0x01829F",
+  "name": "Garyn Ienth",
+  "editorid": "DLC2RRGarynIenth"
+ },
+ "gaston_bellefort_3B9": {
+  "key": "Skyrim.esm|0x0F23B8",
+  "name": "Gaston Bellefort",
+  "editorid": "DBTreasCorpseSkeleton"
+ },
+ "gat_gro-shargakh_9B8": {
+  "key": "Skyrim.esm|0x0199B7",
+  "name": "Gat gro-Shargakh",
+  "editorid": "GatgroShargakh"
+ },
+ "gavros_plinius_D2F": {
+  "key": "Skyrim.esm|0x034CB8",
+  "name": "Gavros Plinius",
+  "editorid": "GavrosPlinius"
+ },
+ "geimund_8D5": {
+  "key": "Skyrim.esm|0x01327D",
+  "name": "Geimund",
+  "editorid": "Geimund"
+ },
+ "geldis_sadri_291": {
+  "key": "Dragonborn.esm|0x018290",
+  "name": "Geldis Sadri",
+  "editorid": "DLC2RRGeldisSadri"
+ },
+ "gelebros_83F": {
+  "key": "Skyrim.esm|0x03983E",
+  "name": "Gelebros",
+  "editorid": "Gelebros"
+ },
+ "gemma_uriel_08A": {
+  "key": "Skyrim.esm|0x014040",
+  "name": "Gemma Uriel",
+  "editorid": "GemmaUriel"
+ },
+ "general_falx_carius_57A": {
+  "key": "Dragonborn.esm|0x01A564",
+  "name": "General Falx Carius",
+  "editorid": "DLC2GeneralCarius"
+ },
+ "general_tullius_8BA": {
+  "key": "Skyrim.esm|0x01327E",
+  "name": "General Tullius"
+ },
+ "gerda_6E1": {
+  "key": "Skyrim.esm|0x0C247E",
+  "name": "Gerda",
+  "editorid": "Gerda"
+ },
+ "gerdur_489": {
+  "key": "Skyrim.esm|0x01347C",
+  "name": "Gerdur",
+  "editorid": "Gerdur"
+ },
+ "gestur_rockbreaker_A55": {
+  "key": "Skyrim.esm|0x013603",
+  "name": "Gestur Rockbreaker",
+  "editorid": "GesturRockbreaker"
+ },
+ "ghak_8C3": {
+  "key": "Skyrim.esm|0x0C78C2",
+  "name": "Ghak",
+  "editorid": "Ghak"
+ },
+ "ghamorz_8CD": {
+  "key": "Skyrim.esm|0x0C78CC",
+  "name": "Ghamorz",
+  "editorid": "Ghamorz"
+ },
+ "gharol_92B": {
+  "key": "Skyrim.esm|0x013B7C",
+  "name": "Gharol",
+  "editorid": "Gharol"
+ },
+ "ghorbash_the_iron_hand_930": {
+  "key": "Skyrim.esm|0x013B81",
+  "name": "Ghorbash the Iron Hand",
+  "editorid": "Ghorbash"
+ },
+ "ghorza_gra-bagol_906": {
+  "key": "Skyrim.esm|0x01339A",
+  "name": "Ghorza gra-Bagol",
+  "editorid": "GhorzaGraBagol"
+ },
+ "ghost_of_old_hroldan_1A3": {
+  "key": "Skyrim.esm|0x0681A2",
+  "name": "Ghost of Old Hroldan",
+  "editorid": "FreeformOldHroldanBGhost"
+ },
+ "ghunzul_835": {
+  "key": "Skyrim.esm|0x013679",
+  "name": "Ghunzul",
+  "editorid": "dunCrackedTuskGhunzul"
+ },
+ "gian_the_fist_063": {
+  "key": "Skyrim.esm|0x10A062",
+  "name": "Gian the Fist",
+  "editorid": "dunRatwayGian"
+ },
+ "gianna_CC4": {
+  "key": "Skyrim.esm|0x04BCC3",
+  "name": "Gianna",
+  "editorid": "Gianna"
+ },
+ "gilfre_1FC": {
+  "key": "Skyrim.esm|0x01367A",
+  "name": "Gilfre",
+  "editorid": "Gilfre"
+ },
+ "giraud_gemane_8CE": {
+  "key": "Skyrim.esm|0x013281",
+  "name": "Giraud Gemane",
+  "editorid": "GiraudGemane"
+ },
+ "girduin_DC1": {
+  "key": "Skyrim.esm|0x0B878A",
+  "name": "Girduin",
+  "editorid": "MG07GirduinGhost"
+ },
+ "gisli_8B5": {
+  "key": "Skyrim.esm|0x013282",
+  "name": "Gisli",
+  "editorid": "Gisli"
+ },
+ "gissur_F24": {
+  "key": "Skyrim.esm|0x039F23",
+  "name": "Gissur",
+  "editorid": "Gissur"
+ },
+ "gjak_6DB": {
+  "key": "Skyrim.esm|0x0876DA",
+  "name": "Gjak",
+  "editorid": "Gjak"
+ },
+ "gjalund_salt-sage_2AF": {
+  "key": "Dragonborn.esm|0x0182AE",
+  "name": "Gjalund Salt-Sage",
+  "editorid": "DLC2RRGjalundSaltSageWindhelm"
+ },
+ "gjuk_26C": {
+  "key": "Skyrim.esm|0x052269",
+  "name": "Gjuk",
+  "editorid": "MS10Pirate3"
+ },
+ "gloth_929": {
+  "key": "Skyrim.esm|0x028DD6",
+  "name": "Gloth",
+  "editorid": "Gloth"
+ },
+ "glover_mallory_28F": {
+  "key": "Dragonborn.esm|0x01828E",
+  "name": "Glover Mallory",
+  "editorid": "DLC2RRGloverMallory"
+ },
+ "golldir_360": {
+  "key": "Skyrim.esm|0x019FE8",
+  "name": "Golldir",
+  "editorid": "Golldir"
+ },
+ "gonnar_oath-giver_DDB": {
+  "key": "Skyrim.esm|0x08455B",
+  "name": "Gonnar Oath-Giver",
+  "editorid": "CWFieldCOSonsRift"
+ },
+ "gorm_A69": {
+  "key": "Skyrim.esm|0x0135EA",
+  "name": "Gorm",
+  "editorid": "Gorm"
+ },
+ "gort_856": {
+  "key": "Dawnguard.esm|0x01684F",
+  "name": "Gort",
+  "editorid": "DLC1FerrymanWindhelm"
+ },
+ "gralnach_E10": {
+  "key": "Skyrim.esm|0x019C01",
+  "name": "Gralnach",
+  "editorid": "Gralnach"
+ },
+ "gregor_21F": {
+  "key": "HearthFires.esm|0x00521E",
+  "name": "Gregor",
+  "editorid": "BYOHHousecarlPale"
+ },
+ "grelka_0B3": {
+  "key": "Skyrim.esm|0x0136C5",
+  "name": "Grelka",
+  "editorid": "Grelka"
+ },
+ "grelod_the_kind_DE4": {
+  "key": "Skyrim.esm|0x01335E",
+  "name": "Grelod the Kind",
+  "editorid": "Grelod"
+ },
+ "greta_637": {
+  "key": "Skyrim.esm|0x013283",
+  "name": "Greta",
+  "editorid": "Greta"
+ },
+ "griefstricken_chef_31E": {
+  "key": "Skyrim.esm|0x087B90",
+  "name": "Griefstricken Chef",
+  "editorid": "DBRecurringContact9Heljarchen"
+ },
+ "grim_shieldmaiden_31B": {
+  "key": "Skyrim.esm|0x087B9B",
+  "name": "Grim Shieldmaiden",
+  "editorid": "DBRecurringTarget7Markarth"
+ },
+ "grimvar_cruel-sea_12D": {
+  "key": "Skyrim.esm|0x014133",
+  "name": "Grimvar Cruel-Sea",
+  "editorid": "Grimvar"
+ },
+ "grisvar_the_unlucky_917": {
+  "key": "Skyrim.esm|0x01339B",
+  "name": "Grisvar the Unlucky",
+  "editorid": "Grisvar"
+ },
+ "grogmar_gro-burzag_E0E": {
+  "key": "Skyrim.esm|0x0136C6",
+  "name": "Grogmar gro-Burzag",
+  "editorid": "GrogmarGroBurzag"
+ },
+ "grosta_E0F": {
+  "key": "Skyrim.esm|0x019C00",
+  "name": "Grosta",
+  "editorid": "Grosta"
+ },
+ "grushnag_837": {
+  "key": "Skyrim.esm|0x01B1CD",
+  "name": "Grushnag",
+  "editorid": "Grushnag"
+ },
+ "guardian_saerek_25A": {
+  "key": "Skyrim.esm|0x03725E",
+  "name": "Guardian Saerek",
+  "editorid": "dunRagSaerek"
+ },
+ "gul_8CB": {
+  "key": "Skyrim.esm|0x0C78CA",
+  "name": "Gul",
+  "editorid": "Gul"
+ },
+ "gularzob_E21": {
+  "key": "Skyrim.esm|0x019E20",
+  "name": "Gularzob",
+  "editorid": "Gularzob"
+ },
+ "gulum-ei_8B7": {
+  "key": "Skyrim.esm|0x013284",
+  "name": "Gulum-Ei",
+  "editorid": "GulumEi"
+ },
+ "gunding_77C": {
+  "key": "Skyrim.esm|0x0AE77B",
+  "name": "Gunding",
+  "editorid": "Gunding"
+ },
+ "gunmar_477": {
+  "key": "Dawnguard.esm|0x00336C",
+  "name": "Gunmar",
+  "editorid": "DLC1Gunmar"
+ },
+ "gunnar_stone-eye_F96": {
+  "key": "Skyrim.esm|0x013643",
+  "name": "Gunnar Stone-Eye",
+  "editorid": "GunnarStoneEye"
+ },
+ "guthrum_24A": {
+  "key": "Skyrim.esm|0x013285",
+  "name": "Guthrum",
+  "editorid": "Guthrum"
+ },
+ "gwendolyn_931": {
+  "key": "Skyrim.esm|0x02C930",
+  "name": "Gwendolyn",
+  "editorid": "Gwendolyn"
+ },
+ "gwilin_AB2": {
+  "key": "Skyrim.esm|0x0658D4",
+  "name": "Gwilin",
+  "editorid": "Gwilin"
+ },
+ "hadring_05A": {
+  "key": "Skyrim.esm|0x013627",
+  "name": "Hadring",
+  "editorid": "Hadring"
+ },
+ "hadvar_FA2": {
+  "key": "Skyrim.esm|0x02BF9F",
+  "name": "Hadvar",
+  "editorid": "Hadvar"
+ },
+ "haelga_DDA": {
+  "key": "Skyrim.esm|0x01335F",
+  "name": "Haelga",
+  "editorid": "Haelga"
+ },
+ "hafjorg_DFC": {
+  "key": "Skyrim.esm|0x013360",
+  "name": "Hafjorg",
+  "editorid": "Hafjorg"
+ },
+ "hafnar_ice-fist_DC2": {
+  "key": "Skyrim.esm|0x0B8785",
+  "name": "Hafnar Ice-Fist",
+  "editorid": "MG07HafnarGhost"
+ },
+ "halbarn_iron-fur_51D": {
+  "key": "Dragonborn.esm|0x01A51C",
+  "name": "Halbarn Iron-Fur",
+  "editorid": "DLC2Halbarn"
+ },
+ "haldyn_447": {
+  "key": "Skyrim.esm|0x01DC04",
+  "name": "Haldyn",
+  "editorid": "MS10Haldyn"
+ },
+ "hamal_766": {
+  "key": "Skyrim.esm|0x01E765",
+  "name": "Hamal",
+  "editorid": "Hamal"
+ },
+ "hamelyn_050": {
+  "key": "Skyrim.esm|0x10A04C",
+  "name": "Hamelyn",
+  "editorid": "dunHonningbrewRatGuy"
+ },
+ "haran_18E": {
+  "key": "Skyrim.esm|0x01C184",
+  "name": "Haran",
+  "editorid": "Haran"
+ },
+ "harlaug_853": {
+  "key": "Dawnguard.esm|0x01684E",
+  "name": "Harlaug",
+  "editorid": "DLC1FerrymanDawnstar"
+ },
+ "harrald_DEB": {
+  "key": "Skyrim.esm|0x013361",
+  "name": "Harrald",
+  "editorid": "Harrald"
+ },
+ "hathrasil_8FB": {
+  "key": "Skyrim.esm|0x01339C",
+  "name": "Hathrasil",
+  "editorid": "Hathrasil"
+ },
+ "heddic_volunnar_D97": {
+  "key": "Skyrim.esm|0x08AD96",
+  "name": "Heddic Volunnar",
+  "editorid": "dunVolunruudGenealogist"
+ },
+ "hefid_the_deaf_00F": {
+  "key": "Skyrim.esm|0x09400E",
+  "name": "Hefid the Deaf",
+  "editorid": "Hefid"
+ },
+ "heimskr_682": {
+  "key": "Skyrim.esm|0x013BAC",
+  "name": "Heimskr",
+  "editorid": "Heimskr"
+ },
+ "heimvar_8C4": {
+  "key": "Skyrim.esm|0x013286",
+  "name": "Heimvar",
+  "editorid": "Heimvar"
+ },
+ "helgird_11E": {
+  "key": "Skyrim.esm|0x014124",
+  "name": "Helgird",
+  "editorid": "Helgird"
+ },
+ "helvard_824": {
+  "key": "Skyrim.esm|0x013657",
+  "name": "Helvard",
+  "editorid": "Helvard"
+ },
+ "hemming_black-briar_DD2": {
+  "key": "Skyrim.esm|0x013362",
+  "name": "Hemming Black-Briar",
+  "editorid": "Hemming"
+ },
+ "henrik_B7F": {
+  "key": "Skyrim.esm|0x0284F9",
+  "name": "Henrik",
+  "editorid": "MS06Victim"
+ },
+ "heratar_5BD": {
+  "key": "Skyrim.esm|0x0CE089",
+  "name": "Heratar",
+  "editorid": "DA05Hunter13_04Melee_Heratar"
+ },
+ "herkja_96E": {
+  "key": "Dragonborn.esm|0x03896D",
+  "name": "Herkja",
+  "editorid": "DLC2Herkja"
+ },
+ "herluin_lothaire_9E8": {
+  "key": "Skyrim.esm|0x029DAE",
+  "name": "Herluin Lothaire",
+  "editorid": "HerluinLothaire"
+ },
+ "hermir_strong-heart_136": {
+  "key": "Skyrim.esm|0x01412D",
+  "name": "Hermir Strong-Heart",
+  "editorid": "Hermir"
+ },
+ "hern_82E": {
+  "key": "Skyrim.esm|0x01367B",
+  "name": "Hern",
+  "editorid": "Hern"
+ },
+ "hert_82F": {
+  "key": "Skyrim.esm|0x01367C",
+  "name": "Hert",
+  "editorid": "Hert"
+ },
+ "hestla_3AC": {
+  "key": "Dawnguard.esm|0x003365",
+  "name": "Hestla",
+  "editorid": "DLC1Hestla"
+ },
+ "hewnon_black-skeever_002": {
+  "key": "Skyrim.esm|0x095FD5",
+  "name": "Hewnon Black-Skeever",
+  "editorid": "Hewnon"
+ },
+ "hilde_534": {
+  "key": "Skyrim.esm|0x035533",
+  "name": "Hilde",
+  "editorid": "Hilde"
+ },
+ "hillevi_cruel-sea_12E": {
+  "key": "Skyrim.esm|0x01411F",
+  "name": "Hillevi Cruel-Sea",
+  "editorid": "Hillevi"
+ },
+ "hilund_516": {
+  "key": "Dragonborn.esm|0x01A515",
+  "name": "Hilund",
+  "editorid": "DLC2Hilund"
+ },
+ "hircine_B97": {
+  "key": "Skyrim.esm|0x01BB96",
+  "name": "Hircine",
+  "editorid": "DA05Hircine"
+ },
+ "hjaalmarch_guard_81A": {
+  "key": "Skyrim.esm|0x02C81B",
+  "name": "Hjaalmarch Guard",
+  "editorid": "GuardHjaalmarchImperial"
+ },
+ "hjalfar_10E": {
+  "key": "Dragonborn.esm|0x02710D",
+  "name": "Hjalfar",
+  "editorid": "DLC2WaterStoneSailor1"
+ },
+ "hjordis_9CB": {
+  "key": "Dragonborn.esm|0x01F9C4",
+  "name": "Hjordis",
+  "editorid": "DLC2dunFrostmoonHjordis"
+ },
+ "hjornskar_head-smasher_CEC": {
+  "key": "Skyrim.esm|0x08455D",
+  "name": "Hjornskar Head-Smasher",
+  "editorid": "CWFieldCOSonsWhiterun"
+ },
+ "hjorunn_8AA": {
+  "key": "Skyrim.esm|0x013287",
+  "name": "Hjorunn",
+  "editorid": "Hjorunn"
+ },
+ "hod_48A": {
+  "key": "Skyrim.esm|0x01347D",
+  "name": "Hod",
+  "editorid": "Hod"
+ },
+ "hoddreid_5BB": {
+  "key": "Skyrim.esm|0x0CE09D",
+  "name": "Hoddreid",
+  "editorid": "DA05Hunter14_01DeadMage_Hoddreid"
+ },
+ "hofgrir_horse-crusher_DFE": {
+  "key": "Skyrim.esm|0x013351",
+  "name": "Hofgrir Horse-Crusher",
+  "editorid": "Hofgrir"
+ },
+ "hogni_red-arm_4AD": {
+  "key": "Skyrim.esm|0x0284AC",
+  "name": "Hogni Red-Arm",
+  "editorid": "HogniRedArm"
+ },
+ "horgeir_A1E": {
+  "key": "Skyrim.esm|0x019A1D",
+  "name": "Horgeir",
+  "editorid": "Horgeir"
+ },
+ "horik_halfhand_6BA": {
+  "key": "Skyrim.esm|0x01A6B9",
+  "name": "Horik Halfhand",
+  "editorid": "HorikHalfhand"
+ },
+ "horm_8D7": {
+  "key": "Skyrim.esm|0x013288",
+  "name": "Horm",
+  "editorid": "Horm"
+ },
+ "hrefna_08F": {
+  "key": "Skyrim.esm|0x013668",
+  "name": "Hrefna",
+  "editorid": "Hrefna"
+ },
+ "hreinn_8EF": {
+  "key": "Skyrim.esm|0x01339D",
+  "name": "Hreinn",
+  "editorid": "Hreinn"
+ },
+ "hroar_DE9": {
+  "key": "Skyrim.esm|0x013363",
+  "name": "Hroar",
+  "editorid": "Hroar"
+ },
+ "hrodulf_88C": {
+  "key": "Dragonborn.esm|0x03888B",
+  "name": "Hrodulf",
+  "editorid": "DLC2HrodulfCorpse"
+ },
+ "hroggar_A5D": {
+  "key": "Skyrim.esm|0x0135F0",
+  "name": "Hroggar",
+  "editorid": "Hroggar"
+ },
+ "hroki_8EE": {
+  "key": "Skyrim.esm|0x01339E",
+  "name": "Hroki",
+  "editorid": "Hroki"
+ },
+ "hrongar_678": {
+  "key": "Skyrim.esm|0x013BBC",
+  "name": "Hrongar",
+  "editorid": "Hrongar"
+ },
+ "hulda_66E": {
+  "key": "Skyrim.esm|0x013BA3",
+  "name": "Hulda",
+  "editorid": "Hulda"
+ },
+ "hunroor_C0C": {
+  "key": "Skyrim.esm|0x0EA71D",
+  "name": "Hunroor",
+  "editorid": "MQ305Hunroor"
+ },
+ "iddra_085": {
+  "key": "Skyrim.esm|0x013662",
+  "name": "Iddra",
+  "editorid": "Iddra"
+ },
+ "idesa_sadri_12F": {
+  "key": "Skyrim.esm|0x01411B",
+  "name": "Idesa Sadri",
+  "editorid": "IdesaSadri"
+ },
+ "idgrod_ravencrone_A66": {
+  "key": "Skyrim.esm|0x0135EB",
+  "name": "Idgrod Ravencrone",
+  "editorid": "IdgrodRavencrone"
+ },
+ "idgrod_the_younger_A67": {
+  "key": "Skyrim.esm|0x0135EC",
+  "name": "Idgrod the Younger",
+  "editorid": "IdgrodTheYounger"
+ },
+ "idolaf_battle-born_689": {
+  "key": "Skyrim.esm|0x013BB2",
+  "name": "Idolaf Battle-Born",
+  "editorid": "IdolafBattleBorn"
+ },
+ "igmund_903": {
+  "key": "Skyrim.esm|0x01339F",
+  "name": "Igmund",
+  "editorid": "Igmund"
+ },
+ "ilas-tei_617": {
+  "key": "Skyrim.esm|0x0D5046",
+  "name": "Ilas-Tei",
+  "editorid": "POIMageIlasTei"
+ },
+ "ildari_sarothril_B87": {
+  "key": "Dragonborn.esm|0x01773B",
+  "name": "Ildari Sarothril",
+  "editorid": "DLC2Ildari"
+ },
+ "illdi_8D1": {
+  "key": "Skyrim.esm|0x013289",
+  "name": "Illdi",
+  "editorid": "Illdi"
+ },
+ "illia_22E": {
+  "key": "Skyrim.esm|0x048C2F",
+  "name": "Illia",
+  "editorid": "dunDarklightIllia"
+ },
+ "imedhnain_8EB": {
+  "key": "Skyrim.esm|0x0133A1",
+  "name": "Imedhnain",
+  "editorid": "Imedhnain"
+ },
+ "imperial_deserter_D23": {
+  "key": "Dawnguard.esm|0x008D29",
+  "name": "Imperial Deserter (Redwater Den)"
+ },
+ "indara_caerellia_819": {
+  "key": "Skyrim.esm|0x01364F",
+  "name": "Indara Caerellia",
+  "editorid": "IndaraCaerellia"
+ },
+ "indaryn_DCE": {
+  "key": "Skyrim.esm|0x013370",
+  "name": "Indaryn",
+  "editorid": "Indaryn"
+ },
+ "indolent_farmer_31C": {
+  "key": "Skyrim.esm|0x087B93",
+  "name": "Indolent Farmer",
+  "editorid": "DBRecurringContact8Ivarstead"
+ },
+ "inge_six_fingers_8CD": {
+  "key": "Skyrim.esm|0x01328A",
+  "name": "Inge Six Fingers",
+  "editorid": "IngeSixFingers"
+ },
+ "ingjard_C17": {
+  "key": "Dawnguard.esm|0x01541B",
+  "name": "Ingjard",
+  "editorid": "DLC1Ingjard"
+ },
+ "ingrid_F9A": {
+  "key": "Skyrim.esm|0x01363F",
+  "name": "Ingrid",
+  "editorid": "Ingrid"
+ },
+ "ingun_black-briar_DD4": {
+  "key": "Skyrim.esm|0x013364",
+  "name": "Ingun Black-Briar",
+  "editorid": "Ingun"
+ },
+ "iona_C93": {
+  "key": "Skyrim.esm|0x0A2C91",
+  "name": "Iona",
+  "editorid": "HousecarlRiften"
+ },
+ "irgnir_6BB": {
+  "key": "Skyrim.esm|0x013617",
+  "name": "Irgnir",
+  "editorid": "Irgnir"
+ },
+ "irileth_67F": {
+  "key": "Skyrim.esm|0x013BB8",
+  "name": "Irileth",
+  "editorid": "Irileth"
+ },
+ "irlof_26B": {
+  "key": "Skyrim.esm|0x052267",
+  "name": "Irlof",
+  "editorid": "MS10Pirate2"
+ },
+ "irnskar_ironhand_8C0": {
+  "key": "Skyrim.esm|0x01328B",
+  "name": "Irnskar Ironhand",
+  "editorid": "IrnskarIronhand"
+ },
+ "isabelle_rolaine_EAF": {
+  "key": "Skyrim.esm|0x039840",
+  "name": "Isabelle Rolaine",
+  "editorid": "IsabelleRolaine"
+ },
+ "isran_478": {
+  "key": "Dawnguard.esm|0x00336A",
+  "name": "Isran",
+  "editorid": "DLC1Isran"
+ },
+ "istar_cairn-breaker_F93": {
+  "key": "Skyrim.esm|0x084550",
+  "name": "Istar Cairn-Breaker",
+  "editorid": "CWFieldCOSonsHaafingar"
+ },
+ "itinerant_lumberjack_310": {
+  "key": "Skyrim.esm|0x087B97",
+  "name": "Itinerant Lumberjack",
+  "editorid": "DBRecurringTarget3Kynesgrove"
+ },
+ "j_darr_F99": {
+  "key": "Skyrim.esm|0x03B0E7",
+  "name": "J'darr",
+  "editorid": "dunAlftandJdarr"
+ },
+ "j_kier_BC6": {
+  "key": "Skyrim.esm|0x02ABC3",
+  "name": "J'Kier",
+  "editorid": "DA05Hunter01_JKier"
+ },
+ "j_zargo_1A3": {
+  "key": "Skyrim.esm|0x01C195",
+  "name": "J'zargo",
+  "editorid": "Jzargo"
+ },
+ "j_zhar_0FC": {
+  "key": "Skyrim.esm|0x03B0E6",
+  "name": "J'zhar",
+  "editorid": "dunAlftandJzhar"
+ },
+ "jala_8AF": {
+  "key": "Skyrim.esm|0x01328C",
+  "name": "Jala",
+  "editorid": "Jala"
+ },
+ "japhet_3D7": {
+  "key": "Skyrim.esm|0x0E63D6",
+  "name": "Japhet",
+  "editorid": "dunJaphetsFollySkeleton"
+ },
+ "jaree-ra_8B9": {
+  "key": "Skyrim.esm|0x01328D",
+  "name": "Jaree-Ra",
+  "editorid": "JareeRa"
+ },
+ "jarl_siddgeir_822": {
+  "key": "Skyrim.esm|0x013653",
+  "name": "Siddgeir"
+ },
+ "jarl_skald_6C0": {
+  "key": "Skyrim.esm|0x013620",
+  "name": "Skald the Elder"
+ },
+ "jarl_ulfric_stormcloak_131": {
+  "key": "Skyrim.esm|0x01414D",
+  "name": "Ulfric Stormcloak"
+ },
+ "jawanan_8B2": {
+  "key": "Skyrim.esm|0x01328E",
+  "name": "Jawanan",
+  "editorid": "Jawanan"
+ },
+ "jayri_8B9": {
+  "key": "Dawnguard.esm|0x0198B8",
+  "name": "Jayri",
+  "editorid": "DLC1RefugeeJayri"
+ },
+ "jenassa_BA9": {
+  "key": "Skyrim.esm|0x0B9982",
+  "name": "Jenassa",
+  "editorid": "HirelingJenassa"
+ },
+ "jervar_69E": {
+  "key": "Skyrim.esm|0x01A69D",
+  "name": "Jervar",
+  "editorid": "Jervar"
+ },
+ "jesper_A53": {
+  "key": "Skyrim.esm|0x013604",
+  "name": "Jesper",
+  "editorid": "Jesper"
+ },
+ "jiub_01A": {
+  "key": "Dawnguard.esm|0x0093A1",
+  "name": "Jiub",
+  "editorid": "DLC01SoulCairnJiub"
+ },
+ "jod_6C1": {
+  "key": "Skyrim.esm|0x013618",
+  "name": "Jod",
+  "editorid": "Jod"
+ },
+ "jofthor_E04": {
+  "key": "Skyrim.esm|0x0136BD",
+  "name": "Jofthor",
+  "editorid": "Jofthor"
+ },
+ "jon_battle-born_68A": {
+  "key": "Skyrim.esm|0x013BB1",
+  "name": "Jon Battle-Born",
+  "editorid": "JonBattleBorn"
+ },
+ "jonna_A62": {
+  "key": "Skyrim.esm|0x0135ED",
+  "name": "Jonna",
+  "editorid": "Jonna"
+ },
+ "jora_11F": {
+  "key": "Skyrim.esm|0x014120",
+  "name": "Jora",
+  "editorid": "Jora"
+ },
+ "jordis_the_sword-maiden_C95": {
+  "key": "Skyrim.esm|0x0A2C8F",
+  "name": "Jordis the Sword-Maiden",
+  "editorid": "HousecarlSolitude"
+ },
+ "jorgen_A60": {
+  "key": "Skyrim.esm|0x0138B6",
+  "name": "Jorgen",
+  "editorid": "Jorgen"
+ },
+ "joric_A6A": {
+  "key": "Skyrim.esm|0x0135EE",
+  "name": "Joric",
+  "editorid": "Joric"
+ },
+ "jorleif_134": {
+  "key": "Skyrim.esm|0x014135",
+  "name": "Jorleif",
+  "editorid": "Jorleif"
+ },
+ "jorn_8CF": {
+  "key": "Skyrim.esm|0x01328F",
+  "name": "Jorn",
+  "editorid": "Jorn"
+ },
+ "jouane_manette_6A7": {
+  "key": "Skyrim.esm|0x0136B3",
+  "name": "Jouane Manette",
+  "editorid": "JouaneManette"
+ },
+ "julienne_lylvieve_F13": {
+  "key": "Skyrim.esm|0x026F0F",
+  "name": "Julienne Lylvieve",
+  "editorid": "JulienneLylvieve"
+ },
+ "jurgen_windcaller_FFD": {
+  "key": "Skyrim.esm|0x0F1A49",
+  "name": "Jurgen Windcaller",
+  "editorid": "MQ305JurgenWindcaller"
+ },
+ "kai_wet-pommel_E16": {
+  "key": "Skyrim.esm|0x084568",
+  "name": "Kai Wet-Pommel",
+  "editorid": "CWFieldCOSonsWinterhold"
+ },
+ "kaie_D4C": {
+  "key": "Skyrim.esm|0x054882",
+  "name": "Kaie",
+  "editorid": "MS02Kaie"
+ },
+ "karl_6BC": {
+  "key": "Skyrim.esm|0x013619",
+  "name": "Karl",
+  "editorid": "Karl"
+ },
+ "karliah_F1A": {
+  "key": "Skyrim.esm|0x01B07F",
+  "name": "Karliah",
+  "editorid": "Karliah"
+ },
+ "katla_8D9": {
+  "key": "Skyrim.esm|0x013290",
+  "name": "Katla",
+  "editorid": "Katla"
+ },
+ "kayd_8CA": {
+  "key": "Skyrim.esm|0x013292",
+  "name": "Kayd",
+  "editorid": "Kayd"
+ },
+ "keeper_carcette_B2B": {
+  "key": "Skyrim.esm|0x0BFB55",
+  "name": "Keeper Carcette",
+  "editorid": "VigilantCarcette"
+ },
+ "keerava_DC8": {
+  "key": "Skyrim.esm|0x013365",
+  "name": "Keerava",
+  "editorid": "Keerava"
+ },
+ "kematu_856": {
+  "key": "Skyrim.esm|0x021601",
+  "name": "Kematu",
+  "editorid": "MS08Kematu"
+ },
+ "kerah_8F2": {
+  "key": "Skyrim.esm|0x0133A2",
+  "name": "Kerah",
+  "editorid": "Kerah"
+ },
+ "kesh_the_clean_98C": {
+  "key": "Skyrim.esm|0x089986",
+  "name": "Kesh the Clean",
+  "editorid": "DA13PeryiteMonk"
+ },
+ "kharag_gro-shurkul_8AB": {
+  "key": "Skyrim.esm|0x013291",
+  "name": "Kharag gro-Shurkul",
+  "editorid": "KharagGroShurkul"
+ },
+ "kharjo_92D": {
+  "key": "Skyrim.esm|0x01B1D2",
+  "name": "Kharjo",
+  "editorid": "Kharjo"
+ },
+ "khayla_33F": {
+  "key": "Skyrim.esm|0x01B1D9",
+  "name": "Khayla",
+  "editorid": "Khayla"
+ },
+ "kibell_220": {
+  "key": "Skyrim.esm|0x03F21E",
+  "name": "Kibell",
+  "editorid": "CarriageDriverMarkarth"
+ },
+ "kjar_7A9": {
+  "key": "Skyrim.esm|0x013293",
+  "name": "Kjar",
+  "editorid": "Kjar"
+ },
+ "kjeld_086": {
+  "key": "Skyrim.esm|0x013663",
+  "name": "Kjeld",
+  "editorid": "Kjeld"
+ },
+ "kjeld_the_younger_087": {
+  "key": "Skyrim.esm|0x013661",
+  "name": "Kjeld the Younger",
+  "editorid": "KjeldtheYounger"
+ },
+ "kleppr_8EC": {
+  "key": "Skyrim.esm|0x0133A3",
+  "name": "Kleppr",
+  "editorid": "Kleppr"
+ },
+ "klimmek_E07": {
+  "key": "Skyrim.esm|0x0136C2",
+  "name": "Klimmek",
+  "editorid": "Klimmek"
+ },
+ "knight-paladin_gelebor_878": {
+  "key": "Dawnguard.esm|0x00A877",
+  "name": "Knight-Paladin Gelebor",
+  "editorid": "DLC1Gelebor"
+ },
+ "knjakr_002": {
+  "key": "Skyrim.esm|0x094000",
+  "name": "Knjakr",
+  "editorid": "Knjakr"
+ },
+ "knud_8DB": {
+  "key": "Skyrim.esm|0x013294",
+  "name": "Knud",
+  "editorid": "Knud"
+ },
+ "kodlak_whitemane_68F": {
+  "key": "Skyrim.esm|0x01A68E",
+  "name": "Kodlak Whitemane"
+ },
+ "kodrir_6D4": {
+  "key": "Skyrim.esm|0x01360D",
+  "name": "Kodrir",
+  "editorid": "Kodrir"
+ },
+ "korir_1B5": {
+  "key": "Skyrim.esm|0x01C188",
+  "name": "Korir",
+  "editorid": "Korir"
+ },
+ "kornalus_BE0": {
+  "key": "Skyrim.esm|0x039BB7",
+  "name": "Kornalus",
+  "editorid": "dunHarmugstahlWarlock"
+ },
+ "kottir_red-shoal_DD6": {
+  "key": "Skyrim.esm|0x084556",
+  "name": "Kottir Red-Shoal",
+  "editorid": "CWFieldCOSonsReach"
+ },
+ "krag_84D": {
+  "key": "Skyrim.esm|0x0C084E",
+  "name": "Krag",
+  "editorid": "dunNchuandKrag"
+ },
+ "kraldar_190": {
+  "key": "Skyrim.esm|0x01C180",
+  "name": "Kraldar",
+  "editorid": "Kraldar"
+ },
+ "krosis_A48": {
+  "key": "Skyrim.esm|0x100767",
+  "name": "Krosis",
+  "editorid": "dunShearpointKrosisDragonPriest"
+ },
+ "kust_821": {
+  "key": "Skyrim.esm|0x01364C",
+  "name": "Kust",
+  "editorid": "Kust"
+ },
+ "kuvar_519": {
+  "key": "Dragonborn.esm|0x01A518",
+  "name": "Kuvar",
+  "editorid": "DLC2Kuvar"
+ },
+ "kyr_7D0": {
+  "key": "Skyrim.esm|0x0D37D1",
+  "name": "Kyr",
+  "editorid": "dunFrostmereCrypt_Kyr"
+ },
+ "laelette_the_vampire_4A1": {
+  "key": "Skyrim.esm|0x0274A0",
+  "name": "Laelette the Vampire",
+  "editorid": "MS14LaeletteVampire"
+ },
+ "laila_law-giver_DEA": {
+  "key": "Skyrim.esm|0x013366",
+  "name": "Laila Law-Giver",
+  "editorid": "Laila"
+ },
+ "lami_A61": {
+  "key": "Skyrim.esm|0x0135EF",
+  "name": "Lami",
+  "editorid": "Lami"
+ },
+ "larina_395": {
+  "key": "Skyrim.esm|0x0DBD11",
+  "name": "Larina",
+  "editorid": "dunHobsFall_TreasCorpseCommonerImperialFemale"
+ },
+ "lars_battle-born_68C": {
+  "key": "Skyrim.esm|0x013BAF",
+  "name": "Lars Battle-Born",
+  "editorid": "LarsBattleBorn"
+ },
+ "lash_gra-dushnikh_932": {
+  "key": "Skyrim.esm|0x013B6E",
+  "name": "Lash gra-Dushnikh",
+  "editorid": "LashGraDushnikh"
+ },
+ "legate_adventus_caesennius_DDF": {
+  "key": "Skyrim.esm|0x0844B1",
+  "name": "Legate Adventus Caesennius",
+  "editorid": "CWFieldCOImperialHaafingar"
+ },
+ "legate_constantius_tituleius_D5F": {
+  "key": "Skyrim.esm|0x084539",
+  "name": "Legate Constantius Tituleius",
+  "editorid": "CWFieldCOImperialPale"
+ },
+ "legate_fasendil_045": {
+  "key": "Skyrim.esm|0x08454F",
+  "name": "Legate Fasendil",
+  "editorid": "CWFieldCOImperialRift"
+ },
+ "legate_hrollod_532": {
+  "key": "Skyrim.esm|0x08454E",
+  "name": "Legate Hrollod",
+  "editorid": "CWFieldCOImperialEastmarch"
+ },
+ "legate_rikke_8BB": {
+  "key": "Skyrim.esm|0x0132A1",
+  "name": "Legate Rikke"
+ },
+ "legate_sevan_telendas_048": {
+  "key": "Skyrim.esm|0x08453A",
+  "name": "Legate Sevan Telendas",
+  "editorid": "CWFieldCOImperialWinterhold"
+ },
+ "legate_skulnar_F91": {
+  "key": "Skyrim.esm|0x08455E",
+  "name": "Legate Skulnar",
+  "editorid": "CWFieldCOImperialFalkreath"
+ },
+ "leifur_6D3": {
+  "key": "Skyrim.esm|0x013610",
+  "name": "Leifur",
+  "editorid": "Leifur"
+ },
+ "leigelf_6BD": {
+  "key": "Skyrim.esm|0x01361B",
+  "name": "Leigelf",
+  "editorid": "Leigelf"
+ },
+ "lemkil_6AD": {
+  "key": "Skyrim.esm|0x0136B8",
+  "name": "Lemkil",
+  "editorid": "Lemkil"
+ },
+ "leonara_arius_E06": {
+  "key": "Skyrim.esm|0x037E04",
+  "name": "Leonara Arius",
+  "editorid": "LeonaraArius"
+ },
+ "leontius_salvius_262": {
+  "key": "Skyrim.esm|0x013B76",
+  "name": "Leontius Salvius",
+  "editorid": "LeontiusSalvius"
+ },
+ "lieutenant_salvarus_B44": {
+  "key": "Skyrim.esm|0x0C44FF",
+  "name": "Lieutenant Salvarus",
+  "editorid": "dunKatariahLvlPenitusOculatusLieutenant"
+ },
+ "lillith_maiden-loom_2B6": {
+  "key": "Skyrim.esm|0x013BC0",
+  "name": "Lillith Maiden-Loom",
+  "editorid": "LillithMaidenLoom"
+ },
+ "linwe_67A": {
+  "key": "Skyrim.esm|0x07D679",
+  "name": "Linwe",
+  "editorid": "Linwe"
+ },
+ "lisbet_8EA": {
+  "key": "Skyrim.esm|0x0133A5",
+  "name": "Lisbet",
+  "editorid": "Lisbet"
+ },
+ "lisette_8A2": {
+  "key": "Skyrim.esm|0x013297",
+  "name": "Lisette",
+  "editorid": "Lisette"
+ },
+ "little_pelagius_838": {
+  "key": "Skyrim.esm|0x09F839",
+  "name": "Little Pelagius",
+  "editorid": "dunBluePalaceWingLittlePelagius"
+ },
+ "lleril_morvayn_27F": {
+  "key": "Dragonborn.esm|0x01827E",
+  "name": "Lleril Morvayn",
+  "editorid": "DLC2RRLlerilMorvayn"
+ },
+ "llewellyn_the_nightingale_DEB": {
+  "key": "HearthFires.esm|0x018DE0",
+  "name": "Llewellyn the Nightingale",
+  "editorid": "BYOHHouse1Bard"
+ },
+ "lob_E1F": {
+  "key": "Skyrim.esm|0x019E1E",
+  "name": "Lob",
+  "editorid": "Lob"
+ },
+ "lod_19F": {
+  "key": "Skyrim.esm|0x013650",
+  "name": "Lod",
+  "editorid": "Lod"
+ },
+ "lodi_637": {
+  "key": "Skyrim.esm|0x0D5636",
+  "name": "Lodi",
+  "editorid": "DB05Lodi"
+ },
+ "lodvar_A23": {
+  "key": "Skyrim.esm|0x019A22",
+  "name": "Lodvar",
+  "editorid": "Lodvar"
+ },
+ "logrolf_the_willful_8F3": {
+  "key": "Skyrim.esm|0x0133A6",
+  "name": "Logrolf the Willful",
+  "editorid": "Logrolf"
+ },
+ "lokir_4FB": {
+  "key": "Skyrim.esm|0x04679A",
+  "name": "Lokir",
+  "editorid": "MQ101Prisoner"
+ },
+ "lond_6C6": {
+  "key": "Skyrim.esm|0x01361C",
+  "name": "Lond",
+  "editorid": "LondNorthstrider"
+ },
+ "lord_harkon_BA8": {
+  "key": "Dawnguard.esm|0x003BA7",
+  "name": "Lord Harkon"
+ },
+ "lortheim_120": {
+  "key": "Skyrim.esm|0x014145",
+  "name": "Lortheim",
+  "editorid": "Lortheim"
+ },
+ "louis_letrush_DCA": {
+  "key": "Skyrim.esm|0x013368",
+  "name": "Louis Letrush",
+  "editorid": "LouisLetrush"
+ },
+ "lu_ah_al-skaven_35A": {
+  "key": "Skyrim.esm|0x02333A",
+  "name": "Lu'ah Al-Skaven",
+  "editorid": "dunAnsilvundLuahAlSkaven"
+ },
+ "luaffyn_CB2": {
+  "key": "Skyrim.esm|0x047CAD",
+  "name": "Luaffyn",
+  "editorid": "Luaffyn"
+ },
+ "lucan_valerius_487": {
+  "key": "Skyrim.esm|0x01347A",
+  "name": "Lucan Valerius",
+  "editorid": "LucanValerius"
+ },
+ "lucia_F5E": {
+  "key": "HearthFires.esm|0x003F5F",
+  "name": "Lucia",
+  "editorid": "BYOHUrchin_Lucia"
+ },
+ "lucky_lorenz_F81": {
+  "key": "Skyrim.esm|0x0ECF85",
+  "name": "Lucky Lorenz",
+  "editorid": "dunPOIVolcanicLuckyLorenze"
+ },
+ "lund_BF6": {
+  "key": "Skyrim.esm|0x0E76CA",
+  "name": "Lund",
+  "editorid": "dunLundsHut_TreasCorpseCommonerNordMale"
+ },
+ "lurbuk_A64": {
+  "key": "Skyrim.esm|0x01AA63",
+  "name": "Lurbuk",
+  "editorid": "Lurbuk"
+ },
+ "lydia_C94": {
+  "key": "Skyrim.esm|0x0A2C8E",
+  "name": "Lydia",
+  "editorid": "HousecarlWhiterun"
+ },
+ "lynly_star-sung_E03": {
+  "key": "Skyrim.esm|0x0136BC",
+  "name": "Lynly Star-Sung",
+  "editorid": "Lynly"
+ },
+ "m_aiq_the_liar_0CB": {
+  "key": "Skyrim.esm|0x0954BF",
+  "name": "M'aiq the Liar",
+  "editorid": "MaiqTheLiar"
+ },
+ "ma_dran_345": {
+  "key": "Skyrim.esm|0x01B1D1",
+  "name": "Ma'dran",
+  "editorid": "Madran"
+ },
+ "ma_jhad_344": {
+  "key": "Skyrim.esm|0x01B1D5",
+  "name": "Ma'jhad",
+  "editorid": "Majhad"
+ },
+ "ma_randru-jo_225": {
+  "key": "Skyrim.esm|0x01B1D7",
+  "name": "Ma'randru-jo",
+  "editorid": "Marandrujo"
+ },
+ "ma_tasarr_5BC": {
+  "key": "Skyrim.esm|0x0CE09B",
+  "name": "Ma'tasarr",
+  "editorid": "DA05Hunter15_01DeadMelee_Matasarr"
+ },
+ "ma_zaka_8AE": {
+  "key": "Skyrim.esm|0x013298",
+  "name": "Ma'zaka",
+  "editorid": "Mazaka"
+ },
+ "madanach_916": {
+  "key": "Skyrim.esm|0x0133A7",
+  "name": "Madanach",
+  "editorid": "Madanach"
+ },
+ "madena_6C3": {
+  "key": "Skyrim.esm|0x01361D",
+  "name": "Madena",
+  "editorid": "Madena"
+ },
+ "madesi_EA6": {
+  "key": "Skyrim.esm|0x01B072",
+  "name": "Madesi",
+  "editorid": "Madesi"
+ },
+ "mahk_8BF": {
+  "key": "Skyrim.esm|0x0C78BE",
+  "name": "Mahk",
+  "editorid": "Mahk"
+ },
+ "majni_9C2": {
+  "key": "Dragonborn.esm|0x01DC67",
+  "name": "Majni",
+  "editorid": "DLC2dunFrostmoonMajni"
+ },
+ "malacath_E17": {
+  "key": "Skyrim.esm|0x019E16",
+  "name": "Malacath",
+  "editorid": "Malacath"
+ },
+ "malkoran_D87": {
+  "key": "Skyrim.esm|0x09CB66",
+  "name": "Malkoran",
+  "editorid": "dunKilkreathWarlock"
+ },
+ "mallus_maccius_A8F": {
+  "key": "Skyrim.esm|0x02BA8E",
+  "name": "Mallus Maccius",
+  "editorid": "MallusMaccius"
+ },
+ "malthyr_elenil_129": {
+  "key": "Skyrim.esm|0x01414E",
+  "name": "Malthyr Elenil",
+  "editorid": "MalthyrElenil"
+ },
+ "malur_seloth_192": {
+  "key": "Skyrim.esm|0x01C182",
+  "name": "Malur Seloth",
+  "editorid": "MalurSeloth"
+ },
+ "maluril_047": {
+  "key": "Skyrim.esm|0x020046",
+  "name": "Maluril",
+  "editorid": "DBContractMaluril"
+ },
+ "mani_119": {
+  "key": "Skyrim.esm|0x04815C",
+  "name": "Mani",
+  "editorid": "dunFrostflowAbyssMani"
+ },
+ "maramal_DD5": {
+  "key": "Skyrim.esm|0x01335B",
+  "name": "Maramal",
+  "editorid": "Maramal"
+ },
+ "marcurio_986": {
+  "key": "Skyrim.esm|0x0B9980",
+  "name": "Marcurio",
+  "editorid": "HirelingMarcurio"
+ },
+ "margret_8A9": {
+  "key": "Skyrim.esm|0x09C8A8",
+  "name": "Margret",
+  "editorid": "MS01Margret"
+ },
+ "marise_aravel_E14": {
+  "key": "Skyrim.esm|0x013369",
+  "name": "Marise Aravel",
+  "editorid": "Marise"
+ },
+ "markus_FB5": {
+  "key": "HearthFires.esm|0x010FBA",
+  "name": "Markus",
+  "editorid": "BYOHCarriageDriver3"
+ },
+ "mathies_81A": {
+  "key": "Skyrim.esm|0x01364E",
+  "name": "Mathies",
+  "editorid": "Mathies"
+ },
+ "matlara_F99": {
+  "key": "Skyrim.esm|0x013640",
+  "name": "Matlara",
+  "editorid": "Matlara"
+ },
+ "maul_E26": {
+  "key": "Skyrim.esm|0x0371D6",
+  "name": "Maul",
+  "editorid": "Maul"
+ },
+ "maurice_jondrelle_606": {
+  "key": "Skyrim.esm|0x01C605",
+  "name": "Maurice Jondrelle",
+  "editorid": "T03Maurice"
+ },
+ "maven_black-briar_DD1": {
+  "key": "Skyrim.esm|0x01336A",
+  "name": "Maven Black-Briar",
+  "editorid": "Maven"
+ },
+ "maximian_axius_C9F": {
+  "key": "Dragonborn.esm|0x030C9E",
+  "name": "Maximian Axius",
+  "editorid": "DLC2MaximianRemains"
+ },
+ "meden_maren_D17": {
+  "key": "Dragonborn.esm|0x039D16",
+  "name": "Meden Maren",
+  "editorid": "DLC2RRMinerMeden"
+ },
+ "medresi_dran_5B8": {
+  "key": "Skyrim.esm|0x03B5B2",
+  "name": "Medresi Dran",
+  "editorid": "dunAngarvundeMedresiDran"
+ },
+ "meeko_5EA": {
+  "key": "Skyrim.esm|0x0D95E9",
+  "name": "Meeko",
+  "editorid": "dunPOITundraMarshDog"
+ },
+ "melaran_638": {
+  "key": "Skyrim.esm|0x013299",
+  "name": "Melaran",
+  "editorid": "Melaran"
+ },
+ "melka_0BB": {
+  "key": "Skyrim.esm|0x039B3E",
+  "name": "Melka",
+  "editorid": "dunBlindcliffHagraven"
+ },
+ "mena_936": {
+  "key": "Skyrim.esm|0x013B6D",
+  "name": "Mena",
+  "editorid": "Mena"
+ },
+ "mercer_frey_651": {
+  "key": "Skyrim.esm|0x01B07C",
+  "name": "Mercer Frey",
+  "editorid": "MercerFrey"
+ },
+ "meridia_4E0": {
+  "key": "Skyrim.esm|0x04E4DF",
+  "name": "Meridia",
+  "editorid": "DA09Meridia"
+ },
+ "merilar_rendas_5C7": {
+  "key": "Dragonborn.esm|0x01CAA8",
+  "name": "Merilar Rendas",
+  "editorid": "DLC2MerilarRendas"
+ },
+ "michel_lylvieve_A2F": {
+  "key": "Skyrim.esm|0x019A2E",
+  "name": "Michel Lylvieve",
+  "editorid": "MichelLylvieve"
+ },
+ "mikael_671": {
+  "key": "Skyrim.esm|0x01A670",
+  "name": "Mikael",
+  "editorid": "Mikael"
+ },
+ "mila_valentia_676": {
+  "key": "Skyrim.esm|0x013BAD",
+  "name": "Mila Valentia",
+  "editorid": "MilaValentia"
+ },
+ "millius_A48": {
+  "key": "Dragonborn.esm|0x020A47",
+  "name": "Millius",
+  "editorid": "DLC2RR03MilliusSkeleton"
+ },
+ "milore_ienth_2A2": {
+  "key": "Dragonborn.esm|0x0182A1",
+  "name": "Milore Ienth",
+  "editorid": "DLC2RRMiloreIenth"
+ },
+ "minette_vinius_8A4": {
+  "key": "Skyrim.esm|0x01329B",
+  "name": "Minette Vinius",
+  "editorid": "MinetteVinius"
+ },
+ "minorne_824": {
+  "key": "Dawnguard.esm|0x013823",
+  "name": "Minorne",
+  "editorid": "DLC1RuunvaldWarlockBoss"
+ },
+ "miraak_B99": {
+  "key": "Dragonborn.esm|0x017F7D",
+  "name": "Miraak"
+ },
+ "mirabelle_ervine_1B9": {
+  "key": "Skyrim.esm|0x01C1A0",
+  "name": "Mirabelle Ervine",
+  "editorid": "MirabelleErvine"
+ },
+ "mirmulnir_6CA": {
+  "key": "Skyrim.esm|0x01CA05",
+  "name": "Mirmulnir",
+  "editorid": "MQ104Dragon"
+ },
+ "mirri_severin_289": {
+  "key": "Dragonborn.esm|0x018288",
+  "name": "Mirri Severin",
+  "editorid": "DLC2RRMirriSeverin"
+ },
+ "mjoll_the_lioness_DF7": {
+  "key": "Skyrim.esm|0x01336B",
+  "name": "Mjoll the Lioness",
+  "editorid": "Mjoll"
+ },
+ "modhna_E53": {
+  "key": "Dawnguard.esm|0x011E5E",
+  "name": "Modhna",
+  "editorid": "DLC1Modhna"
+ },
+ "mogdurz_8E0": {
+  "key": "Skyrim.esm|0x0C78DF",
+  "name": "Mogdurz",
+  "editorid": "Mogdurz"
+ },
+ "moira_B38": {
+  "key": "Skyrim.esm|0x01CB33",
+  "name": "Moira",
+  "editorid": "DA14Hagraven"
+ },
+ "molag_bal_5EC": {
+  "key": "Skyrim.esm|0x022F16",
+  "name": "Molag Bal",
+  "editorid": "DA10MolagBalVoice"
+ },
+ "molgrom_twice-killed_DF5": {
+  "key": "Skyrim.esm|0x01336C",
+  "name": "Molgrom Twice-Killed",
+  "editorid": "Molgrom"
+ },
+ "moric_sidrey_D16": {
+  "key": "Dawnguard.esm|0x019582",
+  "name": "Moric Sidrey",
+  "editorid": "DLC1DunRuunvaldMoric"
+ },
+ "morven_71A": {
+  "key": "Skyrim.esm|0x0D6719",
+  "name": "Morven",
+  "editorid": "Morven"
+ },
+ "morven_stroud_1F0": {
+  "key": "Dawnguard.esm|0x0071F1",
+  "name": "Morven Stroud",
+  "editorid": "DLC01SoulCairnSoulMorven"
+ },
+ "morwen_FAC": {
+  "key": "Dragonborn.esm|0x018FA9",
+  "name": "Morwen",
+  "editorid": "DLC2SVMorwen"
+ },
+ "moth_gro-bagol_A63": {
+  "key": "Skyrim.esm|0x055A5E",
+  "name": "Moth gro-Bagol",
+  "editorid": "MothgroBagol"
+ },
+ "mralki_6A8": {
+  "key": "Skyrim.esm|0x0136B6",
+  "name": "Mralki",
+  "editorid": "Mralki"
+ },
+ "muiri_8F8": {
+  "key": "Skyrim.esm|0x01406B",
+  "name": "Muiri",
+  "editorid": "Muiri"
+ },
+ "mul_gro-largash_09C": {
+  "key": "Skyrim.esm|0x01B07A",
+  "name": "Mul gro-Largash",
+  "editorid": "MulGroLargash"
+ },
+ "mulush_gro-shugurz_8FF": {
+  "key": "Skyrim.esm|0x0133A9",
+  "name": "Mulush gro-Shugurz",
+  "editorid": "MulushGroShugurz"
+ },
+ "murbul_929": {
+  "key": "Skyrim.esm|0x013B7A",
+  "name": "Murbul",
+  "editorid": "Murbul"
+ },
+ "nagrub_92E": {
+  "key": "Skyrim.esm|0x013B7F",
+  "name": "Nagrub",
+  "editorid": "Nagrub"
+ },
+ "nahagliiv_BB0": {
+  "key": "Skyrim.esm|0x0FE431",
+  "name": "Nahagliiv",
+  "editorid": "MQResurrectDragon2"
+ },
+ "namasur_E54": {
+  "key": "Dawnguard.esm|0x011E5D",
+  "name": "Namasur",
+  "editorid": "DLC1Namasur"
+ },
+ "nana_ildene_8E9": {
+  "key": "Skyrim.esm|0x0133A0",
+  "name": "Nana Ildene",
+  "editorid": "Ildene"
+ },
+ "narfi_E24": {
+  "key": "Skyrim.esm|0x0136C0",
+  "name": "Narfi",
+  "editorid": "Narfi"
+ },
+ "naris_mavani_D15": {
+  "key": "Dragonborn.esm|0x039D14",
+  "name": "Naris Mavani",
+  "editorid": "DLC2RRMinerNaris"
+ },
+ "naris_the_wicked_7A5": {
+  "key": "Skyrim.esm|0x0427A6",
+  "name": "Naris the Wicked",
+  "editorid": "dunMorvunskarNaris"
+ },
+ "narri_199": {
+  "key": "Skyrim.esm|0x013654",
+  "name": "Narri",
+  "editorid": "Narri"
+ },
+ "nazeem_6A4": {
+  "key": "Skyrim.esm|0x013BBF",
+  "name": "Nazeem",
+  "editorid": "Nazeem"
+ },
+ "nazir_3AD": {
+  "key": "Skyrim.esm|0x01C3AB",
+  "name": "Nazir"
+ },
+ "neetrenaza_13F": {
+  "key": "Skyrim.esm|0x01412F",
+  "name": "Neetrenaza",
+  "editorid": "Neetrenaza"
+ },
+ "nelacar_7D6": {
+  "key": "Skyrim.esm|0x01E7D5",
+  "name": "Nelacar",
+  "editorid": "Nelacar"
+ },
+ "nelkir_67B": {
+  "key": "Skyrim.esm|0x01434D",
+  "name": "Nelkir",
+  "editorid": "Nelkir"
+ },
+ "neloth_7DA": {
+  "key": "Dragonborn.esm|0x01773A",
+  "name": "Neloth",
+  "editorid": "DLC2Neloth"
+ },
+ "nenya_823": {
+  "key": "Skyrim.esm|0x013659",
+  "name": "Nenya",
+  "editorid": "Nenya"
+ },
+ "nepos_the_nose_8F5": {
+  "key": "Skyrim.esm|0x0133AA",
+  "name": "Nepos the Nose",
+  "editorid": "Nepos"
+ },
+ "nervous_patron_25B": {
+  "key": "Skyrim.esm|0x087B8B",
+  "name": "Nervous Patron",
+  "editorid": "DBRecurringContact1Dawnstar"
+ },
+ "niels_1CE": {
+  "key": "Skyrim.esm|0x0411D0",
+  "name": "Niels",
+  "editorid": "dunMossMotherHunter02"
+ },
+ "nils_11A": {
+  "key": "Skyrim.esm|0x01414B",
+  "name": "Nils",
+  "editorid": "Nils"
+ },
+ "nilsine_shatter-shield_12A": {
+  "key": "Skyrim.esm|0x01412C",
+  "name": "Nilsine Shatter-Shield",
+  "editorid": "Nilsine"
+ },
+ "niluva_hlaalu_DE0": {
+  "key": "Skyrim.esm|0x01336E",
+  "name": "Niluva Hlaalu",
+  "editorid": "Niluva"
+ },
+ "nimphaneth_B46": {
+  "key": "Skyrim.esm|0x09BB45",
+  "name": "Nimphaneth",
+  "editorid": "DA11Nimphaneth"
+ },
+ "nimriel_928": {
+  "key": "Skyrim.esm|0x02C926",
+  "name": "Nimriel",
+  "editorid": "Nimriel"
+ },
+ "niranye_11C": {
+  "key": "Skyrim.esm|0x014123",
+  "name": "Niranye",
+  "editorid": "Niranye"
+ },
+ "niruin_523": {
+  "key": "Skyrim.esm|0x01CD91",
+  "name": "Niruin",
+  "editorid": "Niruin"
+ },
+ "nirya_1A9": {
+  "key": "Skyrim.esm|0x01C19B",
+  "name": "Nirya",
+  "editorid": "Nirya"
+ },
+ "nivenor_DD8": {
+  "key": "Skyrim.esm|0x01336F",
+  "name": "Nivenor",
+  "editorid": "Nivenor"
+ },
+ "niyya_E43": {
+  "key": "Dragonborn.esm|0x027E42",
+  "name": "Niyya",
+  "editorid": "DLC2Niyya"
+ },
+ "njada_stonearm_6DA": {
+  "key": "Skyrim.esm|0x01A6D9",
+  "name": "Njada Stonearm",
+  "editorid": "NjadaStonearm"
+ },
+ "noblewoman_932": {
+  "key": "Skyrim.esm|0x05A930",
+  "name": "Noblewoman",
+  "editorid": "DB09Noble3"
+ },
+ "nocturnal_2EB": {
+  "key": "Skyrim.esm|0x01A2CF",
+  "name": "Nocturnal",
+  "editorid": "Nocturnal"
+ },
+ "northwatch_interrogator_2FE": {
+  "key": "Skyrim.esm|0x09F360",
+  "name": "Northwatch Interrogator",
+  "editorid": "MS09LvllThalmorBoss"
+ },
+ "noster_eagle-eye_8BD": {
+  "key": "Skyrim.esm|0x01329C",
+  "name": "Noster Eagle-Eye",
+  "editorid": "NosterOneEye"
+ },
+ "nura_snow-shod_DCC": {
+  "key": "Skyrim.esm|0x013372",
+  "name": "Nura Snow-Shod",
+  "editorid": "Nura"
+ },
+ "nurelion_115": {
+  "key": "Skyrim.esm|0x014148",
+  "name": "Nurelion",
+  "editorid": "Nurelion"
+ },
+ "octieve_san_8B4": {
+  "key": "Skyrim.esm|0x01329D",
+  "name": "Octieve San",
+  "editorid": "OctieveSan"
+ },
+ "odahviing_921": {
+  "key": "Skyrim.esm|0x045920",
+  "name": "Odahviing",
+  "editorid": "Odahviing"
+ },
+ "odar_8C6": {
+  "key": "Skyrim.esm|0x01329E",
+  "name": "Odar",
+  "editorid": "Odar"
+ },
+ "odfel_E0D": {
+  "key": "Skyrim.esm|0x0136C4",
+  "name": "Odfel",
+  "editorid": "Odfel"
+ },
+ "odvan_913": {
+  "key": "Skyrim.esm|0x0133AC",
+  "name": "Odvan",
+  "editorid": "Odvan"
+ },
+ "oengul_war-anvil_135": {
+  "key": "Skyrim.esm|0x014142",
+  "name": "Oengul War-Anvil",
+  "editorid": "Oengul"
+ },
+ "oglub_92F": {
+  "key": "Skyrim.esm|0x013B80",
+  "name": "Oglub",
+  "editorid": "Oglub"
+ },
+ "ogmund_8F4": {
+  "key": "Skyrim.esm|0x0133AD",
+  "name": "Ogmund",
+  "editorid": "Ogmund"
+ },
+ "ogol_E23": {
+  "key": "Skyrim.esm|0x019E22",
+  "name": "Ogol",
+  "editorid": "Ogol"
+ },
+ "olaf_one-eye_C1B": {
+  "key": "Skyrim.esm|0x0F1A4A",
+  "name": "Olaf One-Eye",
+  "editorid": "MQ305Olaf"
+ },
+ "olava_the_feeble_699": {
+  "key": "Skyrim.esm|0x013BAE",
+  "name": "Olava the Feeble",
+  "editorid": "OlavatheFeeble"
+ },
+ "olda_A21": {
+  "key": "Skyrim.esm|0x019A20",
+  "name": "Olda",
+  "editorid": "Olda"
+ },
+ "olfina_gray-mane_685": {
+  "key": "Skyrim.esm|0x013B9B",
+  "name": "Olfina Gray-Mane",
+  "editorid": "OlfinaGrayMane"
+ },
+ "olfrid_battle-born_687": {
+  "key": "Skyrim.esm|0x013BB4",
+  "name": "Olfrid Battle-Born",
+  "editorid": "OlfridBattleBorn"
+ },
+ "ollrod_DEA": {
+  "key": "Dawnguard.esm|0x010DE7",
+  "name": "Ollrod",
+  "editorid": "DLC1DawnguardExterior03"
+ },
+ "olur_686": {
+  "key": "Skyrim.esm|0x01995B",
+  "name": "Olur",
+  "editorid": "Olur"
+ },
+ "omluag_8FC": {
+  "key": "Skyrim.esm|0x0133AE",
+  "name": "Omluag",
+  "editorid": "Omluag"
+ },
+ "ondolemar_90D": {
+  "key": "Skyrim.esm|0x0133AF",
+  "name": "Ondolemar",
+  "editorid": "Ondolemar"
+ },
+ "onmund_1A2": {
+  "key": "Skyrim.esm|0x01C194",
+  "name": "Onmund",
+  "editorid": "Onmund"
+ },
+ "orchendor_F8E": {
+  "key": "Skyrim.esm|0x045F78",
+  "name": "Orchendor",
+  "editorid": "DA13Orchendor"
+ },
+ "orgnar_486": {
+  "key": "Skyrim.esm|0x013479",
+  "name": "Orgnar",
+  "editorid": "Orgnar"
+ },
+ "oriella_633": {
+  "key": "HearthFires.esm|0x019631",
+  "name": "Oriella",
+  "editorid": "BYOHHouse3Bard"
+ },
+ "orla_901": {
+  "key": "Skyrim.esm|0x0133B0",
+  "name": "Orla",
+  "editorid": "Orla"
+ },
+ "orthjolf_3AD": {
+  "key": "Dawnguard.esm|0x003361",
+  "name": "Orthjolf",
+  "editorid": "DLC1Orthjolf"
+ },
+ "orthorn_389": {
+  "key": "Skyrim.esm|0x02A388",
+  "name": "Orthorn",
+  "editorid": "Orthorn"
+ },
+ "orthus_endario_13D": {
+  "key": "Skyrim.esm|0x01413B",
+  "name": "Orthus Endario",
+  "editorid": "OrthusEndario"
+ },
+ "oslaf_FA1": {
+  "key": "Dragonborn.esm|0x018F99",
+  "name": "Oslaf",
+  "editorid": "DLC2SVOslaf"
+ },
+ "otar_the_mad_67A": {
+  "key": "Skyrim.esm|0x03763A",
+  "name": "Otar the Mad",
+  "editorid": "dunRagnOtar"
+ },
+ "paarthurnax_57D": {
+  "key": "Skyrim.esm|0x03C57C",
+  "name": "Paarthurnax",
+  "editorid": "Paarthurnax"
+ },
+ "pactur_A58": {
+  "key": "Skyrim.esm|0x013605",
+  "name": "Pactur",
+  "editorid": "Pactur"
+ },
+ "palevius_lex_82E": {
+  "key": "Dragonborn.esm|0x02782D",
+  "name": "Palevius Lex",
+  "editorid": "DLC2WaterStoneSailor4"
+ },
+ "pantea_ateia_8CC": {
+  "key": "Skyrim.esm|0x01329F",
+  "name": "Pantea Ateia",
+  "editorid": "PanteaAteia"
+ },
+ "paratus_decimius_41B": {
+  "key": "Skyrim.esm|0x034CBA",
+  "name": "Paratus Decimius",
+  "editorid": "ParatusDecimius"
+ },
+ "pavo_attius_9B6": {
+  "key": "Skyrim.esm|0x0133B1",
+  "name": "Pavo Attius",
+  "editorid": "PavoAttius"
+ },
+ "pelagius_the_suspicious_286": {
+  "key": "Skyrim.esm|0x09B287",
+  "name": "Pelagius the Suspicious",
+  "editorid": "dunBluePalacePelagiusSuspicious"
+ },
+ "pelagius_the_tormented_82C": {
+  "key": "Skyrim.esm|0x09F82D",
+  "name": "Pelagius the Tormented",
+  "editorid": "dunBluePalacePelagiusNightmare"
+ },
+ "perth_970": {
+  "key": "Skyrim.esm|0x01996C",
+  "name": "Perth",
+  "editorid": "Perth"
+ },
+ "phinis_gestor_1A7": {
+  "key": "Skyrim.esm|0x01C199",
+  "name": "Phinis Gestor",
+  "editorid": "PhinisGestor"
+ },
+ "player_friend_020": {
+  "key": "Skyrim.esm|0x02001F",
+  "name": "Player Friend",
+  "editorid": "DB02PlayerFriend"
+ },
+ "poor_fishwife_319": {
+  "key": "Skyrim.esm|0x087B9A",
+  "name": "Poor Fishwife",
+  "editorid": "DBRecurringTarget6Riften"
+ },
+ "prelate_athring_8AF": {
+  "key": "Dawnguard.esm|0x00A8AC",
+  "name": "Prelate Athring",
+  "editorid": "DLC1Prelate01"
+ },
+ "prelate_celegriath_8B8": {
+  "key": "Dawnguard.esm|0x00A8AD",
+  "name": "Prelate Celegriath",
+  "editorid": "DLC1Prelate02"
+ },
+ "prelate_edhelbor_8BF": {
+  "key": "Dawnguard.esm|0x00A8B0",
+  "name": "Prelate Edhelbor",
+  "editorid": "DLC1Prelate04"
+ },
+ "prelate_nirilor_8BB": {
+  "key": "Dawnguard.esm|0x00A8AE",
+  "name": "Prelate Nirilor",
+  "editorid": "DLC1Prelate03"
+ },
+ "prelate_sidanyis_B48": {
+  "key": "Dawnguard.esm|0x002B44",
+  "name": "Prelate Sidanyis",
+  "editorid": "DLC1Prelate00"
+ },
+ "proventus_avenicci_67D": {
+  "key": "Skyrim.esm|0x013BBA",
+  "name": "Proventus Avenicci",
+  "editorid": "ProventusAvenicci"
+ },
+ "quaranir_A3D": {
+  "key": "Skyrim.esm|0x02BA3C",
+  "name": "Quaranir",
+  "editorid": "Quaranir"
+ },
+ "quintus_navale_116": {
+  "key": "Skyrim.esm|0x01414C",
+  "name": "Quintus Navale",
+  "editorid": "QuintusNavale"
+ },
+ "ra_jirr_7B8": {
+  "key": "Skyrim.esm|0x0D37CF",
+  "name": "Ra'jirr",
+  "editorid": "dunFrostmereCrypt_Rajirr"
+ },
+ "ra_kheran_BC7": {
+  "key": "Skyrim.esm|0x02ABC2",
+  "name": "Ra'kheran",
+  "editorid": "DA05Hunter04_Rakheran"
+ },
+ "ra_zhinda_342": {
+  "key": "Skyrim.esm|0x01B1D3",
+  "name": "Ra'zhinda",
+  "editorid": "Razhinda"
+ },
+ "raen_8AB": {
+  "key": "Skyrim.esm|0x083B17",
+  "name": "Raen",
+  "editorid": "dunHalldirsDeadBandit02"
+ },
+ "raerek_904": {
+  "key": "Skyrim.esm|0x0133B2",
+  "name": "Raerek",
+  "editorid": "Raerek"
+ },
+ "ragnar_933": {
+  "key": "Skyrim.esm|0x013B6A",
+  "name": "Ragnar",
+  "editorid": "Ragnar"
+ },
+ "rahd_279": {
+  "key": "Skyrim.esm|0x0AC278",
+  "name": "Rahd",
+  "editorid": "Rahd"
+ },
+ "rakel_9C9": {
+  "key": "Dragonborn.esm|0x01F9C5",
+  "name": "Rakel",
+  "editorid": "DLC2dunFrostmoonRakel"
+ },
+ "raleth_eldri_71E": {
+  "key": "Dragonborn.esm|0x03571F",
+  "name": "Raleth Eldri",
+  "editorid": "DLC2KagrumezCorpse"
+ },
+ "ralis_sedarys_109": {
+  "key": "Dragonborn.esm|0x0179C7",
+  "name": "Ralis Sedarys",
+  "editorid": "DLC2dunKolbjornRalis"
+ },
+ "ralof_F9E": {
+  "key": "Skyrim.esm|0x02BF9D",
+  "name": "Ralof",
+  "editorid": "Ralof"
+ },
+ "ramati_11C": {
+  "key": "Skyrim.esm|0x04815E",
+  "name": "Ramati",
+  "editorid": "dunFrostflowAbyssRamati"
+ },
+ "ranmir_18B": {
+  "key": "Skyrim.esm|0x01C186",
+  "name": "Ranmir",
+  "editorid": "Ranmir"
+ },
+ "rargal_thrallmaster_3AE": {
+  "key": "Dawnguard.esm|0x003362",
+  "name": "Rargal Thrallmaster",
+  "editorid": "DLC1RargalThrallmaster"
+ },
+ "ravam_verethi_7A8": {
+  "key": "Skyrim.esm|0x01413D",
+  "name": "Ravam Verethi",
+  "editorid": "RavamVerethi"
+ },
+ "ravyn_imyan_085": {
+  "key": "Skyrim.esm|0x0B03A4",
+  "name": "Ravyn Imyan",
+  "editorid": "RavynImyan"
+ },
+ "rayya_216": {
+  "key": "HearthFires.esm|0x005215",
+  "name": "Rayya",
+  "editorid": "BYOHHousecarlFalkreath"
+ },
+ "razelan_3A7": {
+  "key": "Skyrim.esm|0x0368C8",
+  "name": "Razelan",
+  "editorid": "Razelan"
+ },
+ "reburrus_quintilius_8E4": {
+  "key": "Skyrim.esm|0x0133B3",
+  "name": "Reburrus Quintilius",
+  "editorid": "Reburrus"
+ },
+ "reckless_mage_315": {
+  "key": "Skyrim.esm|0x087B98",
+  "name": "Reckless Mage",
+  "editorid": "DBRecurringTarget4Winterhold"
+ },
+ "red_eagle_4B3": {
+  "key": "Skyrim.esm|0x0C1908",
+  "name": "Red Eagle",
+  "editorid": "dunRebelsCairnLvlDraugrBossRedEagle"
+ },
+ "redoran_guard_5B8": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5B9": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BA": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BB": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BC": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BD": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BE": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_5BF": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_A54": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_A55": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_A56": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_D0B": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_D0F": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redoran_guard_D14": {
+  "key": "Dragonborn.esm|0x0195AF",
+  "name": "Redoran Guard",
+  "editorid": "DLC2RRGuardTemplate"
+ },
+ "redwater_skooma-addicted_nobleman_E1D": {
+  "key": "Dawnguard.esm|0x008E1B",
+  "name": "Nobleman (Redwater Den)"
+ },
+ "reldith_6AB": {
+  "key": "Skyrim.esm|0x0136B4",
+  "name": "Reldith",
+  "editorid": "Reldith"
+ },
+ "revus_sarvani_1EA": {
+  "key": "Dragonborn.esm|0x02C1EB",
+  "name": "Revus Sarvani",
+  "editorid": "DLC2SiltStriderMerchant"
+ },
+ "revyn_sadri_123": {
+  "key": "Skyrim.esm|0x01413A",
+  "name": "Revyn Sadri",
+  "editorid": "RevynSadri"
+ },
+ "rexus_F2C": {
+  "key": "Skyrim.esm|0x05BF2B",
+  "name": "Rexus",
+  "editorid": "Rexus"
+ },
+ "rhiada_8FE": {
+  "key": "Skyrim.esm|0x0133B4",
+  "name": "Rhiada",
+  "editorid": "Rhiada"
+ },
+ "rhorlak_9E5": {
+  "key": "Skyrim.esm|0x0799E4",
+  "name": "Rhorlak",
+  "editorid": "Rhorlak"
+ },
+ "ri_saad_340": {
+  "key": "Skyrim.esm|0x01B1DB",
+  "name": "Ri'saad",
+  "editorid": "Risaad"
+ },
+ "ria_6D8": {
+  "key": "Skyrim.esm|0x01A6D7",
+  "name": "Ria",
+  "editorid": "Ria"
+ },
+ "riekling_chief_509": {
+  "key": "Dragonborn.esm|0x01A508",
+  "name": "Riekling Chief",
+  "editorid": "DLC2ThirskRieklingChief"
+ },
+ "riften_guard_jailor_2A9": {
+  "key": "Skyrim.esm|0x0458A7",
+  "name": "Riften Guard Jailor",
+  "editorid": "GuardRiftenSonsKeepPrison01"
+ },
+ "rirns_llervu_F17": {
+  "key": "Dragonborn.esm|0x018F14",
+  "name": "Rirns Llervu",
+  "editorid": "DLC2RRRirnsLlervu"
+ },
+ "rissing_BC1": {
+  "key": "Skyrim.esm|0x02ABC0",
+  "name": "Rissing",
+  "editorid": "DA05Hunter02_Rissing"
+ },
+ "ritual_master_A25": {
+  "key": "Skyrim.esm|0x0284F2",
+  "name": "Ritual Master",
+  "editorid": "MS06NecromancerLeader"
+ },
+ "roadside_guard_D20": {
+  "key": "Skyrim.esm|0x043D21",
+  "name": "Roadside Guard",
+  "editorid": "GuardLoreiusFarmImperial"
+ },
+ "rogatus_salvius_937": {
+  "key": "Skyrim.esm|0x0133B5",
+  "name": "Rogatus Salvius",
+  "editorid": "Rogatus"
+ },
+ "roggi_knot-beard_084": {
+  "key": "Skyrim.esm|0x01403F",
+  "name": "Roggi Knot-Beard",
+  "editorid": "Roggi"
+ },
+ "roggvir_BDC": {
+  "key": "Skyrim.esm|0x0A3BDB",
+  "name": "Roggvir",
+  "editorid": "Roggvir"
+ },
+ "rolff_stone-fist_FED": {
+  "key": "Skyrim.esm|0x03EFE9",
+  "name": "Rolff Stone-Fist",
+  "editorid": "Rolff"
+ },
+ "romlyn_dreth_DE1": {
+  "key": "Skyrim.esm|0x013377",
+  "name": "Romlyn Dreth",
+  "editorid": "Romlyn"
+ },
+ "rondach_90B": {
+  "key": "Skyrim.esm|0x0133B6",
+  "name": "Rondach",
+  "editorid": "Rondach"
+ },
+ "ronthil_3AF": {
+  "key": "Dawnguard.esm|0x003367",
+  "name": "Ronthil",
+  "editorid": "DLC1Ronthil"
+ },
+ "rorik_6A6": {
+  "key": "Skyrim.esm|0x0136B2",
+  "name": "Rorik",
+  "editorid": "Rorik"
+ },
+ "rorlund_8A5": {
+  "key": "Skyrim.esm|0x0132A2",
+  "name": "Rorlund",
+  "editorid": "Rorlund"
+ },
+ "ruki_28A": {
+  "key": "Skyrim.esm|0x038289",
+  "name": "Ruki",
+  "editorid": "T02Ruki"
+ },
+ "rulindil_F25": {
+  "key": "Skyrim.esm|0x039F1F",
+  "name": "Rulindil",
+  "editorid": "Rulindil"
+ },
+ "runa_fair-shield_DE8": {
+  "key": "Skyrim.esm|0x013378",
+  "name": "Runa Fair-Shield",
+  "editorid": "Runa"
+ },
+ "rundi_FFA": {
+  "key": "Skyrim.esm|0x013BC1",
+  "name": "Rundi",
+  "editorid": "POIMageRundi"
+ },
+ "rune_FE0": {
+  "key": "Skyrim.esm|0x0D4FDE",
+  "name": "Rune",
+  "editorid": "Rune"
+ },
+ "runil_820": {
+  "key": "Skyrim.esm|0x01364D",
+  "name": "Runil",
+  "editorid": "Runil"
+ },
+ "rustleif_6BE": {
+  "key": "Skyrim.esm|0x01361E",
+  "name": "Rustleif",
+  "editorid": "Rustleif"
+ },
+ "saadia_505": {
+  "key": "Skyrim.esm|0x013BA2",
+  "name": "Saadia",
+  "editorid": "Saadia"
+ },
+ "sabine_nytte_7A6": {
+  "key": "Skyrim.esm|0x0132A3",
+  "name": "Sabine Nytte",
+  "editorid": "SabineNytte"
+ },
+ "sabjorn_A8D": {
+  "key": "Skyrim.esm|0x02BA8C",
+  "name": "Sabjorn",
+  "editorid": "Sabjorn"
+ },
+ "saden_4BA": {
+  "key": "Dragonborn.esm|0x0264B9",
+  "name": "Saden",
+  "editorid": "DLC2dunHorkerIslandTreasCorpseBanditDarkElfMale"
+ },
+ "saerlund_DEC": {
+  "key": "Skyrim.esm|0x013379",
+  "name": "Saerlund",
+  "editorid": "Saerlund"
+ },
+ "saffir_66C": {
+  "key": "Skyrim.esm|0x013B98",
+  "name": "Saffir",
+  "editorid": "Saffir"
+ },
+ "safia_7A4": {
+  "key": "Skyrim.esm|0x013267",
+  "name": "Safia",
+  "editorid": "Safia"
+ },
+ "sahloknir_D9F": {
+  "key": "Skyrim.esm|0x032D9B",
+  "name": "Sahloknir",
+  "editorid": "MQ106Dragon"
+ },
+ "salonia_caelia_3B0": {
+  "key": "Dawnguard.esm|0x003369",
+  "name": "Salonia Caelia",
+  "editorid": "DLC1SaloniaCaelia"
+ },
+ "salvianus_014": {
+  "key": "Skyrim.esm|0x094012",
+  "name": "Salvianus",
+  "editorid": "Salvianus"
+ },
+ "sam_guevenne_6A0": {
+  "key": "Skyrim.esm|0x01BB9C",
+  "name": "Sam Guevenne",
+  "editorid": "DA14Samwell"
+ },
+ "samuel_DE7": {
+  "key": "Skyrim.esm|0x01337A",
+  "name": "Samuel",
+  "editorid": "Samuel"
+ },
+ "sanguine_1F3": {
+  "key": "Skyrim.esm|0x02E1F2",
+  "name": "Sanguine",
+  "editorid": "DA14Sanguine"
+ },
+ "sanyon_B48": {
+  "key": "Skyrim.esm|0x09BB47",
+  "name": "Sanyon",
+  "editorid": "DA11Sanyon"
+ },
+ "sapphire_9A5": {
+  "key": "Skyrim.esm|0x0C19A3",
+  "name": "Sapphire",
+  "editorid": "Sapphire"
+ },
+ "savos_aren_1B8": {
+  "key": "Skyrim.esm|0x01C19F",
+  "name": "Savos Aren"
+ },
+ "sayma_8C9": {
+  "key": "Skyrim.esm|0x01329A",
+  "name": "Sayma",
+  "editorid": "Sayma"
+ },
+ "scheming_servant_313": {
+  "key": "Skyrim.esm|0x087B8F",
+  "name": "Scheming Servant",
+  "editorid": "DBRecurringContact4Markarth"
+ },
+ "scouts-many-marshes_140": {
+  "key": "Skyrim.esm|0x01412E",
+  "name": "Scouts-Many-Marshes",
+  "editorid": "ScoutsManyMarshes"
+ },
+ "seasoned_hunter_317": {
+  "key": "Skyrim.esm|0x087B99",
+  "name": "Seasoned Hunter",
+  "editorid": "DBRecurringTarget5Falkreath"
+ },
+ "selveni_nethri_120": {
+  "key": "Skyrim.esm|0x03A745",
+  "name": "Selveni Nethri",
+  "editorid": "dunSouthfringeSelveniNethri"
+ },
+ "senna_3CD": {
+  "key": "Skyrim.esm|0x0133B7",
+  "name": "Senna",
+  "editorid": "Senna"
+ },
+ "septimus_signus_4F2": {
+  "key": "Skyrim.esm|0x02D514",
+  "name": "Septimus Signus",
+  "editorid": "DA04Septimus"
+ },
+ "serana_B74": {
+  "key": "Dawnguard.esm|0x002B6C",
+  "name": "Serana",
+  "editorid": "DLC1Serana"
+ },
+ "seren_6BF": {
+  "key": "Skyrim.esm|0x01361F",
+  "name": "Seren",
+  "editorid": "Seren"
+ },
+ "sergius_turrianus_23F": {
+  "key": "Skyrim.esm|0x01C23E",
+  "name": "Sergius Turrianus",
+  "editorid": "SergiusTurrianus"
+ },
+ "sern_8F8": {
+  "key": "Dawnguard.esm|0x0198F7",
+  "name": "Sern",
+  "editorid": "DLC1RefugeeSern"
+ },
+ "servos_rendas_AA5": {
+  "key": "Dragonborn.esm|0x01CAA6",
+  "name": "Servos Rendas",
+  "editorid": "DLC2ServosRendas"
+ },
+ "severio_pelagia_927": {
+  "key": "Skyrim.esm|0x02C925",
+  "name": "Severio Pelagia",
+  "editorid": "SeverioPelagia"
+ },
+ "shadowmere_CD7": {
+  "key": "Skyrim.esm|0x09CCD7",
+  "name": "Shadowmere",
+  "editorid": "Shadowmere"
+ },
+ "shadr_E00": {
+  "key": "Skyrim.esm|0x013371",
+  "name": "Shadr",
+  "editorid": "Shadr"
+ },
+ "shahvee_141": {
+  "key": "Skyrim.esm|0x01411A",
+  "name": "Shahvee",
+  "editorid": "Shahvee"
+ },
+ "sharamph_685": {
+  "key": "Skyrim.esm|0x019953",
+  "name": "Sharamph",
+  "editorid": "Sharamph"
+ },
+ "shavari_E22": {
+  "key": "Skyrim.esm|0x06C868",
+  "name": "Shavari",
+  "editorid": "Shavari"
+ },
+ "shel_92C": {
+  "key": "Skyrim.esm|0x013B7D",
+  "name": "Shel",
+  "editorid": "Shel"
+ },
+ "sheogorath_C6C": {
+  "key": "Skyrim.esm|0x02AC69",
+  "name": "Sheogorath",
+  "editorid": "DA15Sheogorath"
+ },
+ "shuftharz_687": {
+  "key": "Skyrim.esm|0x019957",
+  "name": "Shuftharz",
+  "editorid": "Shuftharz"
+ },
+ "sibbi_black-briar_DD3": {
+  "key": "Skyrim.esm|0x01337B",
+  "name": "Sibbi Black-Briar",
+  "editorid": "Sibbi"
+ },
+ "sickly_farmer_4FB": {
+  "key": "Skyrim.esm|0x0D74F8",
+  "name": "Sickly Farmer",
+  "editorid": "WhiterunTempleSicklyFarmer"
+ },
+ "sifnar_ironkettle_5D2": {
+  "key": "Skyrim.esm|0x029D96",
+  "name": "Sifnar Ironkettle",
+  "editorid": "Sifnar"
+ },
+ "sigaar_7B4": {
+  "key": "Skyrim.esm|0x09B7AA",
+  "name": "Sigaar",
+  "editorid": "CarriageDriverRiften"
+ },
+ "sigrid_483": {
+  "key": "Skyrim.esm|0x013476",
+  "name": "Sigrid",
+  "editorid": "Sigrid"
+ },
+ "sigurd_D73": {
+  "key": "Skyrim.esm|0x0CDD72",
+  "name": "Sigurd",
+  "editorid": "Sigurd"
+ },
+ "silana_petreia_8A7": {
+  "key": "Skyrim.esm|0x0132A5",
+  "name": "Silana Petreia",
+  "editorid": "SilanaPetreia"
+ },
+ "sild_s_assistant_7C6": {
+  "key": "Skyrim.esm|0x05198C",
+  "name": "Sild's Assistant",
+  "editorid": "dunRannLvlWarlockAssistant"
+ },
+ "sild_the_warlock_32B": {
+  "key": "Skyrim.esm|0x05197F",
+  "name": "Sild the Warlock",
+  "editorid": "dunRannLvlWarlockBoss"
+ },
+ "silda_the_unseen_122": {
+  "key": "Skyrim.esm|0x014121",
+  "name": "Silda the Unseen",
+  "editorid": "Silda"
+ },
+ "silus_vesuius_0CE": {
+  "key": "Skyrim.esm|0x0240CC",
+  "name": "Silus Vesuius",
+  "editorid": "SilusVesuius"
+ },
+ "sinmir_3BA": {
+  "key": "Skyrim.esm|0x0813B5",
+  "name": "Sinmir",
+  "editorid": "Sinmir"
+ },
+ "sirgar_A59": {
+  "key": "Skyrim.esm|0x013607",
+  "name": "Sirgar",
+  "editorid": "Sirgar"
+ },
+ "sirkjorg_969": {
+  "key": "Dragonborn.esm|0x038968",
+  "name": "Sirkjorg",
+  "editorid": "DLC2Sirkjorg"
+ },
+ "sissel_6AE": {
+  "key": "Skyrim.esm|0x0136BA",
+  "name": "Sissel",
+  "editorid": "Sissel"
+ },
+ "skaggi_scar-face_9B1": {
+  "key": "Skyrim.esm|0x0133B8",
+  "name": "Skaggi Scar-Face",
+  "editorid": "Skaggi"
+ },
+ "skjor_691": {
+  "key": "Skyrim.esm|0x01A690",
+  "name": "Skjor",
+  "editorid": "Skjor"
+ },
+ "skuli_9D0": {
+  "key": "Skyrim.esm|0x013B78",
+  "name": "Skuli",
+  "editorid": "Skuli"
+ },
+ "skulvar_sable-hilt_69C": {
+  "key": "Skyrim.esm|0x013BB7",
+  "name": "Skulvar Sable-Hilt",
+  "editorid": "SkulvarSableHilt"
+ },
+ "slitter_598": {
+  "key": "Dragonborn.esm|0x019596",
+  "name": "Slitter",
+  "editorid": "DLC2MogrulThugTT1b"
+ },
+ "snilf_A8E": {
+  "key": "Skyrim.esm|0x01B071",
+  "name": "Snilf",
+  "editorid": "Snilf"
+ },
+ "snilling_8DA": {
+  "key": "Skyrim.esm|0x0132A6",
+  "name": "Snilling",
+  "editorid": "Snilling"
+ },
+ "snorreid_5EF": {
+  "key": "Skyrim.esm|0x07E5EC",
+  "name": "Snorreid",
+  "editorid": "Snorreid"
+ },
+ "sofie_031": {
+  "key": "HearthFires.esm|0x00403B",
+  "name": "Sofie",
+  "editorid": "BYOHUrchin_Sofie"
+ },
+ "solaf_81E": {
+  "key": "Skyrim.esm|0x013652",
+  "name": "Solaf",
+  "editorid": "Solaf"
+ },
+ "sondas_drenim_08E": {
+  "key": "Skyrim.esm|0x01366B",
+  "name": "Sondas Drenim",
+  "editorid": "SondasDrenim"
+ },
+ "sonir_632": {
+  "key": "HearthFires.esm|0x019630",
+  "name": "Sonir",
+  "editorid": "BYOHHouse2Bard"
+ },
+ "sorex_vinius_8A3": {
+  "key": "Skyrim.esm|0x0132A7",
+  "name": "Sorex Vinius",
+  "editorid": "SorexVinius"
+ },
+ "sorine_jurard_475": {
+  "key": "Dawnguard.esm|0x00336B",
+  "name": "Sorine Jurard",
+  "editorid": "DLC1SorineJurard"
+ },
+ "sorli_the_builder_A57": {
+  "key": "Skyrim.esm|0x013606",
+  "name": "Sorli the Builder",
+  "editorid": "Sorli"
+ },
+ "sosia_tremellia_9B2": {
+  "key": "Skyrim.esm|0x0133B9",
+  "name": "Sosia Tremellia",
+  "editorid": "Sosia"
+ },
+ "stalf_3B1": {
+  "key": "Dawnguard.esm|0x003368",
+  "name": "Stalf",
+  "editorid": "DLC1Stalf"
+ },
+ "stalleo_4AA": {
+  "key": "Skyrim.esm|0x04B4AF",
+  "name": "Stalleo",
+  "editorid": "stalleo"
+ },
+ "stands-in-shallows_142": {
+  "key": "Skyrim.esm|0x014130",
+  "name": "Stands-In-Shallows",
+  "editorid": "StandsInShallows"
+ },
+ "staubin_8FA": {
+  "key": "Skyrim.esm|0x093821",
+  "name": "Staubin",
+  "editorid": "dunNchuandStaubs"
+ },
+ "stenvar_98C": {
+  "key": "Skyrim.esm|0x0B9983",
+  "name": "Stenvar",
+  "editorid": "HirelingStenvar"
+ },
+ "stig_salt-plank_C01": {
+  "key": "Skyrim.esm|0x01DC00",
+  "name": "Stig Salt-Plank",
+  "editorid": "MS10Stig"
+ },
+ "storn_crag-strider_A0E": {
+  "key": "Dragonborn.esm|0x017935",
+  "name": "Storn Crag-Strider",
+  "editorid": "DLC2Storn"
+ },
+ "stromm_844": {
+  "key": "Skyrim.esm|0x093851",
+  "name": "Stromm",
+  "editorid": "dunNchuandStromm"
+ },
+ "styrr_8A8": {
+  "key": "Skyrim.esm|0x0132A8",
+  "name": "Styrr",
+  "editorid": "Styrr"
+ },
+ "sudi_11A": {
+  "key": "Skyrim.esm|0x04815F",
+  "name": "Sudi",
+  "editorid": "dunFrostflowAbyssSudi"
+ },
+ "sulla_trebatius_0FA": {
+  "key": "Skyrim.esm|0x03B0E2",
+  "name": "Sulla Trebatius",
+  "editorid": "dunAlftandSullaTrebatius"
+ },
+ "sultry_maiden_837": {
+  "key": "Skyrim.esm|0x09F83A",
+  "name": "Sultry Maiden",
+  "editorid": "dunBluePalaceMareMaiden"
+ },
+ "susanna_the_wicked_11B": {
+  "key": "Skyrim.esm|0x01412B",
+  "name": "Susanna the Wicked",
+  "editorid": "Susanna"
+ },
+ "suvaris_atheron_126": {
+  "key": "Skyrim.esm|0x014122",
+  "name": "Suvaris Atheron",
+  "editorid": "SuvarisAtheron"
+ },
+ "svaknir_57D": {
+  "key": "Skyrim.esm|0x016C87",
+  "name": "Svaknir",
+  "editorid": "MS05_dunDeadMensRespite_Svaknir"
+ },
+ "svana_far-shield_DDB": {
+  "key": "Skyrim.esm|0x01337C",
+  "name": "Svana Far-Shield",
+  "editorid": "Svana"
+ },
+ "svari_636": {
+  "key": "Skyrim.esm|0x0132A9",
+  "name": "Svari",
+  "editorid": "Svari"
+ },
+ "sven_491": {
+  "key": "Skyrim.esm|0x01347F",
+  "name": "Sven",
+  "editorid": "Sven"
+ },
+ "swanhvir_A52": {
+  "key": "Skyrim.esm|0x013608",
+  "name": "Swanhvir",
+  "editorid": "Swanhvir"
+ },
+ "sybille_stentor_8C5": {
+  "key": "Skyrim.esm|0x0132AA",
+  "name": "Sybille Stentor",
+  "editorid": "SybilleStentor"
+ },
+ "sylgja_A46": {
+  "key": "Skyrim.esm|0x0C3A3F",
+  "name": "Sylgja",
+  "editorid": "Sylgja"
+ },
+ "synda_llanith_33C": {
+  "key": "Skyrim.esm|0x0BB2C0",
+  "name": "Synda Llanith",
+  "editorid": "SyndaLlanith"
+ },
+ "syndus_9D7": {
+  "key": "Skyrim.esm|0x029DAA",
+  "name": "Syndus",
+  "editorid": "Syndus"
+ },
+ "taarie_8AC": {
+  "key": "Skyrim.esm|0x0132AB",
+  "name": "Taarie",
+  "editorid": "Taarie"
+ },
+ "tacitus_sallustius_907": {
+  "key": "Skyrim.esm|0x01402D",
+  "name": "Tacitus Sallustius",
+  "editorid": "TacitusSallustius"
+ },
+ "takes-in-light_DC3": {
+  "key": "Skyrim.esm|0x0B878C",
+  "name": "Takes-In-Light",
+  "editorid": "MG07TakesGhost"
+ },
+ "talen-jei_DC9": {
+  "key": "Skyrim.esm|0x013373",
+  "name": "Talen-Jei",
+  "editorid": "TalenJei"
+ },
+ "talvas_fathryon_7DB": {
+  "key": "Dragonborn.esm|0x017777",
+  "name": "Talvas Fathryon",
+  "editorid": "DLC2Talvas"
+ },
+ "talvur_C78": {
+  "key": "Skyrim.esm|0x03A190",
+  "name": "Talvur",
+  "editorid": "dunPOIReachLoversCorpse02"
+ },
+ "tandil_251": {
+  "key": "Skyrim.esm|0x039250",
+  "name": "Tandil",
+  "editorid": "Tandil"
+ },
+ "teeba-ei_A54": {
+  "key": "Skyrim.esm|0x01360A",
+  "name": "Teeba-Ei",
+  "editorid": "TeebaEi"
+ },
+ "tekla_81C": {
+  "key": "Skyrim.esm|0x013656",
+  "name": "Tekla",
+  "editorid": "Tekla"
+ },
+ "teldryn_sero_565": {
+  "key": "Dragonborn.esm|0x038560",
+  "name": "Teldryn Sero",
+  "editorid": "DLC2RRTeldrynSero"
+ },
+ "telrav_A06": {
+  "key": "Skyrim.esm|0x01BA08",
+  "name": "Telrav",
+  "editorid": "Telrav"
+ },
+ "temba_wide-arm_AB3": {
+  "key": "Skyrim.esm|0x0658D2",
+  "name": "Temba Wide-Arm",
+  "editorid": "TembaWideArm"
+ },
+ "thadgeir_5EA": {
+  "key": "Skyrim.esm|0x04E5E9",
+  "name": "Thadgeir",
+  "editorid": "Thadgeir"
+ },
+ "thaena_1B6": {
+  "key": "Skyrim.esm|0x01C189",
+  "name": "Thaena",
+  "editorid": "Thaena"
+ },
+ "tharstan_FD0": {
+  "key": "Dragonborn.esm|0x018FC8",
+  "name": "Tharstan",
+  "editorid": "DLC2SVTharstan"
+ },
+ "the_caller_247": {
+  "key": "Skyrim.esm|0x04D246",
+  "name": "The Caller",
+  "editorid": "MG03Caller"
+ },
+ "thomas_6B7": {
+  "key": "Skyrim.esm|0x0C3B25",
+  "name": "Thomas",
+  "editorid": "dunBleakFallsCorpseBretonThomas"
+ },
+ "thonar_silver-blood_8E6": {
+  "key": "Skyrim.esm|0x0133BA",
+  "name": "Thonar Silver-Blood",
+  "editorid": "Thonar"
+ },
+ "thongvor_silver-blood_8E3": {
+  "key": "Skyrim.esm|0x0133BB",
+  "name": "Thongvor Silver-Blood",
+  "editorid": "Thongvor"
+ },
+ "thonjolf_191": {
+  "key": "Skyrim.esm|0x01C181",
+  "name": "Thonjolf",
+  "editorid": "Thonjolf"
+ },
+ "thonnir_A6B": {
+  "key": "Skyrim.esm|0x0135F2",
+  "name": "Thonnir",
+  "editorid": "Thonnir"
+ },
+ "thorald_gray-mane_C8D": {
+  "key": "Skyrim.esm|0x01C241",
+  "name": "Thorald Gray-Mane",
+  "editorid": "ThoraldGrayMane"
+ },
+ "thorgar_778": {
+  "key": "Skyrim.esm|0x0AE777",
+  "name": "Thorgar",
+  "editorid": "Thorgar"
+ },
+ "thoring_6C8": {
+  "key": "Skyrim.esm|0x013621",
+  "name": "Thoring",
+  "editorid": "Thoring"
+ },
+ "thorygg_sun-killer_F92": {
+  "key": "Skyrim.esm|0x08455F",
+  "name": "Thorygg Sun-Killer",
+  "editorid": "CWFieldCOSonsFalkreath"
+ },
+ "threki_the_innocent_DF4": {
+  "key": "Skyrim.esm|0x013367",
+  "name": "Threki the Innocent",
+  "editorid": "Threki"
+ },
+ "thrynn_FDD": {
+  "key": "Skyrim.esm|0x0D4FDB",
+  "name": "Thrynn",
+  "editorid": "Thrynn"
+ },
+ "tilde_DE8": {
+  "key": "Dawnguard.esm|0x010DE5",
+  "name": "Tilde",
+  "editorid": "DLC1DawnguardExterior01"
+ },
+ "tilisu_severin_287": {
+  "key": "Dragonborn.esm|0x018286",
+  "name": "Tilisu Severin",
+  "editorid": "DLC2RRTilisuSeverin"
+ },
+ "tilma_the_haggard_DE9": {
+  "key": "Skyrim.esm|0x013BB6",
+  "name": "Tilma the Haggard",
+  "editorid": "Tilma"
+ },
+ "tolenos_omoren_D19": {
+  "key": "Dragonborn.esm|0x039D18",
+  "name": "Tolenos Omoren",
+  "editorid": "DLC2RRMinerTolenos"
+ },
+ "tolfdir_1A1": {
+  "key": "Skyrim.esm|0x01C19E",
+  "name": "Tolfdir",
+  "editorid": "Tolfdir"
+ },
+ "tonilia_82A": {
+  "key": "Skyrim.esm|0x0B8827",
+  "name": "Tonilia",
+  "editorid": "Tonilia"
+ },
+ "torbjorn_shatter-shield_12B": {
+  "key": "Skyrim.esm|0x01413F",
+  "name": "Torbjorn Shatter-Shield",
+  "editorid": "Torbjorn"
+ },
+ "torkild_the_fearsome_6AB": {
+  "key": "Skyrim.esm|0x0CE084",
+  "name": "Torkild the Fearsome",
+  "editorid": "DA05Hunter08_03Melee_Torkild"
+ },
+ "tormir_090": {
+  "key": "Skyrim.esm|0x01403D",
+  "name": "Tormir",
+  "editorid": "Tormir"
+ },
+ "torolf_F97": {
+  "key": "Skyrim.esm|0x013641",
+  "name": "Torolf",
+  "editorid": "Torolf"
+ },
+ "torsten_cruel-sea_130": {
+  "key": "Skyrim.esm|0x014136",
+  "name": "Torsten Cruel-Sea",
+  "editorid": "Torsten"
+ },
+ "torturer_9BA": {
+  "key": "Skyrim.esm|0x0B9652",
+  "name": "Torturer",
+  "editorid": "MQ101Torturer"
+ },
+ "torturer_s_assistant_EC0": {
+  "key": "Skyrim.esm|0x0B9655",
+  "name": "Torturer's Assistant",
+  "editorid": "MQ101TorturerAssistant"
+ },
+ "torvar_6DC": {
+  "key": "Skyrim.esm|0x01A6DB",
+  "name": "Torvar",
+  "editorid": "Torvar"
+ },
+ "traveling_dignitary_31D": {
+  "key": "Skyrim.esm|0x087B9C",
+  "name": "Traveling Dignitary",
+  "editorid": "DBRecurringTarget8Solitude"
+ },
+ "trius_BAC": {
+  "key": "Skyrim.esm|0x043BAD",
+  "name": "Trius",
+  "editorid": "Trius"
+ },
+ "tsavani_3BE": {
+  "key": "Skyrim.esm|0x0353C7",
+  "name": "Tsavani",
+  "editorid": "Tsavani"
+ },
+ "tsrasuna_684": {
+  "key": "Skyrim.esm|0x0CE081",
+  "name": "Tsrasuna",
+  "editorid": "DA05Hunter05_02Missile_Tsrasuna"
+ },
+ "tsun_829": {
+  "key": "Skyrim.esm|0x04F828",
+  "name": "Tsun",
+  "editorid": "Tsun"
+ },
+ "tulvur_971": {
+  "key": "Skyrim.esm|0x014139",
+  "name": "Tulvur",
+  "editorid": "Tulvur"
+ },
+ "tuthul_971": {
+  "key": "Skyrim.esm|0x01996D",
+  "name": "Tuthul",
+  "editorid": "Tuthul"
+ },
+ "tynan_71B": {
+  "key": "Skyrim.esm|0x0D6718",
+  "name": "Tynan",
+  "editorid": "Tynan"
+ },
+ "tythis_ulen_DDE": {
+  "key": "Skyrim.esm|0x01337D",
+  "name": "Tythis Ulen",
+  "editorid": "Tythis"
+ },
+ "uaile_31B": {
+  "key": "Skyrim.esm|0x0133BC",
+  "name": "Uaile",
+  "editorid": "Uaile"
+ },
+ "uglarz_170": {
+  "key": "Skyrim.esm|0x0E316F",
+  "name": "Uglarz",
+  "editorid": "Uglarz"
+ },
+ "ugor_E1B": {
+  "key": "Skyrim.esm|0x019E1A",
+  "name": "Ugor",
+  "editorid": "Ugor"
+ },
+ "ulag_AA0": {
+  "key": "Skyrim.esm|0x0E2BBF",
+  "name": "Ulag",
+  "editorid": "dunSleepingTreeCampBanditCorpse"
+ },
+ "ulfberth_war-bear_5B0": {
+  "key": "Skyrim.esm|0x013B9F",
+  "name": "Ulfberth War-Bear",
+  "editorid": "Ulfberth"
+ },
+ "ulfgar_the_unending_C07": {
+  "key": "Skyrim.esm|0x0EA71C",
+  "name": "Ulfgar the Unending",
+  "editorid": "MQ305Ulfgar"
+ },
+ "ulfr_the_blind_401": {
+  "key": "Skyrim.esm|0x0812FC",
+  "name": "Ulfr the Blind",
+  "editorid": "dunWhiteRiverWatch_BanditWatchman"
+ },
+ "ulundil_145": {
+  "key": "Skyrim.esm|0x014141",
+  "name": "Ulundil",
+  "editorid": "Ulundil"
+ },
+ "ulves_romoran_7DE": {
+  "key": "Dragonborn.esm|0x01777D",
+  "name": "Ulves Romoran",
+  "editorid": "DLC2Ulves"
+ },
+ "ulyn_CE3": {
+  "key": "Dragonborn.esm|0x032CEF",
+  "name": "Ulyn",
+  "editorid": "DLC2dunFahlbtharzExplorerCorpse01"
+ },
+ "umana_0F9": {
+  "key": "Skyrim.esm|0x03B0E3",
+  "name": "Umana",
+  "editorid": "dunAlftandUmana"
+ },
+ "umurn_92D": {
+  "key": "Skyrim.esm|0x013B7E",
+  "name": "Umurn",
+  "editorid": "Umurn"
+ },
+ "una_8C8": {
+  "key": "Skyrim.esm|0x0132AC",
+  "name": "Una",
+  "editorid": "Una"
+ },
+ "unemployed_laborer_320": {
+  "key": "Skyrim.esm|0x087B94",
+  "name": "Unemployed Laborer",
+  "editorid": "DBRecurringContact10Rorikstead"
+ },
+ "ungrien_DDD": {
+  "key": "Skyrim.esm|0x01337E",
+  "name": "Ungrien",
+  "editorid": "Ungrien"
+ },
+ "unmid_snow-shod_E3C": {
+  "key": "Skyrim.esm|0x0371D7",
+  "name": "Unmid Snow-Shod",
+  "editorid": "Unmid"
+ },
+ "uraccen_914": {
+  "key": "Skyrim.esm|0x0133BD",
+  "name": "Uraccen",
+  "editorid": "Uraccen"
+ },
+ "urag_gro-shub_1B4": {
+  "key": "Skyrim.esm|0x01C193",
+  "name": "Urag gro-Shub",
+  "editorid": "UraggroShub"
+ },
+ "urog_096": {
+  "key": "Skyrim.esm|0x01B078",
+  "name": "Urog",
+  "editorid": "Urog"
+ },
+ "urzoga_gra-shugurz_918": {
+  "key": "Skyrim.esm|0x0133BE",
+  "name": "Urzoga gra-Shugurz",
+  "editorid": "UrzogaGraShugurz"
+ },
+ "usha_371": {
+  "key": "Dragonborn.esm|0x03537E",
+  "name": "Usha",
+  "editorid": "DLC2dunUshaTreasCorpse"
+ },
+ "uthgerd_the_unbroken_918": {
+  "key": "Skyrim.esm|0x0918E2",
+  "name": "Uthgerd the Unbroken",
+  "editorid": "Uthgerd"
+ },
+ "vaermina_26D": {
+  "key": "Skyrim.esm|0x0E16CD",
+  "name": "Vaermina",
+  "editorid": "Vaermina"
+ },
+ "vahlok_the_jailor_AD0": {
+  "key": "Dragonborn.esm|0x01CAD5",
+  "name": "Vahlok the Jailor",
+  "editorid": "DLC2SV01DragonPriestBoss"
+ },
+ "vald_B09": {
+  "key": "Skyrim.esm|0x072B04",
+  "name": "Vald",
+  "editorid": "Vald"
+ },
+ "valdar_E78": {
+  "key": "Skyrim.esm|0x02C18D",
+  "name": "Valdar",
+  "editorid": "DunValthumeGhostValdar"
+ },
+ "valdimar_21D": {
+  "key": "HearthFires.esm|0x00521B",
+  "name": "Valdimar",
+  "editorid": "BYOHHousecarlHjaalmarch"
+ },
+ "valdr_1B9": {
+  "key": "Skyrim.esm|0x0411BA",
+  "name": "Valdr",
+  "editorid": "Valdr"
+ },
+ "valerica_B8E": {
+  "key": "Dawnguard.esm|0x003B8B",
+  "name": "Valerica",
+  "editorid": "DLC1Valerica"
+ },
+ "valga_vinicia_198": {
+  "key": "Skyrim.esm|0x013655",
+  "name": "Valga Vinicia",
+  "editorid": "ValgaVinicia"
+ },
+ "valie_F98": {
+  "key": "Skyrim.esm|0x03B0E1",
+  "name": "Valie",
+  "editorid": "dunAlftandValie"
+ },
+ "valindor_DE3": {
+  "key": "Skyrim.esm|0x01337F",
+  "name": "Valindor",
+  "editorid": "Valindor"
+ },
+ "vals_veran_FE7": {
+  "key": "Skyrim.esm|0x019FE6",
+  "name": "Vals Veran",
+  "editorid": "ValsVeran"
+ },
+ "vanik_B89": {
+  "key": "Dawnguard.esm|0x003D03",
+  "name": "Vanik",
+  "editorid": "DLC1Vanik"
+ },
+ "vanryth_gatharian_9EA": {
+  "key": "Skyrim.esm|0x029DAF",
+  "name": "Vanryth Gatharian",
+  "editorid": "VanrythGatharian"
+ },
+ "varnius_junius_985": {
+  "key": "Skyrim.esm|0x019A26",
+  "name": "Varnius Junius",
+  "editorid": "VarniusJunius"
+ },
+ "vasha_3F3": {
+  "key": "Skyrim.esm|0x02E3F0",
+  "name": "Vasha",
+  "editorid": "DB02Captive3"
+ },
+ "vekel_the_man_DF9": {
+  "key": "Skyrim.esm|0x013380",
+  "name": "Vekel the Man",
+  "editorid": "Vekel"
+ },
+ "velehk_sain_D3D": {
+  "key": "Skyrim.esm|0x075C7F",
+  "name": "Velehk Sain",
+  "editorid": "MiddenVelehk"
+ },
+ "vendil_severin_285": {
+  "key": "Dragonborn.esm|0x018284",
+  "name": "Vendil Severin",
+  "editorid": "DLC2RRVendilSeverin"
+ },
+ "verner_rock-chucker_093": {
+  "key": "Skyrim.esm|0x013665",
+  "name": "Verner Rock-Chucker",
+  "editorid": "Verner"
+ },
+ "vex_938": {
+  "key": "Skyrim.esm|0x01CD90",
+  "name": "Vex",
+  "editorid": "Vex"
+ },
+ "viarmo_8CB": {
+  "key": "Skyrim.esm|0x0132AD",
+  "name": "Viarmo",
+  "editorid": "Viarmo"
+ },
+ "vidgrod_8AC": {
+  "key": "Skyrim.esm|0x083B16",
+  "name": "Vidgrod",
+  "editorid": "dunHalldirsDeadBandit01"
+ },
+ "vigdis_salvius_938": {
+  "key": "Skyrim.esm|0x0133BF",
+  "name": "Vigdis Salvius",
+  "editorid": "Vigdis"
+ },
+ "vigilance_7AB": {
+  "key": "Skyrim.esm|0x09A7AA",
+  "name": "Vigilance",
+  "editorid": "TrainedDog"
+ },
+ "vigilant_adalvald_BB8": {
+  "key": "Dawnguard.esm|0x00FB33",
+  "name": "Vigilant Adalvald",
+  "editorid": "DLC1VigilantAdalvald"
+ },
+ "vigilant_tolan_532": {
+  "key": "Dawnguard.esm|0x00352D",
+  "name": "Vigilant Tolan",
+  "editorid": "DLC1VigilantTolan"
+ },
+ "vigilant_tyranus_33C": {
+  "key": "Skyrim.esm|0x0A733B",
+  "name": "Vigilant Tyranus",
+  "editorid": "Tyranus"
+ },
+ "vignar_gray-mane_6A1": {
+  "key": "Skyrim.esm|0x013BB5",
+  "name": "Vignar Gray-Mane",
+  "editorid": "VignarGrayMane"
+ },
+ "viinturuth_BB1": {
+  "key": "Skyrim.esm|0x0FE432",
+  "name": "Viinturuth",
+  "editorid": "MQResurrectDragon3"
+ },
+ "vilkas_695": {
+  "key": "Skyrim.esm|0x01A694",
+  "name": "Vilkas",
+  "editorid": "Vilkas"
+ },
+ "vilod_F9B": {
+  "key": "Skyrim.esm|0x01363E",
+  "name": "Vilod",
+  "editorid": "Vilod"
+ },
+ "vingalmo_3B3": {
+  "key": "Dawnguard.esm|0x003360",
+  "name": "Vingalmo",
+  "editorid": "DLC1Vingalmo"
+ },
+ "viola_giordano_13C": {
+  "key": "Skyrim.esm|0x014129",
+  "name": "Viola Giordano",
+  "editorid": "ViolaGiordano"
+ },
+ "vipir_the_fleet_535": {
+  "key": "Skyrim.esm|0x01CD8F",
+  "name": "Vipir the Fleet",
+  "editorid": "VipirtheFleet"
+ },
+ "virkmund_A6C": {
+  "key": "Skyrim.esm|0x0135F1",
+  "name": "Virkmund",
+  "editorid": "Virkmund"
+ },
+ "visiting_noble_25D": {
+  "key": "Skyrim.esm|0x087B95",
+  "name": "Visiting Noble",
+  "editorid": "DBRecurringTarget1Whiterun"
+ },
+ "vittoria_vici_8B6": {
+  "key": "Skyrim.esm|0x01327A",
+  "name": "Vittoria Vici",
+  "editorid": "VittoriaVici"
+ },
+ "vivienne_onis_8D3": {
+  "key": "Skyrim.esm|0x0132AE",
+  "name": "Vivienne Onis",
+  "editorid": "VivienneOnis"
+ },
+ "voada_90C": {
+  "key": "Skyrim.esm|0x0133C0",
+  "name": "Voada",
+  "editorid": "Voada"
+ },
+ "voldsea_giryon_7A5": {
+  "key": "Skyrim.esm|0x01411C",
+  "name": "Voldsea Giryon",
+  "editorid": "VoldseaGiryon"
+ },
+ "volk_D14": {
+  "key": "Dawnguard.esm|0x019580",
+  "name": "Volk",
+  "editorid": "DLC1DunRuunvaldVolk"
+ },
+ "vori_DE9": {
+  "key": "Dawnguard.esm|0x010DE6",
+  "name": "Vori",
+  "editorid": "DLC1DawnguardExterior02"
+ },
+ "vorstag_984": {
+  "key": "Skyrim.esm|0x0B997F",
+  "name": "Vorstag",
+  "editorid": "HirelingVorstag"
+ },
+ "vuljotnaak_BAF": {
+  "key": "Skyrim.esm|0x0FE430",
+  "name": "Vuljotnaak",
+  "editorid": "MQResurrectDragon1"
+ },
+ "vulthuryol_AC5": {
+  "key": "Skyrim.esm|0x07EAC7",
+  "name": "Vulthuryol",
+  "editorid": "BlackreachDragon"
+ },
+ "vulwulf_snow-shod_DCB": {
+  "key": "Skyrim.esm|0x013381",
+  "name": "Vulwulf Snow-Shod",
+  "editorid": "Vulwulf"
+ },
+ "wary_outlaw_CD2": {
+  "key": "Skyrim.esm|0x087B8D",
+  "name": "Wary Outlaw",
+  "editorid": "DBRecurringContact2Riften"
+ },
+ "watchman_683": {
+  "key": "Dawnguard.esm|0x01A416",
+  "name": "Watchman",
+  "editorid": "DLC1VampireCastleGuard"
+ },
+ "weylin_8AB": {
+  "key": "Skyrim.esm|0x09C8AA",
+  "name": "Weylin",
+  "editorid": "MS01Weylin"
+ },
+ "wilhelm_E02": {
+  "key": "Skyrim.esm|0x0136BB",
+  "name": "Wilhelm",
+  "editorid": "Wilhelm"
+ },
+ "willem_1B0": {
+  "key": "Skyrim.esm|0x0661AF",
+  "name": "Willem",
+  "editorid": "Willem"
+ },
+ "wilmuth_CDA": {
+  "key": "Skyrim.esm|0x09CCD9",
+  "name": "Wilmuth",
+  "editorid": "Wilmuth"
+ },
+ "wounded_soldier_4F7": {
+  "key": "Skyrim.esm|0x0D74F5",
+  "name": "Wounded Soldier",
+  "editorid": "WhiterunTempleWoundedSoldier"
+ },
+ "wujeeta_DDF": {
+  "key": "Skyrim.esm|0x013382",
+  "name": "Wujeeta",
+  "editorid": "Wujeeta"
+ },
+ "wulf_wild-blood_FB2": {
+  "key": "Dragonborn.esm|0x018FAE",
+  "name": "Wulf Wild-Blood",
+  "editorid": "DLC2SVWulfWildblood"
+ },
+ "wulfgar_6B6": {
+  "key": "Skyrim.esm|0x02C6CA",
+  "name": "Wulfgar",
+  "editorid": "Wulfgar"
+ },
+ "wuunferth_the_unliving_132": {
+  "key": "Skyrim.esm|0x014146",
+  "name": "Wuunferth the Unliving",
+  "editorid": "Wuunferth"
+ },
+ "wylandriah_DF0": {
+  "key": "Skyrim.esm|0x019DEF",
+  "name": "Wylandriah",
+  "editorid": "Wylandriah"
+ },
+ "wyndelius_gatharian_1DF": {
+  "key": "Skyrim.esm|0x05FFDF",
+  "name": "Wyndelius Gatharian",
+  "editorid": "WyndeliusGatharian"
+ },
+ "xander_529": {
+  "key": "Skyrim.esm|0x0AF523",
+  "name": "Xander",
+  "editorid": "SailorXander"
+ },
+ "yag_gra-gortwog_3B9": {
+  "key": "Skyrim.esm|0x03B0E5",
+  "name": "Yag gra-Gortwog",
+  "editorid": "dunAlftandYagGraGortwog"
+ },
+ "yar_gro-gatuk_099": {
+  "key": "Skyrim.esm|0x0CE087",
+  "name": "Yar gro-Gatuk",
+  "editorid": "DA05Hunter10_03Missile_Yar"
+ },
+ "yatul_095": {
+  "key": "Skyrim.esm|0x01B077",
+  "name": "Yatul",
+  "editorid": "Yatul"
+ },
+ "yngvar_the_singer_8E5": {
+  "key": "Skyrim.esm|0x0133C1",
+  "name": "Yngvar the Singer",
+  "editorid": "Yngvar"
+ },
+ "yrsa_FBE": {
+  "key": "Dragonborn.esm|0x018FB9",
+  "name": "Yrsa",
+  "editorid": "DLC2SVYrsa"
+ },
+ "yrsarald_thrice-pierced_E08": {
+  "key": "Skyrim.esm|0x084551",
+  "name": "Yrsarald Thrice-Pierced",
+  "editorid": "CWFieldCOSonsEastmarch"
+ },
+ "ysolda_69A": {
+  "key": "Skyrim.esm|0x013BAB",
+  "name": "Ysolda",
+  "editorid": "Ysolda"
+ },
+ "zaria_19B": {
+  "key": "Skyrim.esm|0x03A19A",
+  "name": "Zaria",
+  "editorid": "Zaria"
+ },
+ "zaynabi_348": {
+  "key": "Skyrim.esm|0x01B1D0",
+  "name": "Zaynabi",
+  "editorid": "Zaynabi"
+ }
+}

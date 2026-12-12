@@ -1,0 +1,12 @@
+{
+  "id": "animus.animus",
+  "type": "bundle",
+  "title": "Animus",
+  "tagline": "NPC personality, mood, intoxication and lasting experience, written into each NPC's prompt.",
+  "description": "Animus models what drives an NPC underneath conscious choice: HEXACO personality, mood, intoxication, stress and lasting imprints (addiction, trauma, grief, grudges, bonds). This layer writes that state into SkyrimNet's prompts as prose, and registers decorators (animus_*) other SkyrimNet content can use.\n\n**Requires:** Animus (Animus.dll, shipped with this layer).",
+  "author": "Animus",
+  "tags": ["personality", "immersion"],
+  "nsfw": false,
+  "version": "0.1.0",
+  "min_skyrimnet_version": "0.25.0"
+}

@@ -5,6 +5,7 @@
 
 #include "Blackout.h"
 #include "Display.h"
+#include "Psyche/Engine.h"
 
 #include <algorithm>
 #include <cctype>
@@ -326,7 +327,7 @@ namespace Animus
         // Safety: a blackout yanks the player (teleport/fade), which is unsafe mid-dialogue, on a mount, in a
         // scene/animation, etc. DEFER without disarming — so it fires the moment it's safe again, as long as
         // the trailing window is still over threshold (a third-party consumable could trigger this anywhere).
-        if (!BlackoutManager::GetSingleton()->IsSafeToBlackout()) {
+        if (!BlackoutManager::GetSingleton()->IsSafeToBlackout() || !BlackoutManager::GetSingleton()->TryBegin()) {
             return;
         }
 
@@ -336,12 +337,13 @@ namespace Animus
         a_st.blackoutArmed   = false;
         a_st.blackoutPending = false;
         a_st.recentUses.clear();
+        Psyche::Engine::GetSingleton()->ClearUses(RE::PlayerCharacter::GetSingleton(), NameForKey(a_category));
 
         logger::info("BLACKOUT: cat={:08X} (window sum {:.2f} >= threshold {:.2f})", a_category, sum,
                      a_cat.blackoutThreshold);
         FireEvent("Animus_OnBlackout", a_category, sum);
 
-        // Hand off to the outcome selector: a registered scenario quest, or the built-in default fade+skip.
+        // Hand off to the outcome selector (after a short delay): a scenario quest, or the default fade+skip.
         BlackoutManager::GetSingleton()->OnBlackout(a_category);
     }
 
@@ -833,18 +835,21 @@ namespace Animus
         BlackoutManager::GetSingleton()->WriteChances(a_intfc);
     }
 
-    void AddictionManager::Load(SKSE::SerializationInterface* a_intfc)
+    void AddictionManager::BeginLoad()
     {
         _states.clear();
         _scriptModifiers.clear();
+    }
 
-        std::uint32_t type    = 0;
-        std::uint32_t version = 0;
-        std::uint32_t length  = 0;
-        while (a_intfc->GetNextRecordInfo(type, version, length)) {
+    bool AddictionManager::LoadRecord(SKSE::SerializationInterface* a_intfc, std::uint32_t type, std::uint32_t version)
+    {
+        if (type != kSerializationType && type != kModifierType && type != BlackoutManager::kChancesRecord) {
+            return false;
+        }
+        {
             if (version != kSerializationVersion) {
                 logger::warn("Animus: record {:08X} version {} != {}, skipping.", type, version, kSerializationVersion);
-                continue;
+                return true;
             }
 
             if (type == kSerializationType) {  // player state
@@ -906,11 +911,9 @@ namespace Animus
                 }
             } else if (type == BlackoutManager::kChancesRecord) {  // blackout scenario chances (§11 / Menu)
                 BlackoutManager::GetSingleton()->ReadChances(a_intfc);
-            } else {
-                logger::warn("Animus: unexpected record {:08X}, skipping.", type);
             }
         }
-        logger::info("Animus: loaded {} state(s), {} script-modifier set(s).", _states.size(), _scriptModifiers.size());
+        return true;
     }
 
     void AddictionManager::Revert()

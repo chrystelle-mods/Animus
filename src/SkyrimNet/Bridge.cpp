@@ -1,0 +1,353 @@
+#include "SkyrimNet/Bridge.h"
+
+#include "Psyche/Definitions.h"
+#include "Psyche/Engine.h"
+#include "Psyche/Personality.h"
+#include "Psyche/Runtime.h"
+#include "Settings.h"
+#include "SkyrimNet/PublicAPI.h"
+
+#include <nlohmann/json.hpp>
+
+#include <atomic>
+#include <chrono>
+#include <mutex>
+#include <set>
+
+namespace Animus::SkyrimNet
+{
+    using namespace Animus::Psyche;
+
+    namespace
+    {
+        bool g_connected = false;
+
+        std::string NameOf(RE::FormID a_id)
+        {
+            auto* form = RE::TESForm::LookupByID(a_id);
+            if (!form) return "someone";
+            std::string n = form->GetName();
+            return n.empty() ? "someone" : n;
+        }
+
+        std::string Name(RE::Actor* a)
+        {
+            std::string n = a ? a->GetName() : "";
+            return n.empty() ? "They" : n;
+        }
+
+        struct Phrase
+        {
+            Facet       facet;
+            const char* down;
+            const char* up;
+        };
+        constexpr std::array<Phrase, 14> kMoved{ {
+            { Facet::Prudence, "careless", "unusually careful" },
+            { Facet::SocialBoldness, "withdrawn", "bold" },
+            { Facet::Patience, "short-tempered", "unusually patient" },
+            { Facet::Anxiety, "at ease", "anxious" },
+            { Facet::Fearfulness, "fearless", "jumpy" },
+            { Facet::Liveliness, "sluggish and quiet", "lively and loud" },
+            { Facet::Diligence, "unfocused", "driven" },
+            { Facet::Gentleness, "rough", "gentle" },
+            { Facet::Modesty, "boastful", "self-effacing" },
+            { Facet::Sociability, "keeping to themselves", "chatty" },
+            { Facet::SocialSelfEsteem, "unsure of themselves", "full of themselves" },
+            { Facet::Forgivingness, "quick to take offence", "forgiving" },
+            { Facet::Inquisitiveness, "incurious", "curious about everything" },
+            { Facet::AestheticAppreciation, "dull to beauty", "struck by every little beauty" },
+        } };
+
+        const char* Band(float a_level, const char* a, const char* b, const char* c)
+        {
+            return a_level >= 0.7f ? c : a_level >= 0.4f ? b : a;
+        }
+
+        std::string IntoxicationText(RE::Actor* a_actor, bool a_visible)
+        {
+            auto*       eng = Engine::GetSingleton();
+            std::string out;
+            for (const auto& name : Definitions::GetSingleton()->SubstanceNames()) {
+                if (name == "combat" || name == "stress") continue;
+                const float lvl = eng->SubstanceLevel(a_actor, name);
+                if (lvl < 0.15f) continue;
+                std::string phrase;
+                if (name == "alcohol") phrase = Band(lvl, "a little tipsy from alcohol", "drunk on alcohol", "very drunk on alcohol");
+                else if (name == "skooma") phrase = Band(lvl, "buzzing from skooma", "high on skooma", "flying on skooma");
+                else if (name == "cannabis") phrase = Band(lvl, "mellow", "high", "very high");
+                else phrase = std::string(Band(lvl, "slightly affected by ", "under the influence of ", "heavily under the influence of ")) + name;
+                out += std::format("- {} is {}{}.\n", Name(a_actor), phrase, a_visible ? ", and it shows" : "");
+            }
+            return out;
+        }
+    }
+
+    bool IsConnected() { return g_connected; }
+
+    std::string StateText(RE::Actor* a_actor)
+    {
+        if (!a_actor || a_actor->IsPlayerRef()) return {};
+        auto*       eng  = Engine::GetSingleton();
+        const auto  p    = PersonalityStore::GetSingleton()->Get(a_actor);
+        const auto  eff  = eng->EffectiveFacets(a_actor);
+        const auto  mood = eng->GetMood(a_actor);
+        const float now  = NowHours();
+        const auto  who  = Name(a_actor);
+        std::string out;
+
+        out += IntoxicationText(a_actor, false);
+
+        std::vector<std::string> moved;
+        for (const auto& ph : kMoved) {
+            const auto  i = static_cast<std::size_t>(ph.facet);
+            const float d = eff[i] - p.facets[i];
+            if (std::abs(d) >= 0.25f) moved.emplace_back(d < 0 ? ph.down : ph.up);
+        }
+        if (!moved.empty()) {
+            std::string list;
+            for (std::size_t i = 0; i < moved.size() && i < 4; ++i) {
+                list += (i ? (i + 1 == std::min<std::size_t>(moved.size(), 4) ? " and " : ", ") : "") + moved[i];
+            }
+            out += std::format("- Right now {} is {}.\n", who, list);
+        }
+
+        if (mood.pleasure <= -0.4f) out += std::format("- {} is miserable.\n", who);
+        else if (mood.pleasure <= -0.15f) out += std::format("- {} is in low spirits.\n", who);
+        else if (mood.pleasure >= 0.4f) out += std::format("- {} is in high spirits.\n", who);
+        if (mood.activation >= 0.45f) out += std::format("- {} is tense and on edge.\n", who);
+        else if (mood.activation <= -0.45f) out += std::format("- {} is calm, almost drowsy.\n", who);
+        if (mood.dominance <= -0.4f) out += std::format("- {} feels helpless.\n", who);
+        else if (mood.dominance >= 0.45f) out += std::format("- {} feels fully in control.\n", who);
+
+        const float stress = eng->Stress(a_actor);
+        if (stress >= 0.3f) out += std::format("- {} is still shaken by what happened.\n", who);
+
+        for (const auto& e : eng->IdEntries(a_actor)) {
+            const float spike = e.triggerSize * std::exp(-0.693f * (now - e.lastTriggered) / 2.0f);
+            const std::string target = e.target ? NameOf(e.target) : e.substance;
+            switch (e.kind) {
+            case IdKind::Trauma:
+                if (spike > 0.2f) {
+                    const bool bold = p.facets[static_cast<std::size_t>(Facet::SocialBoldness)] > p.facets[static_cast<std::size_t>(Facet::Fearfulness)];
+                    out += std::format("- Something about {} makes {}'s blood run {}.\n", e.target ? target : std::string("this"), who, bold ? "hot" : "cold");
+                }
+                break;
+            case IdKind::Grief:
+                if (spike > 0.2f) out += std::format("- {}'s grief for {} is raw right now.\n", who, target);
+                else if (e.strength > 0.3f) out += std::format("- {} still grieves for {}.\n", who, target);
+                break;
+            case IdKind::Addiction:
+                if (spike > 0.2f || e.strength > 0.6f) out += std::format("- {} craves {}{}.\n", who, target, spike > 0.2f ? " badly right now" : "");
+                else if (e.strength > 0.3f) out += std::format("- {} struggles with {}.\n", who, target);
+                break;
+            case IdKind::Grudge:
+                if (e.strength > 0.3f) out += std::format("- {} holds a grudge against {}.\n", who, target);
+                break;
+            case IdKind::Bond:
+                if (e.strength > 0.3f) out += std::format("- {} feels deeply bound to {}.\n", who, target);
+                break;
+            default: break;
+            }
+        }
+
+        float fromRank = 0.0f, toRank = 0.0f;
+        if (Runtime::PlayerRankChanged(a_actor, fromRank, toRank)) {
+            static constexpr std::array<const char*, 9> kRank{ "an archenemy", "an enemy", "a foe", "a rival", "an acquaintance",
+                                                               "a friend", "a confidant", "an ally", "a lover" };
+            const int idx = std::clamp(static_cast<int>(std::lround(toRank)) + 4, 0, 8);
+            const auto* player = RE::PlayerCharacter::GetSingleton();
+            out += std::format("- {} now considers {} {}.\n", who, player ? player->GetName() : "the player", kRank[idx]);
+        }
+
+        if (p.source == "template") {
+            float best = 0.0f;
+            std::size_t bi = 0;
+            for (std::size_t i = 0; i < kFacetCount; ++i) {
+                if (std::abs(p.facets[i]) > std::abs(best)) { best = p.facets[i]; bi = i; }
+            }
+            if (std::abs(best) >= 0.5f) {
+                for (const auto& ph : kMoved) {
+                    if (static_cast<std::size_t>(ph.facet) == bi) {
+                        out += std::format("- {} is unusually {} for their kind.\n", who, best < 0 ? ph.down : ph.up);
+                        break;
+                    }
+                }
+            }
+        } else if (p.source == "record" && a_actor->GetActorBase() && a_actor->GetActorBase()->IsUnique()) {
+            RequestScoring(a_actor);
+        }
+        return out;
+    }
+
+    std::string VisibleText(RE::Actor* a_actor)
+    {
+        if (!a_actor) return {};
+        auto*       eng  = Engine::GetSingleton();
+        const auto  who  = Name(a_actor);
+        std::string out  = IntoxicationText(a_actor, true);
+        if (!a_actor->IsPlayerRef()) {
+            const auto mood = eng->GetMood(a_actor);
+            if (mood.pleasure <= -0.5f) out += std::format("- {} looks unhappy.\n", who);
+            if (mood.activation >= 0.55f) out += std::format("- {} looks tense.\n", who);
+        }
+        for (const auto& e : eng->IdEntries(a_actor)) {
+            if (e.visibility != Visibility::Public || e.strength < 0.3f) continue;
+            const std::string target = e.target ? NameOf(e.target) : e.substance;
+            switch (e.kind) {
+            case IdKind::Addiction: out += std::format("- {} is known to have a problem with {}.\n", who, target); break;
+            case IdKind::Grief:     out += std::format("- {} is known to be grieving for {}.\n", who, target); break;
+            case IdKind::Grudge:    out += std::format("- {} is known to hold a grudge against {}.\n", who, target); break;
+            case IdKind::Bond:      out += std::format("- {} is known to be devoted to {}.\n", who, target); break;
+            default: break;
+            }
+        }
+        return out;
+    }
+
+    std::string PullsText(RE::Actor* a_actor)
+    {
+        if (!a_actor || a_actor->IsPlayerRef() || !Settings::Psyche().snPulls) return {};
+        auto*       eng = Engine::GetSingleton();
+        const auto  who = Name(a_actor);
+        std::string out;
+        for (const auto& name : Definitions::GetSingleton()->VectorNames()) {
+            const float v = eng->Vector(a_actor, name);
+            if (v < 70.0f) continue;
+            const char* strength = v >= 95.0f ? "can barely resist" : v >= 85.0f ? "feels a strong pull" : "feels a pull";
+            std::string what;
+            if (name == "drink") what = "toward a drink";
+            else if (name == "gamble") what = "toward a wager";
+            else if (name == "aggression") what = "toward a fight";
+            else if (name == "flee") what = "to get away";
+            else if (name == "approach") what = "to flirt with someone";
+            else if (name == "arousal") what = "toward intimacy";
+            else what = "toward " + name;
+            if (v >= 95.0f) out += std::format("- {} {} the urge {}.\n", who, strength, what);
+            else out += std::format("- {} {} {} right now.\n", who, strength, what);
+        }
+        return out;
+    }
+
+    void StateChange(RE::Actor* a_actor, const std::string& a_line)
+    {
+        if (!g_connected || !PublicRegisterEvent || !a_actor || !a_actor->Is3DLoaded()) return;
+        PublicRegisterEvent("persistent_generic", a_line.c_str(), a_actor->GetFormID(), 0, nullptr, 0);
+    }
+
+    void Nudge(RE::Actor* a_actor, const std::string& a_key, const std::string& a_line, int a_ttlMs)
+    {
+        if (!g_connected || !a_actor) return;
+        auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+        if (!vm) return;
+        RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> cb;
+        auto args = RE::MakeFunctionArguments(std::string(a_key), std::string("animus_nudge"), std::string(a_line),
+                                              std::string(""), static_cast<std::int32_t>(a_ttlMs), std::move(a_actor),
+                                              static_cast<RE::Actor*>(nullptr));
+        vm->DispatchStaticCall("SkyrimNetApi", "RegisterShortLivedEvent", args, cb);
+        delete args;
+    }
+
+    void WorldKnowledge(const std::string& a_text, const std::string& a_condition, const std::string& a_label)
+    {
+        if (!g_connected || !PublicAddWorldKnowledge) return;
+        PublicAddWorldKnowledge(a_text.c_str(), a_condition.c_str(), true, 0.7f, a_label.c_str());
+    }
+
+    namespace
+    {
+        std::mutex              g_scoreLock;
+        std::set<RE::FormID>    g_attempted;
+        std::atomic_bool        g_inFlight{ false };
+        std::chrono::steady_clock::time_point g_lastRequest{};
+    }
+
+    void RequestScoring(RE::Actor* a_actor)
+    {
+        if (!g_connected || !PublicSendCustomPromptToLLM || !PublicGetBioTemplateName || !PublicFormIDToUUID || !a_actor) return;
+        const RE::FormID base = PersonalityStore::DataKey(a_actor);
+        {
+            std::scoped_lock lk(g_scoreLock);
+            if (g_inFlight || g_attempted.contains(base)) return;
+            if (std::chrono::steady_clock::now() - g_lastRequest < std::chrono::seconds(20)) return;
+            g_attempted.insert(base);
+            g_lastRequest = std::chrono::steady_clock::now();
+        }
+        const std::string tmpl = PublicGetBioTemplateName(a_actor->GetFormID());
+        if (tmpl.empty()) return;
+        const auto hash = static_cast<std::uint32_t>(std::hash<std::string>{}(tmpl));
+        if (PersonalityStore::GetSingleton()->HasCached(base, hash)) return;
+        const auto uuid = PublicFormIDToUUID(a_actor->GetFormID());
+        nlohmann::json ctx;
+        ctx["actorUUID"] = uuid;
+        ctx["facetNames"] = std::vector<std::string>(kFacetNames.begin(), kFacetNames.end());
+        g_inFlight = true;
+        const bool queued = PublicSendCustomPromptToLLM("animus_score_bio", "", ctx.dump().c_str(), [base, hash](const char* a_response, int a_success) {
+            g_inFlight = false;
+            if (!a_success || !a_response) return;
+            try {
+                std::string text = a_response;
+                const auto  open = text.find('{');
+                const auto  close = text.rfind('}');
+                if (open == std::string::npos || close == std::string::npos || close < open) return;
+                const auto j = nlohmann::json::parse(text.substr(open, close - open + 1));
+                Facets      f{};
+                std::size_t found = 0;
+                for (std::size_t i = 0; i < kFacetCount; ++i) {
+                    const std::string key(kFacetNames[i]);
+                    if (j.contains(key) && j[key].is_number()) {
+                        f[i] = FromPublic(std::clamp(j[key].get<float>(), 0.0f, 100.0f));
+                        ++found;
+                    }
+                }
+                if (found >= 20) {
+                    PersonalityStore::GetSingleton()->StoreCached(base, f, hash);
+                }
+            } catch (...) {
+            }
+        });
+        if (!queued) g_inFlight = false;
+    }
+
+    bool Connect()
+    {
+        if (!FindFunctions() || !PublicGetVersion) {
+            logger::info("SkyrimNet: not installed; the SkyrimNet layer stays off.");
+            return false;
+        }
+        const int version = PublicGetVersion();
+        if (version < 5) {
+            logger::warn("SkyrimNet: API v{} is too old; the SkyrimNet layer stays off.", version);
+            return false;
+        }
+        g_connected = true;
+        if (PublicRegisterDecorator) {
+            auto reg = [](const char* name, const char* desc, std::function<std::string(RE::Actor*)> fn) {
+                if (PublicHasDecorator && PublicHasDecorator(name)) return;
+                PublicRegisterDecorator(name, desc, std::move(fn));
+            };
+            reg("animus_state_text", "Animus: this NPC's mood, Id and intoxication as prose", [](RE::Actor* a) { return StateText(a); });
+            reg("animus_visible_text", "Animus: what others can see or know about this character", [](RE::Actor* a) { return VisibleText(a); });
+            reg("animus_pulls", "Animus: high vectors as worded tendencies", [](RE::Actor* a) { return PullsText(a); });
+            reg("animus_stress", "Animus: stress 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Stress(a) * 100.0f)); });
+            reg("animus_arousal", "Animus: arousal 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Arousal(a) * 100.0f)); });
+            reg("animus_intoxicated", "Animus: 1 if visibly intoxicated", [](RE::Actor* a) { return std::string(Engine::GetSingleton()->IsIntoxicated(a) ? "1" : "0"); });
+            reg("animus_pleasure", "Animus: mood pleasure 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).pleasure))); });
+            reg("animus_activation", "Animus: mood activation 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).activation))); });
+            reg("animus_dominance", "Animus: mood dominance 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).dominance))); });
+            for (const auto& v : Definitions::GetSingleton()->VectorNames()) {
+                const std::string name = "animus_vector_" + v;
+                reg(name.c_str(), "Animus: vector 0-100", [v](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Vector(a, v))); });
+            }
+            for (std::size_t i = 0; i < kFacetCount; ++i) {
+                const std::string facet(kFacetNames[i]);
+                const std::string name = "animus_facet_" + Normalize(facet);
+                reg(name.c_str(), "Animus: effective facet 0-100", [i](RE::Actor* a) {
+                    return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->EffectiveFacets(a)[i])));
+                });
+            }
+        }
+        logger::info("SkyrimNet: connected (API v{}); Animus decorators registered.", version);
+        return true;
+    }
+}

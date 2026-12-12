@@ -1,0 +1,1022 @@
+{
+ "plugin": "SexLabAroused.esm",
+ "scripts": [
+  {
+   "script": "slaFrameworkScr",
+   "properties": [
+    {
+     "name": "slaArousal",
+     "type": "faction"
+    },
+    {
+     "name": "slaExposure",
+     "type": "faction"
+    },
+    {
+     "name": "slaMain",
+     "type": "slamainscr"
+    },
+    {
+     "name": "slaConfig",
+     "type": "slaconfigscr"
+    },
+    {
+     "name": "IsOSLArousedStub",
+     "type": "bool"
+    },
+    {
+     "name": "slaArousalCap",
+     "type": "int"
+    }
+   ],
+   "functions": [
+    {
+     "signature": "function OnGameLoaded()",
+     "maps_to": null,
+     "note": "sla_Framework only: registers the slaUpdateExposure mod event (also run from OnInit)"
+    },
+    {
+     "signature": "int function GetVersion()",
+     "maps_to": null,
+     "note": "constant (SLA 20140124, slaConfig 28, OSL interface 293)"
+    },
+    {
+     "signature": "int function GetActorArousal(actor akRef)",
+     "maps_to": [
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "actor function GetMostArousedActorInLocation()",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "highest Animus.GetArousal among PapyrusUtil MiscUtil.ScanCellNPCs around the player"
+    },
+    {
+     "signature": "int function GetActorExposure(actor akRef)",
+     "maps_to": [
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "float function GetActorExposureRate(actor akRef)",
+     "maps_to": [
+      "Animus.GetArousalGain"
+     ],
+     "note": "SLA rate = Animus gain x 2.0 (SLA default exposure rate)"
+    },
+    {
+     "signature": "float function GetActorTimeRate(actor akRef)",
+     "maps_to": [
+      "Animus.GetLibido"
+     ]
+    },
+    {
+     "signature": "float function SetActorTimeRate(actor akRef, float val)",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ]
+    },
+    {
+     "signature": "float function UpdateActorTimeRate(actor akRef, float val)",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ]
+    },
+    {
+     "signature": "int function UpdateActorExposure(actor act, int modVal, string debugMsg = \"\")",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "int function SetActorExposure(actor akRef, int val)",
+     "maps_to": [
+      "Animus.GetArousal",
+      "Animus.SetArousal"
+     ]
+    },
+    {
+     "signature": "float function SetActorExposureRate(actor akRef, float val)",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ],
+     "note": "Animus gain = SLA rate / 2.0"
+    },
+    {
+     "signature": "float function UpdateActorExposureRate(actor akRef, float val)",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ],
+     "note": "Animus gain += SLA delta / 2.0"
+    },
+    {
+     "signature": "function OnActorNakedUpdated(actor act, bool newNaked)",
+     "maps_to": null,
+     "note": "sets sla_Naked rank 0 / -2"
+    },
+    {
+     "signature": "event ModifyExposure(form actForm, float val)",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ],
+     "note": "slaUpdateExposure mod event handler"
+    },
+    {
+     "signature": "function UpdateActorOrgasmDate(actor akRef)",
+     "maps_to": [
+      "Animus.RegisterClimax"
+     ]
+    },
+    {
+     "signature": "float function GetActorDaysSinceLastOrgasm(actor akRef)",
+     "maps_to": [
+      "Animus.GetHoursSinceClimax"
+     ]
+    },
+    {
+     "signature": "int function GetActorHoursSinceLastSex(actor akRef)",
+     "maps_to": [
+      "Animus.GetHoursSinceClimax"
+     ]
+    },
+    {
+     "signature": "bool function IsActorArousalLocked(actor akRef)",
+     "maps_to": [
+      "Animus.IsArousalLocked"
+     ]
+    },
+    {
+     "signature": "function SetActorArousalLocked(actor akRef, bool val = false)",
+     "maps_to": [
+      "Animus.SetArousalLocked"
+     ]
+    },
+    {
+     "signature": "bool function IsActorExhibitionist(actor akRef)",
+     "maps_to": [
+      "Animus.IsExhibitionist"
+     ]
+    },
+    {
+     "signature": "function SetActorExhibitionist(actor akRef, bool val = false)",
+     "maps_to": [
+      "Animus.SetExhibitionist"
+     ]
+    },
+    {
+     "signature": "bool function IsActorArousalBlocked(actor akRef)",
+     "maps_to": null,
+     "note": "always false"
+    },
+    {
+     "signature": "int function GetGenderPreference(actor akRef, bool forConfig = false)",
+     "maps_to": [
+      "Animus.GetGenderPreference"
+     ],
+     "note": "forConfig returns 3 unless set through SetGenderPreference (tracked in StorageUtil)"
+    },
+    {
+     "signature": "function SetGenderPreference(actor akRef, int gender)",
+     "maps_to": [
+      "Animus.SetGenderPreference"
+     ]
+    },
+    {
+     "signature": "function Log(string msg) global",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    }
+   ],
+   "additions": [
+    "OnInit",
+    "RegisterLegacyEvents",
+    "HasPreferenceOverride"
+   ]
+  },
+  {
+   "script": "slaUtilScr",
+   "properties": [],
+   "functions": [],
+   "additions": [
+    "RegisterLegacyEvents"
+   ]
+  },
+  {
+   "script": "slaMainScr",
+   "properties": [
+    {
+     "name": "slaConfig",
+     "type": "slaconfigscr"
+    },
+    {
+     "name": "updateFrequency",
+     "type": "float"
+    }
+   ],
+   "functions": [
+    {
+     "signature": "function OnGameLoaded()",
+     "maps_to": null,
+     "note": "sla_Framework only: registers the slaUpdateExposure mod event (also run from OnInit)"
+    },
+    {
+     "signature": "bool function IsActorNaked(actor akRef)",
+     "maps_to": null,
+     "note": "body slot (32) empty, or the worn body item is in sla_NakedArmorList"
+    },
+    {
+     "signature": "actor[] function getLoadedActors(int lockNum)",
+     "maps_to": null,
+     "note": "MiscUtil.ScanCellNPCs around the player"
+    },
+    {
+     "signature": "bool function UnlockScan(int lockNum)",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "int function IsAnimatingFemales()",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function setUpdateFrequency(float newFreq)",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function UpdateDesireSpell()",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    }
+   ]
+  },
+  {
+   "script": "slaConfigScr",
+   "properties": [
+    {
+     "name": "DefaultExposureRate",
+     "type": "float"
+    },
+    {
+     "name": "TimeRateHalfLife",
+     "type": "float"
+    },
+    {
+     "name": "SexOveruseEffect",
+     "type": "int"
+    },
+    {
+     "name": "IsDesireSpell",
+     "type": "bool"
+    }
+   ],
+   "functions": [
+    {
+     "signature": "int function GetVersion()",
+     "maps_to": null,
+     "note": "constant (SLA 20140124, slaConfig 28, OSL interface 293)"
+    }
+   ]
+  },
+  {
+   "script": "OSLAroused_ModInterface",
+   "properties": [],
+   "functions": [
+    {
+     "signature": "int function GetVersion() global",
+     "maps_to": null,
+     "note": "constant (SLA 20140124, slaConfig 28, OSL interface 293)"
+    },
+    {
+     "signature": "function SetUseOSLArousalMode(bool val) global",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetArousal(actor target) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "float function GetArousalMultiplier(actor target) global",
+     "maps_to": [
+      "Animus.GetArousalGain"
+     ]
+    },
+    {
+     "signature": "float function GetExposure(actor target) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "float function ModifyArousal(actor target, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "float function SetArousal(actor target, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.GetArousal",
+      "Animus.SetArousal"
+     ]
+    },
+    {
+     "signature": "function ModifyArousalMultiple(actor[] actorArray, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ]
+    },
+    {
+     "signature": "float function SetArousalMultiplier(actor target, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ]
+    },
+    {
+     "signature": "float function ModifyArousalMultiplier(actor target, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ]
+    },
+    {
+     "signature": "float function GetLibido(actor target) global",
+     "maps_to": [
+      "Animus.GetLibido"
+     ]
+    },
+    {
+     "signature": "float function ModifyLibido(actor target, float value, string reason = \"unknown\") global",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ]
+    },
+    {
+     "signature": "function RegisterOrgasm(actor target) global",
+     "maps_to": [
+      "Animus.RegisterClimax"
+     ]
+    },
+    {
+     "signature": "float function GetActorDaysSinceLastOrgasm(actor target) global",
+     "maps_to": [
+      "Animus.GetHoursSinceClimax"
+     ]
+    },
+    {
+     "signature": "bool function IsActorArousalLocked(actor akRef) global",
+     "maps_to": [
+      "Animus.IsArousalLocked"
+     ]
+    },
+    {
+     "signature": "function SetActorArousalLocked(actor akRef, bool val = false) global",
+     "maps_to": [
+      "Animus.SetArousalLocked"
+     ]
+    },
+    {
+     "signature": "bool function IsActorExhibitionist(actor akRef) global",
+     "maps_to": [
+      "Animus.IsExhibitionist"
+     ]
+    },
+    {
+     "signature": "function SetActorExhibitionist(actor akRef, bool val = false) global",
+     "maps_to": [
+      "Animus.SetExhibitionist"
+     ]
+    },
+    {
+     "signature": "float function GetSLADefaultExposureRate() global",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function Log(string msg) global",
+     "maps_to": null,
+     "note": "no-op or neutral constant: Animus owns this setting or has no such state"
+    }
+   ]
+  },
+  {
+   "script": "OSLArousedNative",
+   "properties": [],
+   "functions": [
+    {
+     "signature": "float function GetArousal(actor akActor) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float[] function GetArousalMultiple(actor[] actorArray) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "float function GetArousalNoSideEffects(actor akActor) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function SetArousal(actor akActor, float value) global",
+     "maps_to": [
+      "Animus.GetArousal",
+      "Animus.SetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "function SetArousalMultiple(actor[] actorArray, float value) global",
+     "maps_to": [
+      "Animus.GetArousal",
+      "Animus.SetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "float function ModifyArousal(actor akActor, float value) global",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "function ModifyArousalMultiple(actor[] actorArray, float value) global",
+     "maps_to": [
+      "Animus.AddArousal",
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "float function GetArousalMultiplier(actor akActor) global",
+     "maps_to": [
+      "Animus.GetArousalGain"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function ModifyArousalMultiplier(actor akActor, float value) global",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function SetArousalMultiplier(actor akActor, float value) global",
+     "maps_to": [
+      "Animus.GetArousalGain",
+      "Animus.SetArousalGain"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetLibido(actor akActor) global",
+     "maps_to": [
+      "Animus.GetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function SetLibido(actor akActor, float newVal) global",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function ModifyLibido(actor akActor, float modVal) global",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetArousalBaseline(actor akActor) global",
+     "maps_to": [
+      "Animus.GetVector"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here; Animus.GetVector(actor, \"arousal\", None, baseline = true)",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetExposure(actor akActor) global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetActorTimeRate(actor akActor) global",
+     "maps_to": [
+      "Animus.GetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function SetActorTimeRate(actor akActor, float val) global",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function ModifyActorTimeRate(actor akActor, float val) global",
+     "maps_to": [
+      "Animus.GetLibido",
+      "Animus.SetLibido"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetDaysSinceLastOrgasm(actor akActor) global",
+     "maps_to": [
+      "Animus.GetHoursSinceClimax"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "actor[] function GetLastScannedActors() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; MiscUtil.ScanCellNPCs around the player"
+    },
+    {
+     "signature": "actor function GetMostArousedActorInLocation() global",
+     "maps_to": [
+      "Animus.GetArousal"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here; highest Animus.GetArousal among PapyrusUtil MiscUtil.ScanCellNPCs around the player"
+    },
+    {
+     "signature": "bool function IsActorNaked(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; body slot (32) empty, or the worn body item is in sla_NakedArmorList",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "function RegisterSceneStart(bool bIsOStim, int sceneId, actor[] participants) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op: Animus listens to OStim and SexLab scenes itself"
+    },
+    {
+     "signature": "function RemoveScene(bool bIsOstim, int sceneId) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op: Animus listens to OStim and SexLab scenes itself"
+    },
+    {
+     "signature": "function RegisterActorOrgasm(actor actorRef) global",
+     "maps_to": [
+      "Animus.RegisterClimax"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "bool function IsActorExhibitionist(actor actorRef) global",
+     "maps_to": [
+      "Animus.IsExhibitionist"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "function SetActorExhibitionist(actor actorRef, bool bIsExhibitionist) global",
+     "maps_to": [
+      "Animus.SetExhibitionist"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "bool function IsActorArousalLocked(actor actorRef) global",
+     "maps_to": [
+      "Animus.IsArousalLocked"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "function SetActorArousalLocked(actor actorRef, bool bIsLocked) global",
+     "maps_to": [
+      "Animus.SetArousalLocked"
+     ],
+     "note": "native in OSL Aroused, plain Papyrus global here"
+    },
+    {
+     "signature": "function UpdatePlayerNudityCheck(bool enabled) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function UpdateHourlyNudityArousalModifier(float arousalMod) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function UpdateDefaultArousalMultiplier(float newMultiplier) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function UpdateHourlySceneParticipantArousalModifier(float arousalMod) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function UpdateHourlySceneViewerArousalModifier(float arousalMod) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "bool function AddKeywordToForm(form akForm, keyword akKeyword) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; PO3_SKSEFunctions.AddKeywordToForm",
+     "param_renames": [
+      "form->akForm",
+      "keyword->akKeyword"
+     ]
+    },
+    {
+     "signature": "bool function RemoveKeywordFromForm(form akForm, keyword akKeyword) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; PO3_SKSEFunctions.RemoveKeywordOnForm",
+     "param_renames": [
+      "form->akForm",
+      "keyword->akKeyword"
+     ]
+    },
+    {
+     "signature": "bool function GetArmorCountsAsClothing(form armorForm) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; StorageUtil flag on the armor form"
+    },
+    {
+     "signature": "function SetArmorCountsAsClothing(form armorForm, bool countsAsClothing) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; StorageUtil flag on the armor form"
+    },
+    {
+     "signature": "bool function FormHasKeywordString(form akForm, string kwd) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; SKSE keyword walk, Keyword.GetString match",
+     "param_renames": [
+      "form->akForm"
+     ]
+    },
+    {
+     "signature": "string[] function GetRegisteredKeywords() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; StorageUtil string list"
+    },
+    {
+     "signature": "bool function RegisterNewKeyword(string kwd) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; StorageUtil string list"
+    },
+    {
+     "signature": "float function GenerateRandomFloat(float min, float max) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; Utility.RandomFloat"
+    },
+    {
+     "signature": "float function ClampFloat(float val, float min, float max) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function DumpArousalData() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function ClearSecondaryArousalData() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function ClearAllArousalData() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "bool function IsNaked(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; body slot (32) empty, or the worn body item is in sla_NakedArmorList",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "bool function IsViewingNaked(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "bool function IsInScene(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; member of SexLab.esm SexLabAnimatingFaction (SexLab or Framework Unifier); OStim-only scenes read false",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "bool function IsViewingScene(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "bool function IsWearingEroticArmor(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; WornHasKeyword(EroticArmor)",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "bool function IsWearingClothingOverride(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; any worn item flagged with SetArmorCountsAsClothing",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function WornDeviceBaselineGain(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float function GetANDNudityScore(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "float[] function GetANDFactionContributions(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    }
+   ]
+  },
+  {
+   "script": "OSLArousedNativeActor",
+   "properties": [],
+   "functions": [
+    {
+     "signature": "form[] function GetAllEquippedArmor(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; SKSE GetWornForm over the 32 biped slots",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    },
+    {
+     "signature": "int[] function GetActiveDeviceTypeIds(actor akActor) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state",
+     "param_renames": [
+      "actor->akActor"
+     ]
+    }
+   ]
+  },
+  {
+   "script": "OSLArousedNativeConfig",
+   "properties": [],
+   "functions": [
+    {
+     "signature": "function SetMinLibidoValue(bool bPlayerVal, float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetArousalChangeRate(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetLibidoChangeRate(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSceneParticipantBaseline(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSceneViewingBaseline(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSceneVictimGainsArousal(bool newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetBeingNudeBaseline(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetViewingNudeBaseline(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetEroticArmorBaseline(float newVal, keyword eroticKeyword) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetEroticArmorBaseline(keyword eroticKeyword) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetDeviceTypesBaseline1(float belt, float collar, float legCuffs, float armCuffs, float bra, float gag, float piercingsNipple, float piercingsVaginal, float blindfold, float harness) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetDeviceTypesBaseline2(float plugVag, float plugAnal, float corset, float boots, float gloves, float hood, float suit, float heavyBondage, float bondageMittens) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetDeviceTypeBaseline(int deviceTypeId, float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "bool function IsInOSLMode() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetInOSLMode(bool newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSLATimeRateHalfLife(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSLADefaultExposureRate(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetUpdateIntervalRealTimeSeconds() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSleepArousalGain(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetSleepArousalGain() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSpectatorArousalGain(float newVal) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetSpectatorArousalGain() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetSOSIntegrationEnabled(bool enabled) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetUseANDIntegration(bool enabled) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "bool function GetUseANDIntegration() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "bool function IsANDIntegrationEnabled() global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "function SetANDFactionBaseline(int factionIndex, float value) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "float function GetANDFactionBaseline(int factionIndex) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; no-op or neutral constant: Animus owns this setting or has no such state"
+    },
+    {
+     "signature": "string function RoundFloat(float value, int decimals) global",
+     "maps_to": null,
+     "note": "native in OSL Aroused, plain Papyrus global here; Papyrus string rounding"
+    }
+   ]
+  }
+ ]
+}

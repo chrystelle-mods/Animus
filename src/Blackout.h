@@ -67,6 +67,18 @@ namespace Animus
         // fade/teleport/wake-up). Only the built-in DEFAULT (no scenario) runs Animus's own fade + time-skip.
         void OnBlackout(std::uint32_t a_category);
 
+        // True from the moment a blackout fires until its default fade or scenario quest has finished.
+        // Callable from any thread.
+        bool IsActive() const;
+
+        // Hold blackouts back for a_seconds of unpaused real time, under the caller's own name. False if a
+        // blackout is already under way. Calling again restarts the timer. Callable from any thread.
+        bool Block(const std::string& a_owner, float a_seconds);
+        void Release(const std::string& a_owner);
+
+        // Claim a blackout that is due. False while any block is held or another blackout is under way.
+        bool TryBegin();
+
         // Is it safe to yank the player right now? A blackout can be reached with arbitrary third-party
         // consumables, so gate the trigger: false while in dialogue, mounted, in a kill-move, with movement
         // controls disabled (covers OStim/SexLab scenes + scripted sequences), or while a config-listed
@@ -109,6 +121,9 @@ namespace Animus
             kReveal,     // Animus's fade-in animating; → Idle
         };
 
+        void  StartOutcome();               // after the hand-off delay: scenario quest or default fade
+        bool  OutcomeRunning() const;       // default fade in progress, or a scenario quest still running
+
         void  FadeOut();                    // Trigger the fade-to-black-hold imod (~3s fade, then holds)
         void  Reveal();                     // stop the hold + trigger Animus's fade-back-in
         void  AdvanceGameHours(float a_h);  // bump Calendar::gameDaysPassed (the default's time-skip)
@@ -125,6 +140,12 @@ namespace Animus
 
         RE::TESImageSpaceModifier* _holdImod = nullptr;  // FadeToBlackHoldImod (Skyrim.esm 0x0F756E)
         RE::TESImageSpaceModifier* _backImod = nullptr;  // FadeToBlackBackImod (Skyrim.esm 0x0F756F)
+
+        mutable std::mutex                       _blockLock;     // _blocks + _begun (Papyrus calls in from VM threads)
+        std::unordered_map<std::string, float>   _blocks;        // owner -> real seconds left
+        bool                                     _begun = false; // fired, outcome not started yet
+        std::uint32_t                            _begunCategory = 0;
+        float                                    _handoffTimer  = 0.0f;
 
         FadePhase _phase       = FadePhase::kIdle;
         float     _phaseTimer  = 0.0f;   // counts down (real seconds)

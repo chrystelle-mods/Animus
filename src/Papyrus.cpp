@@ -142,6 +142,22 @@ namespace
     }
 }
 
+namespace
+{
+    bool API_IsBlackoutActive(RE::StaticFunctionTag*) { return Animus::BlackoutManager::GetSingleton()->IsActive(); }
+    bool API_BlockBlackout(RE::StaticFunctionTag*, RE::Actor* akActor, RE::BSFixedString asMod, float afSeconds)
+    {
+        // Only the player can black out, so a block on anyone else always holds.
+        return akActor && (!akActor->IsPlayerRef() || Animus::BlackoutManager::GetSingleton()->Block(asMod.c_str(), afSeconds));
+    }
+    void API_ReleaseBlackout(RE::StaticFunctionTag*, RE::Actor* akActor, RE::BSFixedString asMod)
+    {
+        if (akActor && akActor->IsPlayerRef()) {
+            Animus::BlackoutManager::GetSingleton()->Release(asMod.c_str());
+        }
+    }
+}
+
 bool Animus::Papyrus::Bind(RE::BSScript::IVirtualMachine* a_vm)
 {
     // Public API (class "Animus", §9) — string-keyed, master-free.
@@ -163,7 +179,11 @@ bool Animus::Papyrus::Bind(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("AddModifier", "Animus", API_AddModifier);
     a_vm->RegisterFunction("ClearModifier", "Animus", API_ClearModifier);
     a_vm->RegisterFunction("GetModifier", "Animus", API_GetModifier);
+    a_vm->RegisterFunction("IsBlackoutActive", "Animus", API_IsBlackoutActive);
+    a_vm->RegisterFunction("BlockBlackout", "Animus", API_BlockBlackout);
+    a_vm->RegisterFunction("ReleaseBlackout", "Animus", API_ReleaseBlackout);
 
     logger::info("Animus: registered public API (Addiction.*).");
+    BindPsyche(a_vm);
     return true;
 }

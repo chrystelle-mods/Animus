@@ -1,0 +1,4677 @@
+{
+  "format": 1,
+  "npcs": {
+    "Skyrim.esm|0x01336B": {
+      "name": "Mjoll the Lioness",
+      "facets": {
+        "Sincerity": 85,
+        "Fairness": 88,
+        "GreedAvoidance": 85,
+        "Modesty": 55,
+        "Fearfulness": 12,
+        "Anxiety": 35,
+        "Dependence": 40,
+        "Sentimentality": 78,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 85,
+        "Sociability": 65,
+        "Liveliness": 68,
+        "Forgivingness": 30,
+        "Gentleness": 45,
+        "Flexibility": 30,
+        "Patience": 58,
+        "Organization": 55,
+        "Diligence": 78,
+        "Perfectionism": 55,
+        "Prudence": 45,
+        "AestheticAppreciation": 75,
+        "Inquisitiveness": 70,
+        "Creativity": 45,
+        "Unconventionality": 45,
+        "Altruism": 82
+      },
+      "id": [
+        {
+          "kind": "trauma",
+          "target": "Skyrim.esm|0x01BCC0",
+          "strength": 70,
+          "visibility": "public"
+        },
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013346",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01336A": {
+      "name": "Maven Black-Briar",
+      "facets": {
+        "Sincerity": 12,
+        "Fairness": 8,
+        "GreedAvoidance": 8,
+        "Modesty": 6,
+        "Fearfulness": 20,
+        "Anxiety": 30,
+        "Dependence": 15,
+        "Sentimentality": 22,
+        "SocialSelfEsteem": 90,
+        "SocialBoldness": 85,
+        "Sociability": 40,
+        "Liveliness": 30,
+        "Forgivingness": 6,
+        "Gentleness": 10,
+        "Flexibility": 15,
+        "Patience": 75,
+        "Organization": 80,
+        "Diligence": 70,
+        "Perfectionism": 65,
+        "Prudence": 80,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 45,
+        "Creativity": 50,
+        "Unconventionality": 40,
+        "Altruism": 6
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01336B",
+          "strength": 40,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BBF": {
+      "name": "Nazeem",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 30,
+        "GreedAvoidance": 25,
+        "Modesty": 5,
+        "Fearfulness": 55,
+        "Anxiety": 60,
+        "Dependence": 62,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 45,
+        "SocialBoldness": 75,
+        "Sociability": 65,
+        "Liveliness": 50,
+        "Forgivingness": 30,
+        "Gentleness": 20,
+        "Flexibility": 20,
+        "Patience": 30,
+        "Organization": 55,
+        "Diligence": 40,
+        "Perfectionism": 80,
+        "Prudence": 50,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 40,
+        "Creativity": 40,
+        "Unconventionality": 30,
+        "Altruism": 15
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 60
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01414D": {
+      "name": "Ulfric Stormcloak",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 50,
+        "GreedAvoidance": 65,
+        "Modesty": 15,
+        "Fearfulness": 10,
+        "Anxiety": 30,
+        "Dependence": 25,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 88,
+        "SocialBoldness": 92,
+        "Sociability": 50,
+        "Liveliness": 50,
+        "Forgivingness": 12,
+        "Gentleness": 25,
+        "Flexibility": 12,
+        "Patience": 60,
+        "Organization": 70,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 55,
+        "AestheticAppreciation": 45,
+        "Inquisitiveness": 35,
+        "Creativity": 40,
+        "Unconventionality": 15,
+        "Altruism": 40
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 80,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01B07D": {
+      "name": "Brynjolf",
+      "facets": {
+        "Sincerity": 25,
+        "Fairness": 40,
+        "GreedAvoidance": 30,
+        "Modesty": 45,
+        "Fearfulness": 30,
+        "Anxiety": 35,
+        "Dependence": 45,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 80,
+        "Sociability": 80,
+        "Liveliness": 70,
+        "Forgivingness": 50,
+        "Gentleness": 55,
+        "Flexibility": 65,
+        "Patience": 60,
+        "Organization": 65,
+        "Diligence": 65,
+        "Perfectionism": 50,
+        "Prudence": 60,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 50,
+        "Creativity": 60,
+        "Unconventionality": 70,
+        "Altruism": 50
+      }
+    },
+    "Skyrim.esm|0x0A2C8E": {
+      "name": "Lydia",
+      "facets": {
+        "Sincerity": 85,
+        "Fairness": 75,
+        "GreedAvoidance": 65,
+        "Modesty": 70,
+        "Fearfulness": 15,
+        "Anxiety": 40,
+        "Dependence": 55,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 60,
+        "Sociability": 40,
+        "Liveliness": 35,
+        "Forgivingness": 55,
+        "Gentleness": 50,
+        "Flexibility": 55,
+        "Patience": 65,
+        "Organization": 60,
+        "Diligence": 80,
+        "Perfectionism": 55,
+        "Prudence": 60,
+        "AestheticAppreciation": 45,
+        "Inquisitiveness": 35,
+        "Creativity": 40,
+        "Unconventionality": 20,
+        "Altruism": 65
+      }
+    },
+    "Skyrim.esm|0x01A670": {
+      "name": "Mikael",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 35,
+        "GreedAvoidance": 45,
+        "Modesty": 5,
+        "Fearfulness": 82,
+        "Anxiety": 55,
+        "Dependence": 55,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 75,
+        "Sociability": 85,
+        "Liveliness": 75,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 40,
+        "Patience": 40,
+        "Organization": 40,
+        "Diligence": 45,
+        "Perfectionism": 45,
+        "Prudence": 25,
+        "AestheticAppreciation": 70,
+        "Inquisitiveness": 45,
+        "Creativity": 65,
+        "Unconventionality": 55,
+        "Altruism": 30
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 5,
+          "women": 85
+        },
+        "libido": 85,
+        "style": "open"
+      }
+    },
+    "Skyrim.esm|0x013297": {
+      "name": "Lisette",
+      "facets": {
+        "Sincerity": 78,
+        "Fairness": 65,
+        "GreedAvoidance": 75,
+        "Modesty": 40,
+        "Fearfulness": 50,
+        "Anxiety": 50,
+        "Dependence": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 70,
+        "Liveliness": 60,
+        "Forgivingness": 45,
+        "Gentleness": 40,
+        "Flexibility": 50,
+        "Patience": 50,
+        "Organization": 55,
+        "Diligence": 75,
+        "Perfectionism": 75,
+        "Prudence": 50,
+        "AestheticAppreciation": 90,
+        "Inquisitiveness": 55,
+        "Creativity": 80,
+        "Unconventionality": 65,
+        "Altruism": 60
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70
+        }
+      }
+    },
+    "Skyrim.esm|0x02427D": {
+      "name": "Erandur",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 75,
+        "GreedAvoidance": 80,
+        "Modesty": 80,
+        "Fearfulness": 62,
+        "Anxiety": 70,
+        "Dependence": 60,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 25,
+        "SocialBoldness": 45,
+        "Sociability": 50,
+        "Liveliness": 35,
+        "Forgivingness": 75,
+        "Gentleness": 80,
+        "Flexibility": 55,
+        "Patience": 75,
+        "Organization": 55,
+        "Diligence": 75,
+        "Perfectionism": 55,
+        "Prudence": 60,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 60,
+        "Creativity": 45,
+        "Unconventionality": 45,
+        "Altruism": 88
+      }
+    },
+    "Skyrim.esm|0x01C186": {
+      "name": "Ranmir",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 50,
+        "GreedAvoidance": 50,
+        "Modesty": 50,
+        "Fearfulness": 50,
+        "Anxiety": 72,
+        "Dependence": 70,
+        "Sentimentality": 85,
+        "SocialSelfEsteem": 15,
+        "SocialBoldness": 40,
+        "Sociability": 25,
+        "Liveliness": 8,
+        "Forgivingness": 20,
+        "Gentleness": 30,
+        "Flexibility": 30,
+        "Patience": 22,
+        "Organization": 25,
+        "Diligence": 10,
+        "Perfectionism": 30,
+        "Prudence": 12,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 35,
+        "Creativity": 50,
+        "Unconventionality": 50,
+        "Altruism": 40
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 80
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 80,
+          "visibility": "public"
+        },
+        {
+          "kind": "grief",
+          "target": "Skyrim.esm|0x039840",
+          "strength": 75,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01403F": {
+      "name": "Roggi Knot-Beard",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 55,
+        "Fearfulness": 45,
+        "Anxiety": 45,
+        "Dependence": 55,
+        "Sentimentality": 75,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 55,
+        "Sociability": 85,
+        "Liveliness": 75,
+        "Forgivingness": 65,
+        "Gentleness": 70,
+        "Flexibility": 60,
+        "Patience": 60,
+        "Organization": 35,
+        "Diligence": 72,
+        "Perfectionism": 45,
+        "Prudence": 25,
+        "AestheticAppreciation": 55,
+        "Inquisitiveness": 55,
+        "Creativity": 50,
+        "Unconventionality": 40,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A696": {
+      "name": "Aela the Huntress",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 60,
+        "GreedAvoidance": 60,
+        "Modesty": 40,
+        "Fearfulness": 8,
+        "Anxiety": 30,
+        "Dependence": 35,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 80,
+        "Sociability": 45,
+        "Liveliness": 60,
+        "Forgivingness": 20,
+        "Gentleness": 25,
+        "Flexibility": 30,
+        "Patience": 20,
+        "Organization": 50,
+        "Diligence": 75,
+        "Perfectionism": 55,
+        "Prudence": 35,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 40,
+        "Creativity": 45,
+        "Unconventionality": 65,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x0AA0A4",
+          "strength": 75,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A692": {
+      "name": "Farkas",
+      "facets": {
+        "Sincerity": 85,
+        "Fairness": 75,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 20,
+        "Anxiety": 35,
+        "Dependence": 70,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 60,
+        "Sociability": 60,
+        "Liveliness": 55,
+        "Forgivingness": 60,
+        "Gentleness": 55,
+        "Flexibility": 60,
+        "Patience": 55,
+        "Organization": 40,
+        "Diligence": 60,
+        "Perfectionism": 40,
+        "Prudence": 55,
+        "AestheticAppreciation": 40,
+        "Inquisitiveness": 25,
+        "Creativity": 25,
+        "Unconventionality": 45,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01A694",
+          "strength": 80,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Dawnguard.esm|0x002B6C": {
+      "name": "Serana",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 60,
+        "GreedAvoidance": 55,
+        "Modesty": 60,
+        "Fearfulness": 40,
+        "Anxiety": 60,
+        "Dependence": 35,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 55,
+        "Sociability": 50,
+        "Liveliness": 60,
+        "Forgivingness": 50,
+        "Gentleness": 55,
+        "Flexibility": 55,
+        "Patience": 55,
+        "Organization": 50,
+        "Diligence": 55,
+        "Perfectionism": 50,
+        "Prudence": 55,
+        "AestheticAppreciation": 55,
+        "Inquisitiveness": 80,
+        "Creativity": 60,
+        "Unconventionality": 75,
+        "Altruism": 65
+      }
+    },
+    "Skyrim.esm|0x013478": {
+      "name": "Delphine",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 45,
+        "GreedAvoidance": 65,
+        "Modesty": 55,
+        "Fearfulness": 25,
+        "Anxiety": 85,
+        "Dependence": 15,
+        "Sentimentality": 30,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 20,
+        "Liveliness": 25,
+        "Forgivingness": 15,
+        "Gentleness": 25,
+        "Flexibility": 10,
+        "Patience": 40,
+        "Organization": 80,
+        "Diligence": 80,
+        "Perfectionism": 65,
+        "Prudence": 70,
+        "AestheticAppreciation": 40,
+        "Inquisitiveness": 60,
+        "Creativity": 50,
+        "Unconventionality": 55,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 85,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01326A": {
+      "name": "Elisif the Fair",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 60,
+        "Anxiety": 70,
+        "Dependence": 75,
+        "Sentimentality": 85,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 40,
+        "Sociability": 55,
+        "Liveliness": 35,
+        "Forgivingness": 25,
+        "Gentleness": 65,
+        "Flexibility": 55,
+        "Patience": 55,
+        "Organization": 55,
+        "Diligence": 65,
+        "Perfectionism": 50,
+        "Prudence": 70,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 45,
+        "Creativity": 45,
+        "Unconventionality": 25,
+        "Altruism": 75
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "grief",
+          "target": "Skyrim.esm|0x0EA578",
+          "strength": 75,
+          "visibility": "public"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01414D",
+          "strength": 70,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BBD": {
+      "name": "Balgruuf the Greater",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 40,
+        "Fearfulness": 25,
+        "Anxiety": 45,
+        "Dependence": 40,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 75,
+        "Sociability": 55,
+        "Liveliness": 50,
+        "Forgivingness": 45,
+        "Gentleness": 50,
+        "Flexibility": 55,
+        "Patience": 45,
+        "Organization": 65,
+        "Diligence": 70,
+        "Perfectionism": 50,
+        "Prudence": 75,
+        "AestheticAppreciation": 45,
+        "Inquisitiveness": 45,
+        "Creativity": 45,
+        "Unconventionality": 30,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 45,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BA1": {
+      "name": "Belethor",
+      "facets": {
+        "Sincerity": 20,
+        "Fairness": 25,
+        "GreedAvoidance": 8,
+        "Modesty": 40,
+        "Fearfulness": 50,
+        "Anxiety": 40,
+        "Dependence": 35,
+        "Sentimentality": 15,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 70,
+        "Liveliness": 65,
+        "Forgivingness": 55,
+        "Gentleness": 50,
+        "Flexibility": 70,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 65,
+        "Perfectionism": 40,
+        "Prudence": 55,
+        "AestheticAppreciation": 40,
+        "Inquisitiveness": 45,
+        "Creativity": 55,
+        "Unconventionality": 55,
+        "Altruism": 20
+      }
+    },
+    "Skyrim.esm|0x013BAB": {
+      "name": "Ysolda",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 75,
+        "GreedAvoidance": 40,
+        "Modesty": 55,
+        "Fearfulness": 50,
+        "Anxiety": 40,
+        "Dependence": 45,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 80,
+        "Liveliness": 75,
+        "Forgivingness": 55,
+        "Gentleness": 55,
+        "Flexibility": 65,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 80,
+        "Perfectionism": 55,
+        "Prudence": 55,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 78,
+        "Creativity": 55,
+        "Unconventionality": 72,
+        "Altruism": 60
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70
+        }
+      }
+    },
+    "Skyrim.esm|0x013480": {
+      "name": "Faendal",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 35,
+        "GreedAvoidance": 55,
+        "Modesty": 50,
+        "Fearfulness": 55,
+        "Anxiety": 55,
+        "Dependence": 55,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 45,
+        "SocialBoldness": 25,
+        "Sociability": 30,
+        "Liveliness": 45,
+        "Forgivingness": 30,
+        "Gentleness": 50,
+        "Flexibility": 45,
+        "Patience": 55,
+        "Organization": 55,
+        "Diligence": 65,
+        "Perfectionism": 55,
+        "Prudence": 50,
+        "AestheticAppreciation": 65,
+        "Inquisitiveness": 45,
+        "Creativity": 50,
+        "Unconventionality": 45,
+        "Altruism": 45
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 80
+        }
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01347F",
+          "strength": 40,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01329D": {
+      "name": "Octieve San",
+      "facets": {
+        "Sincerity": 45,
+        "Fairness": 40,
+        "GreedAvoidance": 35,
+        "Modesty": 50,
+        "Anxiety": 45,
+        "Dependence": 75,
+        "Sentimentality": 40,
+        "SocialSelfEsteem": 40,
+        "Sociability": 60,
+        "Liveliness": 40,
+        "Forgivingness": 45,
+        "Gentleness": 45,
+        "Flexibility": 35,
+        "Patience": 40,
+        "Organization": 20,
+        "Diligence": 10,
+        "Perfectionism": 30,
+        "Prudence": 10,
+        "AestheticAppreciation": 55,
+        "Creativity": 60,
+        "Altruism": 25
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 65,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x019A1D": {
+      "name": "Horgeir",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 65,
+        "GreedAvoidance": 55,
+        "Modesty": 70,
+        "Anxiety": 50,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 40,
+        "Sociability": 70,
+        "Forgivingness": 65,
+        "Gentleness": 70,
+        "Flexibility": 70,
+        "Patience": 75,
+        "Organization": 45,
+        "Diligence": 75,
+        "Perfectionism": 45,
+        "Prudence": 30,
+        "Altruism": 55
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 70
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013382": {
+      "name": "Wujeeta",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 55,
+        "Modesty": 70,
+        "Fearfulness": 75,
+        "Anxiety": 90,
+        "Dependence": 65,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 12,
+        "SocialBoldness": 25,
+        "Sociability": 35,
+        "Liveliness": 20,
+        "Gentleness": 55,
+        "Patience": 35,
+        "Organization": 25,
+        "Diligence": 35,
+        "Perfectionism": 40,
+        "Prudence": 15
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 85,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01339B": {
+      "name": "Grisvar the Unlucky",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 20,
+        "GreedAvoidance": 30,
+        "Modesty": 55,
+        "Fearfulness": 85,
+        "Anxiety": 80,
+        "Dependence": 45,
+        "Sentimentality": 40,
+        "SocialSelfEsteem": 20,
+        "SocialBoldness": 20,
+        "Sociability": 25,
+        "Liveliness": 25,
+        "Gentleness": 70,
+        "Flexibility": 55,
+        "Patience": 40,
+        "Organization": 35,
+        "Diligence": 45,
+        "Perfectionism": 35,
+        "Prudence": 20,
+        "Altruism": 25
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 75,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x03B0E7": {
+      "name": "J'darr",
+      "facets": {
+        "Fearfulness": 85,
+        "Anxiety": 95,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 15,
+        "SocialBoldness": 40,
+        "Sociability": 8,
+        "Liveliness": 20,
+        "Forgivingness": 15,
+        "Gentleness": 10,
+        "Flexibility": 15,
+        "Patience": 10,
+        "Organization": 15,
+        "Diligence": 30,
+        "Prudence": 10,
+        "Altruism": 30
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 95,
+          "visibility": "public"
+        },
+        {
+          "kind": "grief",
+          "target": "Skyrim.esm|0x03B0E6",
+          "strength": 85,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Dawnguard.esm|0x008D29": {
+      "name": "Imperial Deserter (Redwater Den)",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 45,
+        "Fearfulness": 80,
+        "Anxiety": 85,
+        "Dependence": 55,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 20,
+        "SocialBoldness": 30,
+        "Sociability": 40,
+        "Liveliness": 25,
+        "Patience": 25,
+        "Organization": 35,
+        "Diligence": 25,
+        "Prudence": 20
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 85,
+          "visibility": "public"
+        },
+        {
+          "kind": "trauma",
+          "target": "Skyrim.esm|0x012E82",
+          "strength": 60,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Dawnguard.esm|0x008E1B": {
+      "name": "Nobleman (Redwater Den)",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 35,
+        "GreedAvoidance": 30,
+        "Modesty": 8,
+        "Fearfulness": 55,
+        "Anxiety": 60,
+        "Dependence": 60,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 60,
+        "Gentleness": 40,
+        "Flexibility": 40,
+        "Patience": 25,
+        "Organization": 15,
+        "Diligence": 10,
+        "Prudence": 5,
+        "AestheticAppreciation": 70,
+        "Unconventionality": 65
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 90,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013354": {
+      "name": "Drifa",
+      "facets": {
+        "Sincerity": 20,
+        "Fairness": 35,
+        "GreedAvoidance": 55,
+        "Modesty": 60,
+        "Fearfulness": 60,
+        "Anxiety": 70,
+        "Dependence": 65,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 45,
+        "SocialBoldness": 45,
+        "Sociability": 70,
+        "Liveliness": 55,
+        "Forgivingness": 65,
+        "Gentleness": 75,
+        "Flexibility": 60,
+        "Patience": 60,
+        "Organization": 60,
+        "Diligence": 60,
+        "Prudence": 35,
+        "Altruism": 80
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 60,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01336E": {
+      "name": "Niluva Hlaalu",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 40,
+        "GreedAvoidance": 45,
+        "Modesty": 45,
+        "Fearfulness": 60,
+        "Anxiety": 80,
+        "Dependence": 45,
+        "SocialSelfEsteem": 20,
+        "SocialBoldness": 40,
+        "Sociability": 40,
+        "Liveliness": 35,
+        "Forgivingness": 25,
+        "Gentleness": 40,
+        "Flexibility": 35,
+        "Patience": 25,
+        "Organization": 20,
+        "Diligence": 25,
+        "Perfectionism": 30,
+        "Prudence": 12,
+        "Unconventionality": 70,
+        "Altruism": 40
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 75,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x014130": {
+      "name": "Stands-In-Shallows",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 45,
+        "Anxiety": 60,
+        "Sentimentality": 75,
+        "SocialSelfEsteem": 25,
+        "SocialBoldness": 40,
+        "Sociability": 35,
+        "Liveliness": 20,
+        "Forgivingness": 15,
+        "Gentleness": 35,
+        "Flexibility": 30,
+        "Patience": 20,
+        "Diligence": 40,
+        "Prudence": 15,
+        "AestheticAppreciation": 60,
+        "Altruism": 35
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 80,
+          "visibility": "public"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01413F",
+          "strength": 50,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Dragonborn.esm|0x0182A1": {
+      "name": "Milore Ienth",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 65,
+        "GreedAvoidance": 55,
+        "Modesty": 55,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "Dependence": 60,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 55,
+        "Forgivingness": 55,
+        "Gentleness": 55,
+        "Flexibility": 55,
+        "Patience": 60,
+        "Organization": 65,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 55,
+        "Inquisitiveness": 75,
+        "Unconventionality": 60,
+        "Altruism": 70
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "skooma",
+          "strength": 40,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BA7": {
+      "name": "Brenuin",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 35,
+        "GreedAvoidance": 40,
+        "Modesty": 55,
+        "Anxiety": 60,
+        "Dependence": 40,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 45,
+        "Sociability": 35,
+        "Liveliness": 35,
+        "Forgivingness": 30,
+        "Gentleness": 40,
+        "Flexibility": 40,
+        "Patience": 30,
+        "Organization": 20,
+        "Diligence": 25,
+        "Perfectionism": 25,
+        "Prudence": 15,
+        "Altruism": 60
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 75,
+          "visibility": "public"
+        },
+        {
+          "kind": "bond",
+          "target": "HearthFires.esm|0x003F5F",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A6A2": {
+      "name": "Brill",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "GreedAvoidance": 70,
+        "Modesty": 85,
+        "Anxiety": 55,
+        "Dependence": 75,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 40,
+        "Sociability": 55,
+        "Liveliness": 55,
+        "Forgivingness": 65,
+        "Gentleness": 70,
+        "Flexibility": 65,
+        "Patience": 60,
+        "Organization": 60,
+        "Diligence": 78,
+        "Perfectionism": 55,
+        "Prudence": 55,
+        "Altruism": 70
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 35,
+          "visibility": "public"
+        },
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013BB5",
+          "strength": 85,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013390": {
+      "name": "Cosnach",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 55,
+        "GreedAvoidance": 55,
+        "Modesty": 60,
+        "Fearfulness": 25,
+        "Anxiety": 45,
+        "Dependence": 55,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 70,
+        "Sociability": 80,
+        "Liveliness": 45,
+        "Gentleness": 30,
+        "Flexibility": 45,
+        "Patience": 35,
+        "Organization": 25,
+        "Diligence": 30,
+        "Perfectionism": 30,
+        "Prudence": 20,
+        "Altruism": 55
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 70,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x03550B": {
+      "name": "Embry",
+      "facets": {
+        "Sincerity": 20,
+        "Fairness": 35,
+        "GreedAvoidance": 35,
+        "Modesty": 55,
+        "Fearfulness": 90,
+        "Anxiety": 60,
+        "Dependence": 75,
+        "Sentimentality": 40,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 40,
+        "Sociability": 85,
+        "Liveliness": 55,
+        "Forgivingness": 60,
+        "Gentleness": 60,
+        "Flexibility": 65,
+        "Patience": 50,
+        "Organization": 10,
+        "Diligence": 8,
+        "Perfectionism": 15,
+        "Prudence": 8,
+        "Altruism": 35
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 90,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0DA68A": {
+      "name": "Fultheim",
+      "facets": {
+        "Sincerity": 55,
+        "Anxiety": 75,
+        "Dependence": 25,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 35,
+        "Sociability": 15,
+        "Liveliness": 15,
+        "Forgivingness": 20,
+        "Gentleness": 25,
+        "Flexibility": 25,
+        "Patience": 30,
+        "Organization": 40,
+        "Diligence": 30,
+        "Prudence": 45,
+        "Altruism": 30
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 75,
+          "visibility": "public"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 70,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013287": {
+      "name": "Hjorunn",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 45,
+        "Dependence": 60,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 60,
+        "Sociability": 75,
+        "Liveliness": 65,
+        "Gentleness": 35,
+        "Patience": 25,
+        "Organization": 30,
+        "Diligence": 20,
+        "Perfectionism": 25,
+        "Prudence": 20,
+        "Unconventionality": 60
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 70,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013619": {
+      "name": "Karl",
+      "facets": {
+        "Sincerity": 55,
+        "Modesty": 75,
+        "Fearfulness": 60,
+        "Anxiety": 55,
+        "SocialSelfEsteem": 20,
+        "SocialBoldness": 25,
+        "Sociability": 55,
+        "Liveliness": 25,
+        "Gentleness": 55,
+        "Flexibility": 60,
+        "Patience": 55,
+        "Organization": 40,
+        "Diligence": 50,
+        "Perfectionism": 35,
+        "Prudence": 30
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0368C8": {
+      "name": "Razelan",
+      "facets": {
+        "Sincerity": 45,
+        "Fairness": 45,
+        "GreedAvoidance": 40,
+        "Modesty": 40,
+        "Fearfulness": 40,
+        "Anxiety": 35,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 80,
+        "Sociability": 90,
+        "Liveliness": 88,
+        "Forgivingness": 60,
+        "Gentleness": 55,
+        "Flexibility": 65,
+        "Patience": 50,
+        "Organization": 30,
+        "Diligence": 30,
+        "Perfectionism": 25,
+        "Prudence": 8,
+        "Unconventionality": 85
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 80,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01413F": {
+      "name": "Torbjorn Shatter-Shield",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 30,
+        "GreedAvoidance": 40,
+        "Modesty": 20,
+        "Fearfulness": 35,
+        "Anxiety": 60,
+        "Dependence": 55,
+        "Sentimentality": 85,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 70,
+        "Sociability": 30,
+        "Liveliness": 15,
+        "Forgivingness": 20,
+        "Gentleness": 20,
+        "Flexibility": 20,
+        "Patience": 30,
+        "Organization": 60,
+        "Diligence": 60,
+        "Perfectionism": 55,
+        "Prudence": 45,
+        "Unconventionality": 10,
+        "Altruism": 30
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 75
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "grief",
+          "strength": 90,
+          "visibility": "public"
+        },
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A6DB": {
+      "name": "Torvar",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 45,
+        "GreedAvoidance": 35,
+        "Modesty": 35,
+        "Fearfulness": 50,
+        "Anxiety": 65,
+        "Dependence": 60,
+        "SocialSelfEsteem": 25,
+        "SocialBoldness": 60,
+        "Sociability": 75,
+        "Liveliness": 60,
+        "Forgivingness": 40,
+        "Gentleness": 40,
+        "Flexibility": 45,
+        "Patience": 15,
+        "Organization": 30,
+        "Diligence": 30,
+        "Perfectionism": 30,
+        "Prudence": 15,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "addiction",
+          "target": "alcohol",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x019A20": {
+      "name": "Olda",
+      "facets": {
+        "Sincerity": 15,
+        "Fairness": 30,
+        "GreedAvoidance": 30,
+        "Modesty": 25,
+        "Fearfulness": 55,
+        "Anxiety": 65,
+        "Dependence": 50,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 65,
+        "Sociability": 35,
+        "Liveliness": 30,
+        "Forgivingness": 10,
+        "Gentleness": 15,
+        "Flexibility": 25,
+        "Patience": 15,
+        "Organization": 60,
+        "Diligence": 60,
+        "Perfectionism": 55,
+        "Prudence": 55,
+        "Altruism": 25
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "open"
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x019A1D",
+          "strength": 50,
+          "visibility": "close"
+        },
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x019A22",
+          "strength": 60,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x019A22": {
+      "name": "Lodvar",
+      "facets": {
+        "Sincerity": 20,
+        "Fairness": 20,
+        "GreedAvoidance": 35,
+        "Modesty": 40,
+        "Fearfulness": 40,
+        "Anxiety": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 55,
+        "Sociability": 20,
+        "Liveliness": 40,
+        "Forgivingness": 35,
+        "Gentleness": 20,
+        "Flexibility": 30,
+        "Patience": 40,
+        "Organization": 55,
+        "Diligence": 80,
+        "Perfectionism": 50,
+        "Prudence": 40,
+        "Unconventionality": 55,
+        "Altruism": 15
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 85
+        },
+        "libido": 75,
+        "style": "open"
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x019A20",
+          "strength": 70,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01C187": {
+      "name": "Birna",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 60,
+        "GreedAvoidance": 45,
+        "Modesty": 55,
+        "Fearfulness": 45,
+        "Anxiety": 60,
+        "Dependence": 35,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 50,
+        "Forgivingness": 45,
+        "Gentleness": 40,
+        "Flexibility": 45,
+        "Patience": 30,
+        "Organization": 60,
+        "Diligence": 80,
+        "Perfectionism": 50,
+        "Prudence": 60,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01C186",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0A2C8F": {
+      "name": "Jordis the Sword-Maiden",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "Anxiety": 35,
+        "Dependence": 50,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 65,
+        "Liveliness": 78,
+        "Forgivingness": 60,
+        "Gentleness": 55,
+        "Flexibility": 55,
+        "Patience": 50,
+        "Organization": 55,
+        "Diligence": 75,
+        "Perfectionism": 50,
+        "Prudence": 50,
+        "AestheticAppreciation": 62,
+        "Inquisitiveness": 68,
+        "Altruism": 65
+      }
+    },
+    "Skyrim.esm|0x0A2C91": {
+      "name": "Iona",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 55,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "Anxiety": 40,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 55,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 50,
+        "Gentleness": 50,
+        "Flexibility": 45,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 75,
+        "Prudence": 60,
+        "Inquisitiveness": 30,
+        "Creativity": 35,
+        "Unconventionality": 25,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x0A2C8C": {
+      "name": "Argis the Bulwark",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 75,
+        "Modesty": 60,
+        "Fearfulness": 10,
+        "Anxiety": 35,
+        "Dependence": 45,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 55,
+        "Sociability": 30,
+        "Liveliness": 40,
+        "Forgivingness": 45,
+        "Gentleness": 50,
+        "Flexibility": 45,
+        "Patience": 55,
+        "Diligence": 75,
+        "Prudence": 55,
+        "Unconventionality": 25,
+        "Altruism": 70
+      }
+    },
+    "Skyrim.esm|0x0A2C90": {
+      "name": "Calder",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "Modesty": 60,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 55,
+        "Sociability": 45,
+        "Diligence": 75,
+        "AestheticAppreciation": 55,
+        "Unconventionality": 20,
+        "Altruism": 65
+      }
+    },
+    "HearthFires.esm|0x00521E": {
+      "name": "Gregor",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 55,
+        "Sociability": 40,
+        "Liveliness": 40,
+        "Forgivingness": 45,
+        "Gentleness": 45,
+        "Flexibility": 40,
+        "Diligence": 75,
+        "Inquisitiveness": 35,
+        "Unconventionality": 20,
+        "Altruism": 60
+      }
+    },
+    "HearthFires.esm|0x005215": {
+      "name": "Rayya",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "Modesty": 45,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 65,
+        "Sociability": 40,
+        "Liveliness": 50,
+        "Forgivingness": 45,
+        "Gentleness": 50,
+        "Flexibility": 50,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 75,
+        "Prudence": 60,
+        "Unconventionality": 40,
+        "Altruism": 60
+      }
+    },
+    "HearthFires.esm|0x00521B": {
+      "name": "Valdimar",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "Modesty": 60,
+        "Fearfulness": 25,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 50,
+        "Sociability": 35,
+        "Liveliness": 25,
+        "Patience": 60,
+        "Organization": 65,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 65,
+        "Inquisitiveness": 60,
+        "Unconventionality": 65,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x01A694": {
+      "name": "Vilkas",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 65,
+        "GreedAvoidance": 50,
+        "Modesty": 45,
+        "Fearfulness": 25,
+        "Anxiety": 50,
+        "Dependence": 40,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 40,
+        "Liveliness": 45,
+        "Forgivingness": 35,
+        "Gentleness": 35,
+        "Flexibility": 35,
+        "Patience": 40,
+        "Organization": 65,
+        "Diligence": 75,
+        "Perfectionism": 70,
+        "Prudence": 60,
+        "AestheticAppreciation": 55,
+        "Inquisitiveness": 78,
+        "Creativity": 50,
+        "Unconventionality": 40,
+        "Altruism": 55
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01A692",
+          "strength": 80,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A690": {
+      "name": "Skjor",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 55,
+        "GreedAvoidance": 50,
+        "Modesty": 40,
+        "Fearfulness": 10,
+        "Anxiety": 30,
+        "Dependence": 30,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 75,
+        "Sociability": 40,
+        "Liveliness": 40,
+        "Forgivingness": 35,
+        "Gentleness": 30,
+        "Flexibility": 30,
+        "Patience": 40,
+        "Organization": 50,
+        "Diligence": 65,
+        "Prudence": 45,
+        "Unconventionality": 65,
+        "Altruism": 45
+      }
+    },
+    "Skyrim.esm|0x01A68E": {
+      "name": "Kodlak Whitemane",
+      "facets": {
+        "Sincerity": 85,
+        "Fairness": 85,
+        "GreedAvoidance": 80,
+        "Modesty": 75,
+        "Fearfulness": 45,
+        "Anxiety": 55,
+        "Dependence": 35,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 35,
+        "Forgivingness": 75,
+        "Gentleness": 65,
+        "Flexibility": 60,
+        "Patience": 85,
+        "Organization": 60,
+        "Diligence": 65,
+        "Perfectionism": 50,
+        "Prudence": 80,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 60,
+        "Unconventionality": 45,
+        "Altruism": 80
+      }
+    },
+    "Skyrim.esm|0x01A6D9": {
+      "name": "Njada Stonearm",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 55,
+        "Modesty": 25,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "Dependence": 15,
+        "Sentimentality": 30,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 70,
+        "Sociability": 15,
+        "Liveliness": 30,
+        "Forgivingness": 25,
+        "Gentleness": 15,
+        "Flexibility": 25,
+        "Patience": 20,
+        "Diligence": 70,
+        "Altruism": 35
+      }
+    },
+    "Skyrim.esm|0x01A6D5": {
+      "name": "Athis",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 65,
+        "Modesty": 50,
+        "Fearfulness": 30,
+        "Anxiety": 45,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 40,
+        "Sociability": 20,
+        "Liveliness": 25,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 40,
+        "Patience": 40,
+        "Organization": 60,
+        "Diligence": 70,
+        "Perfectionism": 70,
+        "Prudence": 65,
+        "Altruism": 50
+      }
+    },
+    "Skyrim.esm|0x01A6D7": {
+      "name": "Ria",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 65,
+        "Modesty": 45,
+        "Fearfulness": 30,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 65,
+        "Liveliness": 85,
+        "Flexibility": 50,
+        "Patience": 35,
+        "Diligence": 85,
+        "Perfectionism": 60,
+        "Inquisitiveness": 60,
+        "Unconventionality": 60,
+        "Altruism": 55
+      }
+    },
+    "Skyrim.esm|0x013B9D": {
+      "name": "Eorlund Gray-Mane",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "GreedAvoidance": 65,
+        "Modesty": 70,
+        "Fearfulness": 25,
+        "Anxiety": 35,
+        "Dependence": 35,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 55,
+        "Sociability": 20,
+        "Liveliness": 30,
+        "Forgivingness": 25,
+        "Gentleness": 40,
+        "Flexibility": 40,
+        "Patience": 55,
+        "Organization": 75,
+        "Diligence": 92,
+        "Perfectionism": 92,
+        "Prudence": 65,
+        "AestheticAppreciation": 75,
+        "Creativity": 70,
+        "Unconventionality": 30,
+        "Altruism": 60
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 70
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013BB4",
+          "strength": 50,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BB5": {
+      "name": "Vignar Gray-Mane",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 55,
+        "GreedAvoidance": 60,
+        "Modesty": 40,
+        "Fearfulness": 20,
+        "Anxiety": 40,
+        "Dependence": 40,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 70,
+        "Sociability": 50,
+        "Liveliness": 50,
+        "Forgivingness": 15,
+        "Gentleness": 35,
+        "Flexibility": 20,
+        "Patience": 35,
+        "Organization": 50,
+        "Diligence": 60,
+        "Prudence": 45,
+        "Inquisitiveness": 30,
+        "Unconventionality": 15,
+        "Altruism": 60
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01A6A2",
+          "strength": 70,
+          "visibility": "public"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013BB4",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BB4": {
+      "name": "Olfrid Battle-Born",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 35,
+        "GreedAvoidance": 20,
+        "Modesty": 10,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "Dependence": 40,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 75,
+        "Sociability": 60,
+        "Liveliness": 45,
+        "Forgivingness": 25,
+        "Gentleness": 35,
+        "Flexibility": 40,
+        "Patience": 45,
+        "Organization": 65,
+        "Diligence": 60,
+        "Prudence": 65,
+        "Unconventionality": 25,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013B9D",
+          "strength": 50,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013BB2": {
+      "name": "Idolaf Battle-Born",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 50,
+        "Modesty": 30,
+        "Fearfulness": 25,
+        "Anxiety": 45,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 50,
+        "Liveliness": 50,
+        "Forgivingness": 20,
+        "Gentleness": 25,
+        "Flexibility": 15,
+        "Patience": 15,
+        "Diligence": 65,
+        "Unconventionality": 15,
+        "Altruism": 45
+      }
+    },
+    "Skyrim.esm|0x013BB1": {
+      "name": "Jon Battle-Born",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 65,
+        "Modesty": 60,
+        "Fearfulness": 50,
+        "Anxiety": 45,
+        "Dependence": 60,
+        "Sentimentality": 80,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 45,
+        "Sociability": 75,
+        "Liveliness": 75,
+        "Forgivingness": 75,
+        "Gentleness": 75,
+        "Flexibility": 70,
+        "Patience": 55,
+        "Organization": 30,
+        "Diligence": 45,
+        "Prudence": 35,
+        "AestheticAppreciation": 92,
+        "Inquisitiveness": 65,
+        "Creativity": 88,
+        "Unconventionality": 75,
+        "Altruism": 65
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 85
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013B9B",
+          "strength": 80,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01C241": {
+      "name": "Thorald Gray-Mane",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "Modesty": 55,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "Dependence": 50,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Forgivingness": 40,
+        "Patience": 70,
+        "Diligence": 70,
+        "Prudence": 60,
+        "Unconventionality": 25,
+        "Altruism": 60
+      },
+      "id": [
+        {
+          "kind": "trauma",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 60,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0B9980": {
+      "name": "Marcurio",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 55,
+        "GreedAvoidance": 35,
+        "Modesty": 10,
+        "Fearfulness": 40,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 70,
+        "Sociability": 55,
+        "Liveliness": 55,
+        "Forgivingness": 50,
+        "Gentleness": 35,
+        "Flexibility": 40,
+        "Patience": 45,
+        "Organization": 60,
+        "Diligence": 60,
+        "Perfectionism": 60,
+        "Prudence": 55,
+        "Inquisitiveness": 75,
+        "Creativity": 55,
+        "Unconventionality": 50,
+        "Altruism": 40
+      }
+    },
+    "Skyrim.esm|0x0B9982": {
+      "name": "Jenassa",
+      "facets": {
+        "Sincerity": 50,
+        "Fairness": 25,
+        "GreedAvoidance": 35,
+        "Modesty": 45,
+        "Fearfulness": 10,
+        "Anxiety": 25,
+        "Dependence": 30,
+        "Sentimentality": 15,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 70,
+        "Sociability": 25,
+        "Liveliness": 35,
+        "Forgivingness": 35,
+        "Gentleness": 10,
+        "Flexibility": 40,
+        "Patience": 55,
+        "Organization": 65,
+        "Diligence": 70,
+        "Perfectionism": 70,
+        "Prudence": 65,
+        "AestheticAppreciation": 65,
+        "Inquisitiveness": 70,
+        "Unconventionality": 80,
+        "Altruism": 10
+      }
+    },
+    "Skyrim.esm|0x0918E2": {
+      "name": "Uthgerd the Unbroken",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 80,
+        "Modesty": 30,
+        "Fearfulness": 10,
+        "Anxiety": 55,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 85,
+        "Sociability": 55,
+        "Liveliness": 65,
+        "Forgivingness": 20,
+        "Gentleness": 20,
+        "Flexibility": 30,
+        "Patience": 25,
+        "Prudence": 35,
+        "Unconventionality": 35,
+        "Altruism": 50
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x048362",
+          "strength": 55,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013666": {
+      "name": "Annekke Crag-Jumper",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 65,
+        "GreedAvoidance": 65,
+        "Modesty": 55,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "Dependence": 30,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 70,
+        "Sociability": 60,
+        "Liveliness": 70,
+        "Forgivingness": 50,
+        "Gentleness": 50,
+        "Flexibility": 45,
+        "Patience": 30,
+        "Organization": 35,
+        "Diligence": 40,
+        "Prudence": 35,
+        "AestheticAppreciation": 65,
+        "Inquisitiveness": 85,
+        "Unconventionality": 70,
+        "Altruism": 65
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x019959": {
+      "name": "Borgakh the Steel Heart",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "Modesty": 55,
+        "Fearfulness": 40,
+        "Anxiety": 60,
+        "Dependence": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 50,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 50,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 75,
+        "Prudence": 55,
+        "Inquisitiveness": 75,
+        "Unconventionality": 55,
+        "Altruism": 55
+      }
+    },
+    "Skyrim.esm|0x065657": {
+      "name": "Erik the Slayer",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 50,
+        "Fearfulness": 15,
+        "Anxiety": 25,
+        "Dependence": 40,
+        "Sentimentality": 30,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 70,
+        "Liveliness": 90,
+        "Forgivingness": 70,
+        "Gentleness": 65,
+        "Flexibility": 65,
+        "Patience": 40,
+        "Organization": 45,
+        "Diligence": 65,
+        "Perfectionism": 40,
+        "Prudence": 25,
+        "Inquisitiveness": 75,
+        "Unconventionality": 60,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x01347F": {
+      "name": "Sven",
+      "facets": {
+        "Sincerity": 25,
+        "Fairness": 30,
+        "GreedAvoidance": 45,
+        "Modesty": 15,
+        "Fearfulness": 75,
+        "Anxiety": 50,
+        "Dependence": 55,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 60,
+        "Sociability": 70,
+        "Liveliness": 60,
+        "Forgivingness": 35,
+        "Gentleness": 45,
+        "Flexibility": 40,
+        "Patience": 45,
+        "Diligence": 40,
+        "Perfectionism": 40,
+        "AestheticAppreciation": 70,
+        "Creativity": 55,
+        "Unconventionality": 40,
+        "Altruism": 35
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 85
+        }
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013480",
+          "strength": 40,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01347B": {
+      "name": "Camilla Valerius",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 60,
+        "GreedAvoidance": 45,
+        "Modesty": 35,
+        "Fearfulness": 45,
+        "Anxiety": 45,
+        "Dependence": 50,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 75,
+        "Liveliness": 70,
+        "Forgivingness": 50,
+        "Gentleness": 55,
+        "Flexibility": 45,
+        "Patience": 40,
+        "Organization": 55,
+        "Diligence": 60,
+        "Prudence": 40,
+        "Inquisitiveness": 65,
+        "Unconventionality": 65,
+        "Altruism": 60
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 80,
+          "women": 0
+        }
+      }
+    },
+    "Skyrim.esm|0x01C195": {
+      "name": "J'zargo",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 30,
+        "GreedAvoidance": 30,
+        "Modesty": 8,
+        "Fearfulness": 25,
+        "Anxiety": 40,
+        "Dependence": 30,
+        "Sentimentality": 40,
+        "SocialSelfEsteem": 88,
+        "SocialBoldness": 80,
+        "Sociability": 55,
+        "Liveliness": 70,
+        "Forgivingness": 40,
+        "Gentleness": 45,
+        "Flexibility": 55,
+        "Patience": 30,
+        "Organization": 50,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 20,
+        "Inquisitiveness": 75,
+        "Creativity": 75,
+        "Unconventionality": 75,
+        "Altruism": 35
+      }
+    },
+    "Skyrim.esm|0x01C196": {
+      "name": "Brelyna Maryon",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 70,
+        "GreedAvoidance": 65,
+        "Modesty": 70,
+        "Fearfulness": 55,
+        "Anxiety": 65,
+        "Dependence": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 20,
+        "Sociability": 25,
+        "Liveliness": 40,
+        "Forgivingness": 55,
+        "Gentleness": 65,
+        "Flexibility": 55,
+        "Patience": 65,
+        "Organization": 70,
+        "Diligence": 80,
+        "Perfectionism": 65,
+        "Prudence": 65,
+        "Inquisitiveness": 85,
+        "Creativity": 60,
+        "Unconventionality": 60,
+        "Altruism": 65
+      }
+    },
+    "Skyrim.esm|0x01C194": {
+      "name": "Onmund",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 65,
+        "Modesty": 60,
+        "Fearfulness": 55,
+        "Anxiety": 65,
+        "Dependence": 55,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 45,
+        "Sociability": 60,
+        "Liveliness": 50,
+        "Forgivingness": 55,
+        "Gentleness": 55,
+        "Flexibility": 55,
+        "Patience": 50,
+        "Diligence": 75,
+        "Inquisitiveness": 75,
+        "Unconventionality": 70,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x0B9983": {
+      "name": "Stenvar",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 55,
+        "GreedAvoidance": 25,
+        "Modesty": 50,
+        "Fearfulness": 45,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 60,
+        "Sociability": 75,
+        "Liveliness": 55,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 50,
+        "Diligence": 60,
+        "Prudence": 55,
+        "Inquisitiveness": 60,
+        "Altruism": 45
+      }
+    },
+    "Skyrim.esm|0x0B997F": {
+      "name": "Vorstag",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 65,
+        "GreedAvoidance": 30,
+        "Modesty": 50,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 50,
+        "Sociability": 40,
+        "Liveliness": 45,
+        "Flexibility": 40,
+        "Patience": 40,
+        "Organization": 65,
+        "Diligence": 65,
+        "Prudence": 60,
+        "Inquisitiveness": 75,
+        "Altruism": 40
+      }
+    },
+    "Dragonborn.esm|0x038560": {
+      "name": "Teldryn Sero",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 60,
+        "GreedAvoidance": 35,
+        "Modesty": 45,
+        "Fearfulness": 45,
+        "Anxiety": 40,
+        "Dependence": 25,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 50,
+        "Liveliness": 50,
+        "Forgivingness": 55,
+        "Gentleness": 45,
+        "Flexibility": 55,
+        "Patience": 55,
+        "Organization": 60,
+        "Diligence": 65,
+        "Perfectionism": 60,
+        "Prudence": 85,
+        "Inquisitiveness": 60,
+        "Unconventionality": 50,
+        "Altruism": 45
+      }
+    },
+    "Dragonborn.esm|0x017934": {
+      "name": "Frea",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 75,
+        "GreedAvoidance": 70,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "Anxiety": 45,
+        "Dependence": 40,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 45,
+        "Gentleness": 50,
+        "Flexibility": 45,
+        "Patience": 60,
+        "Organization": 55,
+        "Diligence": 75,
+        "Prudence": 65,
+        "AestheticAppreciation": 70,
+        "Inquisitiveness": 70,
+        "Unconventionality": 30,
+        "Altruism": 75
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Dragonborn.esm|0x017935",
+          "strength": 75,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x048C2F": {
+      "name": "Illia",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 80,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 45,
+        "Anxiety": 65,
+        "Dependence": 40,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 35,
+        "SocialBoldness": 55,
+        "Sociability": 40,
+        "Liveliness": 35,
+        "Forgivingness": 55,
+        "Gentleness": 65,
+        "Flexibility": 50,
+        "Patience": 55,
+        "Diligence": 65,
+        "Prudence": 55,
+        "Inquisitiveness": 60,
+        "Unconventionality": 65,
+        "Altruism": 80
+      }
+    },
+    "Skyrim.esm|0x0135EB": {
+      "name": "Idgrod Ravencrone",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 70,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 35,
+        "Anxiety": 30,
+        "Dependence": 40,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 55,
+        "Sociability": 35,
+        "Liveliness": 30,
+        "Forgivingness": 65,
+        "Gentleness": 70,
+        "Flexibility": 65,
+        "Patience": 90,
+        "Organization": 50,
+        "Diligence": 55,
+        "Prudence": 75,
+        "AestheticAppreciation": 70,
+        "Inquisitiveness": 75,
+        "Creativity": 75,
+        "Unconventionality": 90,
+        "Altruism": 70
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01C188": {
+      "name": "Korir",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 45,
+        "GreedAvoidance": 55,
+        "Modesty": 40,
+        "Fearfulness": 40,
+        "Anxiety": 70,
+        "Dependence": 40,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 60,
+        "Sociability": 35,
+        "Liveliness": 20,
+        "Forgivingness": 10,
+        "Gentleness": 30,
+        "Flexibility": 15,
+        "Patience": 35,
+        "Organization": 50,
+        "Diligence": 65,
+        "Inquisitiveness": 25,
+        "Unconventionality": 10,
+        "Altruism": 60
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01F259",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013366": {
+      "name": "Laila Law-Giver",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 60,
+        "Modesty": 35,
+        "Fearfulness": 45,
+        "Anxiety": 50,
+        "Dependence": 55,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 50,
+        "Forgivingness": 45,
+        "Gentleness": 55,
+        "Flexibility": 20,
+        "Patience": 50,
+        "Organization": 45,
+        "Diligence": 45,
+        "Prudence": 35,
+        "Inquisitiveness": 25,
+        "Unconventionality": 25,
+        "Altruism": 65
+      }
+    },
+    "Skyrim.esm|0x01339F": {
+      "name": "Igmund",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 55,
+        "GreedAvoidance": 50,
+        "Modesty": 45,
+        "Fearfulness": 35,
+        "Anxiety": 50,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 60,
+        "Sociability": 40,
+        "Liveliness": 35,
+        "Forgivingness": 25,
+        "Gentleness": 40,
+        "Flexibility": 45,
+        "Patience": 50,
+        "Organization": 70,
+        "Diligence": 65,
+        "Prudence": 70,
+        "Unconventionality": 30,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x043599",
+          "strength": 60,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01A6B7": {
+      "name": "Brina Merilis",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "Anxiety": 45,
+        "Dependence": 40,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 45,
+        "Liveliness": 35,
+        "Forgivingness": 45,
+        "Gentleness": 40,
+        "Flexibility": 40,
+        "Patience": 40,
+        "Organization": 80,
+        "Diligence": 80,
+        "Perfectionism": 65,
+        "Prudence": 80,
+        "Unconventionality": 40,
+        "Altruism": 65
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 65
+        }
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01A6B9",
+          "strength": 65,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01365A": {
+      "name": "Dengeir of Stuhn",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 45,
+        "Modesty": 30,
+        "Fearfulness": 70,
+        "Anxiety": 92,
+        "Dependence": 35,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 55,
+        "Sociability": 25,
+        "Liveliness": 30,
+        "Forgivingness": 15,
+        "Gentleness": 30,
+        "Flexibility": 15,
+        "Patience": 25,
+        "Prudence": 50,
+        "Unconventionality": 15,
+        "Altruism": 40
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013653",
+          "strength": 65,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013606": {
+      "name": "Sorli the Builder",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 65,
+        "Modesty": 60,
+        "Fearfulness": 35,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 60,
+        "Sociability": 50,
+        "Flexibility": 50,
+        "Patience": 35,
+        "Organization": 50,
+        "Diligence": 75,
+        "Prudence": 40,
+        "AestheticAppreciation": 35,
+        "Inquisitiveness": 30,
+        "Creativity": 35,
+        "Unconventionality": 20,
+        "Altruism": 55
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01C180": {
+      "name": "Kraldar",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 75,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Anxiety": 30,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 55,
+        "Sociability": 60,
+        "Liveliness": 75,
+        "Forgivingness": 70,
+        "Gentleness": 70,
+        "Flexibility": 75,
+        "Patience": 85,
+        "Prudence": 65,
+        "AestheticAppreciation": 65,
+        "Inquisitiveness": 65,
+        "Creativity": 60,
+        "Unconventionality": 75,
+        "Altruism": 70
+      }
+    },
+    "Skyrim.esm|0x013653": {
+      "name": "Siddgeir",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 20,
+        "GreedAvoidance": 10,
+        "Modesty": 10,
+        "Fearfulness": 50,
+        "Anxiety": 35,
+        "Dependence": 60,
+        "Sentimentality": 30,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 50,
+        "Forgivingness": 40,
+        "Gentleness": 35,
+        "Flexibility": 40,
+        "Patience": 15,
+        "Organization": 20,
+        "Diligence": 8,
+        "Perfectionism": 25,
+        "Prudence": 40,
+        "AestheticAppreciation": 70,
+        "Unconventionality": 60,
+        "Altruism": 10
+      }
+    },
+    "Skyrim.esm|0x013620": {
+      "name": "Skald the Elder",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 40,
+        "GreedAvoidance": 50,
+        "Modesty": 20,
+        "Fearfulness": 50,
+        "Anxiety": 75,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 35,
+        "Liveliness": 25,
+        "Forgivingness": 20,
+        "Gentleness": 25,
+        "Flexibility": 8,
+        "Patience": 15,
+        "Organization": 50,
+        "Diligence": 45,
+        "Inquisitiveness": 20,
+        "Unconventionality": 8,
+        "Altruism": 35
+      }
+    },
+    "Skyrim.esm|0x013BBA": {
+      "name": "Proventus Avenicci",
+      "facets": {
+        "Sincerity": 50,
+        "Fairness": 60,
+        "GreedAvoidance": 50,
+        "Modesty": 30,
+        "Fearfulness": 70,
+        "Anxiety": 70,
+        "Dependence": 55,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 40,
+        "Sociability": 45,
+        "Liveliness": 35,
+        "Forgivingness": 50,
+        "Gentleness": 60,
+        "Flexibility": 50,
+        "Patience": 60,
+        "Organization": 88,
+        "Diligence": 80,
+        "Perfectionism": 80,
+        "Prudence": 85,
+        "Unconventionality": 25,
+        "Altruism": 50
+      }
+    },
+    "Skyrim.esm|0x013274": {
+      "name": "Falk Firebeard",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 75,
+        "GreedAvoidance": 60,
+        "Modesty": 65,
+        "Fearfulness": 30,
+        "Anxiety": 45,
+        "Dependence": 50,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 60,
+        "Sociability": 55,
+        "Liveliness": 45,
+        "Forgivingness": 60,
+        "Gentleness": 60,
+        "Flexibility": 65,
+        "Patience": 80,
+        "Organization": 80,
+        "Diligence": 85,
+        "Perfectionism": 65,
+        "Prudence": 75,
+        "Unconventionality": 45,
+        "Altruism": 70
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 75
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013265",
+          "strength": 70,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x014135": {
+      "name": "Jorleif",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 70,
+        "Fearfulness": 40,
+        "Anxiety": 50,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 45,
+        "Sociability": 55,
+        "Forgivingness": 55,
+        "Gentleness": 60,
+        "Flexibility": 55,
+        "Patience": 70,
+        "Organization": 85,
+        "Diligence": 85,
+        "Perfectionism": 70,
+        "Prudence": 75,
+        "Unconventionality": 30,
+        "Altruism": 70
+      }
+    },
+    "Skyrim.esm|0x013349": {
+      "name": "Anuriel",
+      "facets": {
+        "Sincerity": 10,
+        "Fairness": 15,
+        "GreedAvoidance": 15,
+        "Modesty": 45,
+        "Fearfulness": 55,
+        "Anxiety": 50,
+        "Dependence": 40,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 50,
+        "Sociability": 55,
+        "Liveliness": 45,
+        "Forgivingness": 45,
+        "Gentleness": 50,
+        "Flexibility": 70,
+        "Patience": 60,
+        "Organization": 80,
+        "Diligence": 70,
+        "Perfectionism": 65,
+        "Prudence": 70,
+        "Altruism": 25
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 70
+        }
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x0371D7",
+          "strength": 50,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013659": {
+      "name": "Nenya",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 85,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 35,
+        "Anxiety": 35,
+        "Dependence": 30,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 55,
+        "Sociability": 50,
+        "Liveliness": 35,
+        "Forgivingness": 60,
+        "Gentleness": 60,
+        "Flexibility": 65,
+        "Patience": 85,
+        "Organization": 85,
+        "Diligence": 85,
+        "Perfectionism": 70,
+        "Prudence": 85,
+        "Unconventionality": 40,
+        "Altruism": 70
+      }
+    },
+    "Skyrim.esm|0x0132AA": {
+      "name": "Sybille Stentor",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 35,
+        "GreedAvoidance": 40,
+        "Modesty": 15,
+        "Fearfulness": 35,
+        "Anxiety": 35,
+        "Dependence": 20,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 55,
+        "Sociability": 15,
+        "Liveliness": 20,
+        "Forgivingness": 30,
+        "Gentleness": 20,
+        "Flexibility": 30,
+        "Patience": 10,
+        "Organization": 70,
+        "Diligence": 60,
+        "Prudence": 80,
+        "Inquisitiveness": 70,
+        "Unconventionality": 70,
+        "Altruism": 20
+      },
+      "id": [
+        {
+          "kind": "grief",
+          "target": "Skyrim.esm|0x0EA578",
+          "strength": 50,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01434D": {
+      "name": "Nelkir",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 35,
+        "GreedAvoidance": 45,
+        "Modesty": 40,
+        "Fearfulness": 40,
+        "Anxiety": 60,
+        "Dependence": 60,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 20,
+        "SocialBoldness": 50,
+        "Sociability": 15,
+        "Liveliness": 20,
+        "Forgivingness": 5,
+        "Gentleness": 15,
+        "Flexibility": 25,
+        "Patience": 20,
+        "Inquisitiveness": 75,
+        "Unconventionality": 80,
+        "Altruism": 15
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x013BBD",
+          "strength": 70,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x014128": {
+      "name": "Galmar Stone-Fist",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 40,
+        "GreedAvoidance": 60,
+        "Modesty": 35,
+        "Fearfulness": 8,
+        "Anxiety": 30,
+        "Dependence": 40,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 85,
+        "Sociability": 55,
+        "Liveliness": 55,
+        "Forgivingness": 10,
+        "Gentleness": 10,
+        "Flexibility": 15,
+        "Patience": 30,
+        "Organization": 60,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 40,
+        "Inquisitiveness": 25,
+        "Unconventionality": 15,
+        "Altruism": 50
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01414D",
+          "strength": 85,
+          "visibility": "public"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 70,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01327E": {
+      "name": "General Tullius",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 60,
+        "GreedAvoidance": 60,
+        "Modesty": 50,
+        "Fearfulness": 20,
+        "Anxiety": 40,
+        "Dependence": 25,
+        "Sentimentality": 15,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 70,
+        "Sociability": 20,
+        "Liveliness": 20,
+        "Forgivingness": 35,
+        "Gentleness": 35,
+        "Flexibility": 40,
+        "Patience": 25,
+        "Organization": 85,
+        "Diligence": 85,
+        "Perfectionism": 75,
+        "Prudence": 75,
+        "AestheticAppreciation": 25,
+        "Inquisitiveness": 45,
+        "Creativity": 40,
+        "Unconventionality": 45,
+        "Altruism": 45
+      }
+    },
+    "Skyrim.esm|0x0132A1": {
+      "name": "Legate Rikke",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 20,
+        "Anxiety": 50,
+        "Dependence": 40,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 50,
+        "Liveliness": 40,
+        "Forgivingness": 50,
+        "Gentleness": 50,
+        "Flexibility": 60,
+        "Patience": 60,
+        "Organization": 75,
+        "Diligence": 80,
+        "Perfectionism": 60,
+        "Prudence": 75,
+        "Unconventionality": 40,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x013BAC": {
+      "name": "Heimskr",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 60,
+        "GreedAvoidance": 75,
+        "Modesty": 40,
+        "Fearfulness": 12,
+        "Anxiety": 35,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 90,
+        "Sociability": 60,
+        "Liveliness": 75,
+        "Forgivingness": 20,
+        "Gentleness": 35,
+        "Flexibility": 10,
+        "Patience": 45,
+        "Diligence": 80,
+        "Inquisitiveness": 15,
+        "Creativity": 45,
+        "Unconventionality": 50,
+        "Altruism": 50
+      }
+    },
+    "Skyrim.esm|0x013269": {
+      "name": "Elenwen",
+      "facets": {
+        "Sincerity": 10,
+        "Fairness": 10,
+        "GreedAvoidance": 25,
+        "Modesty": 5,
+        "Fearfulness": 20,
+        "Anxiety": 30,
+        "Dependence": 15,
+        "Sentimentality": 8,
+        "SocialSelfEsteem": 92,
+        "SocialBoldness": 80,
+        "Sociability": 45,
+        "Liveliness": 30,
+        "Forgivingness": 15,
+        "Gentleness": 8,
+        "Flexibility": 25,
+        "Patience": 70,
+        "Organization": 90,
+        "Diligence": 85,
+        "Perfectionism": 85,
+        "Prudence": 85,
+        "AestheticAppreciation": 75,
+        "Unconventionality": 20,
+        "Altruism": 5
+      }
+    },
+    "Skyrim.esm|0x0133AF": {
+      "name": "Ondolemar",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 25,
+        "GreedAvoidance": 40,
+        "Modesty": 8,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 65,
+        "Sociability": 30,
+        "Liveliness": 25,
+        "Forgivingness": 25,
+        "Gentleness": 20,
+        "Flexibility": 20,
+        "Patience": 45,
+        "Organization": 88,
+        "Diligence": 85,
+        "Perfectionism": 85,
+        "Prudence": 75,
+        "Unconventionality": 15,
+        "Altruism": 15
+      }
+    },
+    "Skyrim.esm|0x01BDB4": {
+      "name": "Astrid",
+      "facets": {
+        "Sincerity": 20,
+        "Fairness": 15,
+        "GreedAvoidance": 35,
+        "Modesty": 25,
+        "Fearfulness": 30,
+        "Anxiety": 70,
+        "Dependence": 55,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 80,
+        "Sociability": 55,
+        "Liveliness": 45,
+        "Forgivingness": 30,
+        "Gentleness": 25,
+        "Flexibility": 25,
+        "Patience": 45,
+        "Organization": 65,
+        "Diligence": 65,
+        "Prudence": 55,
+        "Unconventionality": 80,
+        "Altruism": 20
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01BDB0": {
+      "name": "Arnbjorn",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 25,
+        "GreedAvoidance": 50,
+        "Modesty": 40,
+        "Fearfulness": 10,
+        "Anxiety": 35,
+        "Dependence": 65,
+        "Sentimentality": 50,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 15,
+        "Liveliness": 40,
+        "Forgivingness": 10,
+        "Gentleness": 5,
+        "Flexibility": 20,
+        "Patience": 10,
+        "Organization": 40,
+        "Diligence": 50,
+        "Prudence": 25,
+        "Unconventionality": 70,
+        "Altruism": 10
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 75
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01BDB1": {
+      "name": "Cicero",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 15,
+        "GreedAvoidance": 70,
+        "Modesty": 30,
+        "Fearfulness": 35,
+        "Anxiety": 70,
+        "Dependence": 80,
+        "Sentimentality": 80,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 85,
+        "Sociability": 70,
+        "Liveliness": 92,
+        "Forgivingness": 15,
+        "Gentleness": 10,
+        "Flexibility": 30,
+        "Patience": 10,
+        "Organization": 40,
+        "Diligence": 70,
+        "Perfectionism": 55,
+        "Prudence": 5,
+        "AestheticAppreciation": 60,
+        "Creativity": 85,
+        "Unconventionality": 95,
+        "Altruism": 15
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01BDB4",
+          "strength": 55,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01C3AB": {
+      "name": "Nazir",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 25,
+        "GreedAvoidance": 35,
+        "Modesty": 50,
+        "Fearfulness": 25,
+        "Anxiety": 35,
+        "Dependence": 30,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 45,
+        "Gentleness": 30,
+        "Flexibility": 50,
+        "Patience": 50,
+        "Organization": 80,
+        "Diligence": 75,
+        "Perfectionism": 70,
+        "Prudence": 70,
+        "Unconventionality": 65,
+        "Altruism": 15
+      }
+    },
+    "Skyrim.esm|0x01D4B7": {
+      "name": "Babette",
+      "facets": {
+        "Sincerity": 35,
+        "Fairness": 15,
+        "GreedAvoidance": 50,
+        "Modesty": 50,
+        "Fearfulness": 25,
+        "Anxiety": 25,
+        "Dependence": 45,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 60,
+        "Sociability": 60,
+        "Liveliness": 75,
+        "Gentleness": 15,
+        "Patience": 65,
+        "Organization": 65,
+        "Diligence": 65,
+        "Perfectionism": 70,
+        "Prudence": 75,
+        "Inquisitiveness": 65,
+        "Creativity": 70,
+        "Unconventionality": 92,
+        "Altruism": 10
+      }
+    },
+    "Skyrim.esm|0x014132": {
+      "name": "Aventus Aretino",
+      "facets": {
+        "Sincerity": 65,
+        "Fairness": 60,
+        "Fearfulness": 45,
+        "Anxiety": 70,
+        "Dependence": 65,
+        "Sentimentality": 80,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 55,
+        "Sociability": 25,
+        "Liveliness": 20,
+        "Forgivingness": 10,
+        "Gentleness": 45,
+        "Patience": 45,
+        "Diligence": 65,
+        "Unconventionality": 75,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01335E",
+          "strength": 90,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01335E": {
+      "name": "Grelod the Kind",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 10,
+        "GreedAvoidance": 25,
+        "Modesty": 25,
+        "Fearfulness": 10,
+        "Anxiety": 40,
+        "Dependence": 15,
+        "Sentimentality": 5,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 15,
+        "Liveliness": 15,
+        "Forgivingness": 5,
+        "Gentleness": 3,
+        "Flexibility": 10,
+        "Patience": 8,
+        "Organization": 65,
+        "Diligence": 55,
+        "AestheticAppreciation": 20,
+        "Inquisitiveness": 15,
+        "Unconventionality": 30,
+        "Altruism": 3
+      }
+    },
+    "Skyrim.esm|0x01B07C": {
+      "name": "Mercer Frey",
+      "facets": {
+        "Sincerity": 5,
+        "Fairness": 5,
+        "GreedAvoidance": 5,
+        "Modesty": 30,
+        "Fearfulness": 30,
+        "Anxiety": 70,
+        "Dependence": 10,
+        "Sentimentality": 10,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 75,
+        "Sociability": 25,
+        "Liveliness": 30,
+        "Forgivingness": 15,
+        "Gentleness": 20,
+        "Flexibility": 20,
+        "Patience": 15,
+        "Organization": 80,
+        "Diligence": 70,
+        "Perfectionism": 70,
+        "Prudence": 85,
+        "Unconventionality": 60,
+        "Altruism": 5
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01B07F",
+          "strength": 60,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01CD90": {
+      "name": "Vex",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 40,
+        "GreedAvoidance": 40,
+        "Modesty": 25,
+        "Fearfulness": 15,
+        "Anxiety": 35,
+        "Dependence": 15,
+        "Sentimentality": 30,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 75,
+        "Sociability": 20,
+        "Liveliness": 40,
+        "Forgivingness": 30,
+        "Gentleness": 25,
+        "Flexibility": 30,
+        "Patience": 10,
+        "Organization": 60,
+        "Diligence": 75,
+        "Perfectionism": 80,
+        "Prudence": 55,
+        "Unconventionality": 65,
+        "Altruism": 35
+      }
+    },
+    "Skyrim.esm|0x01CB78": {
+      "name": "Delvin Mallory",
+      "facets": {
+        "Sincerity": 50,
+        "Fairness": 50,
+        "GreedAvoidance": 35,
+        "Modesty": 50,
+        "Fearfulness": 60,
+        "Anxiety": 70,
+        "Dependence": 55,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 60,
+        "Sociability": 65,
+        "Liveliness": 55,
+        "Forgivingness": 60,
+        "Gentleness": 55,
+        "Flexibility": 60,
+        "Patience": 60,
+        "Organization": 60,
+        "Diligence": 60,
+        "Prudence": 60,
+        "Unconventionality": 55,
+        "Altruism": 45
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 80
+        }
+      }
+    },
+    "Skyrim.esm|0x01B07F": {
+      "name": "Karliah",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 70,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 40,
+        "Anxiety": 55,
+        "Dependence": 40,
+        "Sentimentality": 85,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 50,
+        "Sociability": 15,
+        "Liveliness": 25,
+        "Forgivingness": 20,
+        "Gentleness": 45,
+        "Flexibility": 45,
+        "Patience": 92,
+        "Organization": 75,
+        "Diligence": 80,
+        "Perfectionism": 80,
+        "Prudence": 90,
+        "Unconventionality": 65,
+        "Altruism": 55
+      },
+      "id": [
+        {
+          "kind": "grief",
+          "strength": 75,
+          "visibility": "private"
+        },
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01B07C",
+          "strength": 85,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0B8827": {
+      "name": "Tonilia",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 45,
+        "GreedAvoidance": 15,
+        "Modesty": 45,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "Dependence": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 65,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 35,
+        "Gentleness": 35,
+        "Flexibility": 35,
+        "Patience": 45,
+        "Organization": 70,
+        "Diligence": 70,
+        "Prudence": 65,
+        "Unconventionality": 60,
+        "Altruism": 30
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013380",
+          "strength": 70,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0C19A3": {
+      "name": "Sapphire",
+      "facets": {
+        "Sincerity": 55,
+        "Fairness": 30,
+        "GreedAvoidance": 25,
+        "Modesty": 45,
+        "Fearfulness": 30,
+        "Anxiety": 50,
+        "Dependence": 30,
+        "Sentimentality": 40,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 65,
+        "Sociability": 20,
+        "Liveliness": 30,
+        "Forgivingness": 20,
+        "Gentleness": 15,
+        "Flexibility": 30,
+        "Patience": 25,
+        "Diligence": 60,
+        "Prudence": 55,
+        "Unconventionality": 60,
+        "Altruism": 30
+      }
+    },
+    "Skyrim.esm|0x013364": {
+      "name": "Ingun Black-Briar",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 55,
+        "GreedAvoidance": 55,
+        "Modesty": 55,
+        "Fearfulness": 35,
+        "Anxiety": 40,
+        "Dependence": 30,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 45,
+        "Sociability": 35,
+        "Liveliness": 40,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 50,
+        "Patience": 75,
+        "Organization": 75,
+        "Diligence": 80,
+        "Perfectionism": 85,
+        "Prudence": 55,
+        "AestheticAppreciation": 70,
+        "Inquisitiveness": 90,
+        "Creativity": 70,
+        "Unconventionality": 90,
+        "Altruism": 35
+      }
+    },
+    "Skyrim.esm|0x01337B": {
+      "name": "Sibbi Black-Briar",
+      "facets": {
+        "Sincerity": 15,
+        "Fairness": 10,
+        "GreedAvoidance": 15,
+        "Modesty": 5,
+        "Fearfulness": 50,
+        "Anxiety": 35,
+        "Dependence": 50,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 75,
+        "Sociability": 75,
+        "Liveliness": 65,
+        "Forgivingness": 5,
+        "Gentleness": 15,
+        "Flexibility": 30,
+        "Patience": 25,
+        "Organization": 30,
+        "Diligence": 20,
+        "Prudence": 15,
+        "Unconventionality": 65,
+        "Altruism": 10
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 85
+        },
+        "libido": 85,
+        "style": "open"
+      }
+    },
+    "Skyrim.esm|0x013362": {
+      "name": "Hemming Black-Briar",
+      "facets": {
+        "Sincerity": 25,
+        "Fairness": 15,
+        "GreedAvoidance": 20,
+        "Modesty": 5,
+        "Fearfulness": 60,
+        "Anxiety": 60,
+        "Dependence": 85,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 45,
+        "SocialBoldness": 60,
+        "Sociability": 50,
+        "Liveliness": 40,
+        "Forgivingness": 30,
+        "Gentleness": 20,
+        "Flexibility": 35,
+        "Patience": 40,
+        "Organization": 55,
+        "Diligence": 50,
+        "Prudence": 50,
+        "Unconventionality": 25,
+        "Altruism": 15
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 75
+        }
+      }
+    },
+    "Skyrim.esm|0x013346": {
+      "name": "Aerin",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 75,
+        "GreedAvoidance": 65,
+        "Modesty": 65,
+        "Fearfulness": 60,
+        "Anxiety": 65,
+        "Dependence": 70,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 45,
+        "SocialBoldness": 40,
+        "Sociability": 55,
+        "Liveliness": 50,
+        "Forgivingness": 70,
+        "Gentleness": 75,
+        "Flexibility": 65,
+        "Patience": 65,
+        "Prudence": 75,
+        "Unconventionality": 45,
+        "Altruism": 80
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 80
+        }
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x01336B",
+          "strength": 80,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01334F": {
+      "name": "Brand-Shei",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 75,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 60,
+        "Anxiety": 55,
+        "Dependence": 50,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 35,
+        "Sociability": 60,
+        "Liveliness": 50,
+        "Forgivingness": 60,
+        "Gentleness": 65,
+        "Flexibility": 65,
+        "Patience": 65,
+        "Organization": 60,
+        "Diligence": 65,
+        "Prudence": 75,
+        "Inquisitiveness": 80,
+        "Unconventionality": 65,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x01337C": {
+      "name": "Svana Far-Shield",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 75,
+        "GreedAvoidance": 60,
+        "Modesty": 60,
+        "Fearfulness": 45,
+        "Anxiety": 55,
+        "Dependence": 55,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 40,
+        "SocialBoldness": 50,
+        "Sociability": 50,
+        "Liveliness": 40,
+        "Forgivingness": 35,
+        "Gentleness": 60,
+        "Flexibility": 45,
+        "Patience": 40,
+        "Diligence": 60,
+        "Unconventionality": 25,
+        "Altruism": 80
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 75,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x01335F": {
+      "name": "Haelga",
+      "facets": {
+        "Sincerity": 45,
+        "Fairness": 40,
+        "GreedAvoidance": 40,
+        "Modesty": 35,
+        "Fearfulness": 50,
+        "Anxiety": 40,
+        "Dependence": 55,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 75,
+        "SocialBoldness": 75,
+        "Sociability": 75,
+        "Liveliness": 70,
+        "Forgivingness": 40,
+        "Gentleness": 35,
+        "Flexibility": 40,
+        "Patience": 25,
+        "Organization": 60,
+        "Diligence": 55,
+        "Prudence": 45,
+        "Unconventionality": 80,
+        "Altruism": 25
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 90,
+          "women": 0
+        },
+        "libido": 92,
+        "style": "open"
+      }
+    },
+    "Skyrim.esm|0x01334E": {
+      "name": "Bolli",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 70,
+        "GreedAvoidance": 80,
+        "Modesty": 85,
+        "Fearfulness": 55,
+        "Anxiety": 60,
+        "Dependence": 60,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 55,
+        "SocialBoldness": 30,
+        "Sociability": 70,
+        "Liveliness": 55,
+        "Forgivingness": 70,
+        "Gentleness": 75,
+        "Flexibility": 70,
+        "Patience": 70,
+        "Diligence": 85,
+        "Unconventionality": 45,
+        "Altruism": 88
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 75
+        },
+        "style": "open"
+      }
+    },
+    "Skyrim.esm|0x013365": {
+      "name": "Keerava",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 60,
+        "GreedAvoidance": 25,
+        "Modesty": 50,
+        "Fearfulness": 40,
+        "Anxiety": 55,
+        "Dependence": 45,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 50,
+        "Liveliness": 40,
+        "Forgivingness": 35,
+        "Gentleness": 35,
+        "Flexibility": 35,
+        "Patience": 25,
+        "Organization": 65,
+        "Diligence": 75,
+        "Prudence": 70,
+        "Inquisitiveness": 35,
+        "Unconventionality": 40,
+        "Altruism": 50
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 80,
+          "women": 0
+        },
+        "style": "monogamous"
+      }
+    },
+    "Skyrim.esm|0x013B99": {
+      "name": "Carlotta Valentia",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 50,
+        "Modesty": 60,
+        "Fearfulness": 40,
+        "Anxiety": 55,
+        "Dependence": 25,
+        "Sentimentality": 70,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 60,
+        "Sociability": 45,
+        "Liveliness": 45,
+        "Forgivingness": 40,
+        "Gentleness": 40,
+        "Flexibility": 35,
+        "Patience": 35,
+        "Organization": 65,
+        "Diligence": 85,
+        "Prudence": 70,
+        "Unconventionality": 30,
+        "Altruism": 60
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013BAD",
+          "strength": 85,
+          "visibility": "public"
+        }
+      ]
+    },
+    "HearthFires.esm|0x003F5F": {
+      "name": "Lucia",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 70,
+        "Modesty": 75,
+        "Fearfulness": 70,
+        "Anxiety": 70,
+        "Dependence": 85,
+        "Sentimentality": 80,
+        "SocialSelfEsteem": 30,
+        "SocialBoldness": 35,
+        "Sociability": 55,
+        "Liveliness": 45,
+        "Forgivingness": 60,
+        "Gentleness": 75,
+        "Flexibility": 70,
+        "Patience": 65,
+        "Altruism": 65
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x013BA7",
+          "strength": 65,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01C19F": {
+      "name": "Savos Aren",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 60,
+        "GreedAvoidance": 60,
+        "Modesty": 45,
+        "Fearfulness": 45,
+        "Anxiety": 65,
+        "Dependence": 25,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 55,
+        "Sociability": 25,
+        "Liveliness": 30,
+        "Forgivingness": 55,
+        "Gentleness": 55,
+        "Flexibility": 55,
+        "Patience": 70,
+        "Organization": 50,
+        "Diligence": 50,
+        "Perfectionism": 55,
+        "Prudence": 80,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 75,
+        "Unconventionality": 55,
+        "Altruism": 60
+      }
+    },
+    "Skyrim.esm|0x01C19E": {
+      "name": "Tolfdir",
+      "facets": {
+        "Sincerity": 85,
+        "Fairness": 80,
+        "GreedAvoidance": 80,
+        "Modesty": 92,
+        "Fearfulness": 55,
+        "Anxiety": 55,
+        "Dependence": 50,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 45,
+        "Sociability": 65,
+        "Liveliness": 60,
+        "Forgivingness": 80,
+        "Gentleness": 88,
+        "Flexibility": 75,
+        "Patience": 92,
+        "Organization": 15,
+        "Diligence": 70,
+        "Perfectionism": 55,
+        "Prudence": 85,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 80,
+        "Creativity": 55,
+        "Unconventionality": 55,
+        "Altruism": 85
+      }
+    },
+    "Skyrim.esm|0x01C1A0": {
+      "name": "Mirabelle Ervine",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 80,
+        "GreedAvoidance": 65,
+        "Modesty": 60,
+        "Fearfulness": 35,
+        "Anxiety": 45,
+        "Dependence": 30,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 60,
+        "Sociability": 25,
+        "Liveliness": 25,
+        "Forgivingness": 50,
+        "Gentleness": 45,
+        "Flexibility": 35,
+        "Patience": 55,
+        "Organization": 92,
+        "Diligence": 85,
+        "Perfectionism": 80,
+        "Prudence": 80,
+        "Unconventionality": 40,
+        "Altruism": 55
+      }
+    },
+    "Skyrim.esm|0x01E7D7": {
+      "name": "Ancano",
+      "facets": {
+        "Sincerity": 15,
+        "Fairness": 15,
+        "GreedAvoidance": 15,
+        "Modesty": 5,
+        "Fearfulness": 30,
+        "Anxiety": 55,
+        "Dependence": 25,
+        "Sentimentality": 15,
+        "SocialSelfEsteem": 90,
+        "SocialBoldness": 75,
+        "Sociability": 20,
+        "Liveliness": 25,
+        "Forgivingness": 15,
+        "Gentleness": 15,
+        "Flexibility": 15,
+        "Patience": 15,
+        "Organization": 70,
+        "Diligence": 65,
+        "Perfectionism": 65,
+        "Prudence": 55,
+        "Inquisitiveness": 75,
+        "Unconventionality": 30,
+        "Altruism": 5
+      }
+    },
+    "Skyrim.esm|0x01C193": {
+      "name": "Urag gro-Shub",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 70,
+        "GreedAvoidance": 75,
+        "Modesty": 55,
+        "Fearfulness": 30,
+        "Anxiety": 50,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 65,
+        "Sociability": 15,
+        "Liveliness": 25,
+        "Forgivingness": 25,
+        "Gentleness": 25,
+        "Flexibility": 20,
+        "Patience": 30,
+        "Organization": 92,
+        "Diligence": 85,
+        "Perfectionism": 90,
+        "Prudence": 70,
+        "AestheticAppreciation": 70,
+        "Inquisitiveness": 90,
+        "Unconventionality": 45,
+        "Altruism": 45
+      }
+    },
+    "Skyrim.esm|0x013358": {
+      "name": "Esbern",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 55,
+        "GreedAvoidance": 70,
+        "Modesty": 60,
+        "Fearfulness": 85,
+        "Anxiety": 90,
+        "Dependence": 50,
+        "Sentimentality": 60,
+        "SocialSelfEsteem": 50,
+        "SocialBoldness": 30,
+        "Sociability": 25,
+        "Liveliness": 30,
+        "Forgivingness": 10,
+        "Gentleness": 45,
+        "Flexibility": 15,
+        "Patience": 55,
+        "Organization": 75,
+        "Diligence": 85,
+        "Perfectionism": 85,
+        "Prudence": 75,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 90,
+        "Unconventionality": 40,
+        "Altruism": 55
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x039F26",
+          "strength": 70,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x02C6C7": {
+      "name": "Arngeir",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 80,
+        "GreedAvoidance": 85,
+        "Modesty": 85,
+        "Fearfulness": 30,
+        "Anxiety": 25,
+        "Dependence": 30,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 45,
+        "Sociability": 25,
+        "Liveliness": 20,
+        "Forgivingness": 70,
+        "Gentleness": 80,
+        "Flexibility": 45,
+        "Patience": 85,
+        "Organization": 65,
+        "Diligence": 75,
+        "Perfectionism": 60,
+        "Prudence": 92,
+        "AestheticAppreciation": 60,
+        "Inquisitiveness": 65,
+        "Unconventionality": 40,
+        "Altruism": 70
+      }
+    },
+    "Skyrim.esm|0x03C57C": {
+      "name": "Paarthurnax",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 80,
+        "GreedAvoidance": 85,
+        "Modesty": 85,
+        "Fearfulness": 10,
+        "Anxiety": 15,
+        "Dependence": 10,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 70,
+        "Sociability": 35,
+        "Liveliness": 35,
+        "Forgivingness": 85,
+        "Gentleness": 70,
+        "Flexibility": 70,
+        "Patience": 95,
+        "Organization": 60,
+        "Diligence": 80,
+        "Perfectionism": 65,
+        "Prudence": 90,
+        "AestheticAppreciation": 80,
+        "Inquisitiveness": 85,
+        "Creativity": 70,
+        "Unconventionality": 75,
+        "Altruism": 75
+      }
+    },
+    "Dawnguard.esm|0x00336A": {
+      "name": "Isran",
+      "facets": {
+        "Sincerity": 75,
+        "Fairness": 55,
+        "GreedAvoidance": 70,
+        "Modesty": 45,
+        "Fearfulness": 20,
+        "Anxiety": 75,
+        "Dependence": 20,
+        "Sentimentality": 35,
+        "SocialSelfEsteem": 70,
+        "SocialBoldness": 75,
+        "Sociability": 15,
+        "Liveliness": 20,
+        "Forgivingness": 15,
+        "Gentleness": 15,
+        "Flexibility": 15,
+        "Patience": 30,
+        "Organization": 75,
+        "Diligence": 85,
+        "Perfectionism": 70,
+        "Prudence": 65,
+        "Unconventionality": 25,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x027242",
+          "strength": 85,
+          "visibility": "public"
+        }
+      ]
+    },
+    "Dawnguard.esm|0x003BA7": {
+      "name": "Lord Harkon",
+      "facets": {
+        "Sincerity": 15,
+        "Fairness": 10,
+        "GreedAvoidance": 10,
+        "Modesty": 5,
+        "Fearfulness": 15,
+        "Anxiety": 30,
+        "Dependence": 20,
+        "Sentimentality": 20,
+        "SocialSelfEsteem": 92,
+        "SocialBoldness": 85,
+        "Sociability": 45,
+        "Liveliness": 35,
+        "Forgivingness": 5,
+        "Gentleness": 8,
+        "Flexibility": 25,
+        "Patience": 75,
+        "Organization": 70,
+        "Diligence": 70,
+        "Perfectionism": 65,
+        "Prudence": 70,
+        "AestheticAppreciation": 65,
+        "Unconventionality": 70,
+        "Altruism": 5
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Dawnguard.esm|0x003B8B",
+          "strength": 85,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Dawnguard.esm|0x003B8B": {
+      "name": "Valerica",
+      "facets": {
+        "Sincerity": 60,
+        "Fairness": 50,
+        "GreedAvoidance": 60,
+        "Modesty": 45,
+        "Fearfulness": 40,
+        "Anxiety": 70,
+        "Dependence": 35,
+        "Sentimentality": 75,
+        "SocialSelfEsteem": 60,
+        "SocialBoldness": 50,
+        "Sociability": 10,
+        "Liveliness": 20,
+        "Forgivingness": 15,
+        "Gentleness": 40,
+        "Flexibility": 25,
+        "Patience": 85,
+        "Organization": 75,
+        "Diligence": 80,
+        "Perfectionism": 80,
+        "Prudence": 92,
+        "Inquisitiveness": 75,
+        "Unconventionality": 60,
+        "Altruism": 45
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Dawnguard.esm|0x002B6C",
+          "strength": 85,
+          "visibility": "close"
+        },
+        {
+          "kind": "grudge",
+          "target": "Dawnguard.esm|0x003BA7",
+          "strength": 80,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Dragonborn.esm|0x017F7D": {
+      "name": "Miraak",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 20,
+        "GreedAvoidance": 10,
+        "Modesty": 5,
+        "Fearfulness": 10,
+        "Anxiety": 30,
+        "Dependence": 10,
+        "Sentimentality": 25,
+        "SocialSelfEsteem": 95,
+        "SocialBoldness": 85,
+        "Sociability": 20,
+        "Liveliness": 30,
+        "Forgivingness": 10,
+        "Gentleness": 15,
+        "Flexibility": 20,
+        "Patience": 80,
+        "Organization": 70,
+        "Diligence": 80,
+        "Perfectionism": 70,
+        "Prudence": 70,
+        "Inquisitiveness": 75,
+        "Unconventionality": 70,
+        "Altruism": 8
+      }
+    },
+    "Dragonborn.esm|0x01773A": {
+      "name": "Neloth",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 40,
+        "GreedAvoidance": 40,
+        "Modesty": 5,
+        "Fearfulness": 25,
+        "Anxiety": 25,
+        "Dependence": 10,
+        "Sentimentality": 8,
+        "SocialSelfEsteem": 92,
+        "SocialBoldness": 80,
+        "Sociability": 15,
+        "Liveliness": 45,
+        "Forgivingness": 40,
+        "Gentleness": 15,
+        "Flexibility": 40,
+        "Patience": 10,
+        "Organization": 40,
+        "Diligence": 75,
+        "Perfectionism": 60,
+        "Prudence": 20,
+        "AestheticAppreciation": 50,
+        "Inquisitiveness": 95,
+        "Creativity": 85,
+        "Unconventionality": 90,
+        "Altruism": 10
+      }
+    },
+    "Dragonborn.esm|0x017935": {
+      "name": "Storn Crag-Strider",
+      "facets": {
+        "Sincerity": 80,
+        "Fairness": 80,
+        "GreedAvoidance": 80,
+        "Modesty": 70,
+        "Fearfulness": 25,
+        "Anxiety": 40,
+        "Dependence": 35,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 55,
+        "Sociability": 40,
+        "Liveliness": 35,
+        "Forgivingness": 60,
+        "Gentleness": 65,
+        "Flexibility": 50,
+        "Patience": 80,
+        "Organization": 60,
+        "Diligence": 75,
+        "Prudence": 80,
+        "AestheticAppreciation": 70,
+        "Unconventionality": 30,
+        "Altruism": 92
+      }
+    },
+    "Skyrim.esm|0x0133A7": {
+      "name": "Madanach",
+      "facets": {
+        "Sincerity": 30,
+        "Fairness": 25,
+        "GreedAvoidance": 40,
+        "Modesty": 35,
+        "Fearfulness": 10,
+        "Anxiety": 30,
+        "Dependence": 25,
+        "Sentimentality": 55,
+        "SocialSelfEsteem": 85,
+        "SocialBoldness": 85,
+        "Sociability": 60,
+        "Liveliness": 40,
+        "Forgivingness": 5,
+        "Gentleness": 15,
+        "Flexibility": 50,
+        "Patience": 95,
+        "Organization": 80,
+        "Diligence": 80,
+        "Prudence": 90,
+        "Unconventionality": 80,
+        "Altruism": 30
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x0133BA",
+          "strength": 90,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x013394": {
+      "name": "Eltrys",
+      "facets": {
+        "Sincerity": 70,
+        "Fairness": 75,
+        "Fearfulness": 75,
+        "Anxiety": 85,
+        "Dependence": 55,
+        "Sentimentality": 65,
+        "SocialSelfEsteem": 40,
+        "SocialBoldness": 55,
+        "Sociability": 30,
+        "Liveliness": 30,
+        "Forgivingness": 30,
+        "Patience": 60,
+        "Diligence": 75,
+        "Prudence": 75,
+        "Inquisitiveness": 85,
+        "Altruism": 65
+      },
+      "sexuality": {
+        "attraction": {
+          "men": 0,
+          "women": 80
+        },
+        "style": "monogamous"
+      },
+      "id": [
+        {
+          "kind": "bond",
+          "target": "Skyrim.esm|0x0133B4",
+          "strength": 80,
+          "visibility": "close"
+        }
+      ]
+    },
+    "Skyrim.esm|0x0133BA": {
+      "name": "Thonar Silver-Blood",
+      "facets": {
+        "Sincerity": 10,
+        "Fairness": 8,
+        "GreedAvoidance": 10,
+        "Modesty": 20,
+        "Fearfulness": 40,
+        "Anxiety": 75,
+        "Dependence": 30,
+        "Sentimentality": 45,
+        "SocialSelfEsteem": 80,
+        "SocialBoldness": 70,
+        "Sociability": 30,
+        "Liveliness": 30,
+        "Forgivingness": 10,
+        "Gentleness": 10,
+        "Flexibility": 20,
+        "Patience": 20,
+        "Organization": 80,
+        "Diligence": 75,
+        "Prudence": 70,
+        "Unconventionality": 15,
+        "Altruism": 8
+      }
+    },
+    "Skyrim.esm|0x01406B": {
+      "name": "Muiri",
+      "facets": {
+        "Sincerity": 40,
+        "Fairness": 30,
+        "GreedAvoidance": 55,
+        "Modesty": 70,
+        "Fearfulness": 55,
+        "Anxiety": 70,
+        "Dependence": 75,
+        "Sentimentality": 75,
+        "SocialSelfEsteem": 15,
+        "SocialBoldness": 25,
+        "Sociability": 35,
+        "Liveliness": 30,
+        "Forgivingness": 5,
+        "Gentleness": 35,
+        "Flexibility": 45,
+        "Patience": 60,
+        "Diligence": 65,
+        "Perfectionism": 60,
+        "Unconventionality": 60,
+        "Altruism": 40
+      },
+      "id": [
+        {
+          "kind": "grudge",
+          "target": "Skyrim.esm|0x01B074",
+          "strength": 85,
+          "visibility": "private"
+        }
+      ]
+    },
+    "Skyrim.esm|0x01414A": {
+      "name": "Calixto Corrium",
+      "facets": {
+        "Sincerity": 8,
+        "Fairness": 8,
+        "GreedAvoidance": 40,
+        "Modesty": 45,
+        "Fearfulness": 35,
+        "Anxiety": 50,
+        "Dependence": 75,
+        "Sentimentality": 92,
+        "SocialSelfEsteem": 65,
+        "SocialBoldness": 60,
+        "Sociability": 70,
+        "Liveliness": 60,
+        "Forgivingness": 40,
+        "Gentleness": 15,
+        "Flexibility": 50,
+        "Patience": 85,
+        "Organization": 85,
+        "Diligence": 80,
+        "Perfectionism": 80,
+        "Prudence": 70,
+        "AestheticAppreciation": 85,
+        "Inquisitiveness": 85,
+        "Creativity": 70,
+        "Unconventionality": 95,
+        "Altruism": 3
+      },
+      "id": [
+        {
+          "kind": "grief",
+          "strength": 90,
+          "visibility": "private"
+        }
+      ]
+    }
+  }
+}

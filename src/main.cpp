@@ -5,10 +5,16 @@
 #include "Casting.h"
 #include "Config.h"
 #include "Hooks.h"
+#include "OStimScene.h"
 #include "Papyrus.h"
 #include "PluginAPI.h"
 #include "Settings.h"
 #include "UI.h"
+#include "Psyche/Definitions.h"
+#include "Psyche/Engine.h"
+#include "Psyche/Personality.h"
+#include "Psyche/Runtime.h"
+#include "Psyche/World.h"
 
 using namespace SKSE;
 using namespace SKSE::log;
@@ -40,12 +46,27 @@ namespace {
     // --- SKSE co-save callbacks (forward to the AddictionManager) ---
     void SaveCallback(SKSE::SerializationInterface* a_intfc) {
         Animus::AddictionManager::GetSingleton()->Save(a_intfc);
+        Animus::Psyche::Engine::GetSingleton()->Save(a_intfc);
+        Animus::Psyche::WorldLog::GetSingleton()->Save(a_intfc);
+        Animus::Psyche::Runtime::Save(a_intfc);
     }
     void LoadCallback(SKSE::SerializationInterface* a_intfc) {
-        Animus::AddictionManager::GetSingleton()->Load(a_intfc);
+        auto* af = Animus::AddictionManager::GetSingleton();
+        af->BeginLoad();
+        std::uint32_t type = 0, version = 0, length = 0;
+        while (a_intfc->GetNextRecordInfo(type, version, length)) {
+            if (af->LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::Psyche::Engine::GetSingleton()->LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::Psyche::WorldLog::GetSingleton()->LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::Psyche::Runtime::LoadRecord(a_intfc, type, version)) continue;
+            logger::warn("Animus: unexpected record {:08X}, skipping.", type);
+        }
     }
     void RevertCallback(SKSE::SerializationInterface* a_intfc) {
         Animus::AddictionManager::GetSingleton()->Revert();
+        Animus::Psyche::Engine::GetSingleton()->Revert();
+        Animus::Psyche::WorldLog::GetSingleton()->Revert();
+        Animus::Psyche::Runtime::Revert();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_msg) {
@@ -53,9 +74,11 @@ namespace {
             case SKSE::MessagingInterface::kPostLoad:
                 // Pure engine-code vtable hook — safe to install here.
                 Animus::Hooks::Install();
+                Animus::OStimScene::Init();
                 // Push the C++ integration interface to any listener (order-independent: consumers
                 // register their "Animus"-filtered listener in their own SKSEPlugin_Load).
                 Animus::PluginAPI::BroadcastInterface();
+                Animus::Psyche::Runtime::OnPostLoad();
                 break;
             case SKSE::MessagingInterface::kPostLoadGame:
             case SKSE::MessagingInterface::kNewGame:
@@ -66,7 +89,10 @@ namespace {
                 Animus::Config::Load();          // parse JSON, register categories, stamp ENIT
                 Animus::BlackoutManager::GetSingleton()->Init();  // fade imods + scenario registry
                 Animus::UI::Register();           // SKSE Menu Framework page (no-op if absent)
-                Animus::CastingSpike::Install();  // recon: log player casts + school
+                Animus::CastingSpike::Install();  // consumption sink (player + NPCs)
+                Animus::Psyche::Definitions::GetSingleton()->Load();
+                Animus::Psyche::PersonalityStore::GetSingleton()->Load();
+                Animus::Psyche::Runtime::OnDataLoaded();
                 logger::info("kDataLoaded reached — Animus is live.");
                 break;
             default:

@@ -1,0 +1,19 @@
+[ system ]
+You rate a Skyrim character's personality on the HEXACO facets, from their profile only.
+
+Scale: 0-100, where 50 is an average Skyrim resident. One standard deviation is about 20 points. Only a
+defining trait goes below 10 or above 90.
+
+Rules:
+- Evidence or neutral: give a value away from 50 only when the profile shows it. With no evidence, give 50.
+- Judge behaviour and attitudes, not job titles.
+- Reply with one JSON object and nothing else, with exactly these keys:
+{% for f in facetNames %}  "{{ f }}"{% if not loop.is_last %},{% endif %}
+{% endfor %}
+[ end system ]
+
+[ user ]
+{{ render_character_profile("full", actorUUID) }}
+
+Rate this character's facets as JSON.
+[ end user ]

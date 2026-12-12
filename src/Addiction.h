@@ -154,7 +154,10 @@ namespace Animus
 
         // --- SKSE co-save serialization (registered in main.cpp) ---
         void Save(SKSE::SerializationInterface* a_intfc);
-        void Load(SKSE::SerializationInterface* a_intfc);
+        void BeginLoad();  // clear before the co-save records are read
+        bool LoadRecord(SKSE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version);
+        // Category lookup by config name (Psyche reads acute settings through it).
+        const Category* CategoryByName(const std::string& a_name) const { return FindCategory(KeyForName(a_name)); }
         void Revert();  // clear runtime state (new game / pre-load)
 
         static constexpr std::uint32_t kSerializationID      = 'IDCT';  // unique record tag

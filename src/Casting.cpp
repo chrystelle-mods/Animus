@@ -1,6 +1,7 @@
 #include "Casting.h"
 
 #include "Addiction.h"
+#include "Psyche/Runtime.h"
 
 namespace
 {
@@ -22,12 +23,23 @@ namespace
         RE::BSEventNotifyControl ProcessEvent(const RE::TESSpellCastEvent*                 a_event,
                                               RE::BSTEventSource<RE::TESSpellCastEvent>* /*a_source*/) override
         {
-            if (!a_event || !a_event->object || !a_event->object->IsPlayerRef()) {
+            if (!a_event || !a_event->object) {
+                return RE::BSEventNotifyControl::kContinue;
+            }
+            auto* caster = a_event->object->As<RE::Actor>();
+            if (!caster) {
+                return RE::BSEventNotifyControl::kContinue;
+            }
+            if (!caster->IsPlayerRef()) {
+                if (auto* alch = RE::TESForm::LookupByID<RE::AlchemyItem>(a_event->spell)) {
+                    Animus::Psyche::Runtime::OnConsume(caster, alch);
+                }
                 return RE::BSEventNotifyControl::kContinue;
             }
 
             // Consumption: a potion/food carrying an ENIT addictionItem → relay the use (potency = chance).
             if (auto* alch = RE::TESForm::LookupByID<RE::AlchemyItem>(a_event->spell)) {
+                Animus::Psyche::Runtime::OnConsume(caster, alch);
                 if (auto* addict = alch->data.addictionItem) {
                     const float chance = alch->data.addictionChance;
                     Animus::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance);

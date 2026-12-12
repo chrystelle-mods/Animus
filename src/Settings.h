@@ -14,4 +14,28 @@ namespace Animus::Settings
     // Chance (%) per consumption, once a category is over its blackout threshold, that the player blacks out.
     int  BlackoutChance();
     int* BlackoutChancePtr();
+
+    // World, player and SkyrimNet settings (DESIGN §5). Fields are bound directly by the menu page.
+    struct PsycheSettings
+    {
+        // World
+        int   sameSexPercent      = 5;     // % of NPCs attracted only to their own sex
+        int   bisexualPercent     = 10;    // % attracted to both
+        float worldLibido         = 0.0f;  // −50…+50, added to every NPC's libido when read
+        int   faithfulness        = 1;     // 0 Low, 1 Normal, 2 High
+        bool  useBodyGender       = true;  // Use SoS / TNG gender
+        bool  worldEvents         = true;
+        int   worldEventStrength  = 1;     // 0 Low, 1 Normal, 2 High
+        // Player
+        bool  romance             = true;
+        bool  approachMen         = true;
+        bool  approachWomen       = true;
+        bool  spousesInterested   = true;
+        bool  reactToPlayerState  = true;
+        bool  cravingMessages     = true;
+        // SkyrimNet
+        bool  snPulls             = true;
+        int   snNudges            = 2;     // 0 Off, 1 Rare, 2 Normal, 3 Often
+    };
+    PsycheSettings& Psyche();
 }

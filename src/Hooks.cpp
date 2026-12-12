@@ -1,6 +1,7 @@
 #include "Hooks.h"
 
 #include "Addiction.h"
+#include "Psyche/Runtime.h"
 
 namespace
 {
@@ -15,6 +16,7 @@ namespace
             static REL::Relocation<std::uintptr_t> deltaTimeAddr{ REL::VariantID(523660, 410199, 0x30C3A08) };
             const float delta = *reinterpret_cast<float*>(deltaTimeAddr.address());
             Animus::AddictionManager::GetSingleton()->Tick(delta);
+            Animus::Psyche::Runtime::Tick(delta);
             func();
         }
         static inline REL::Relocation<decltype(thunk)> func;

@@ -20,6 +20,8 @@ Scriptname Animus Hidden
 ;                                                             ; a scenario is driven by its own quest being
 ;                                                             ; started (a start-up-stage fragment), so it
 ;                                                             ; needs no event and no name.
+;                                                             ; Cancel anything you have in progress here: the
+;                                                             ; outcome starts about a second later.
 
 ; --- query ---
 float    function GetLevel(string asCategory) global native            ; 0-100, applies lazy decay
@@ -41,6 +43,14 @@ function AddLevel(string asCategory, float afAmount) global native         ; raw
 function SkipHours(float afHours) global native                             ; advance the game clock (main thread, via GameHour)
 function Cure(string asCategory) global native                            ; level->0, effects off, fires Animus_OnCured
 function CureAll() global native                                          ; cure EVERY category + strip all Animus spells/effects from the player (cleanup)
+; --- blackout ---
+bool function IsBlackoutActive() global native                            ; from the moment it fires until the fade / scenario quest ends
+; Hold blackouts back while your event runs. False = one is already under way, so cancel your event.
+; Expires after afSeconds of unpaused real time (0 = 60, max 300); call again to renew. Cleared on load.
+; Only the player can black out; a block on an NPC always returns true.
+bool function BlockBlackout(Actor akActor, string asModName, float afSeconds = 60.0) global native
+function ReleaseBlackout(Actor akActor, string asModName) global native
+
 function ResetWithdrawalTimer(string asCategory) global native            ; "Cure Hangover": clear the withdrawal clock (level unchanged)
 
 ; --- ongoing rate modifiers (blunt, script-owned — think Actor.ModActorValue: you apply it, you remove it).
@@ -52,3 +62,69 @@ function ResetWithdrawalTimer(string asCategory) global native            ; "Cur
 function AddModifier(string asCategory, string asKind, float afPercent) global native  ; add to the running offset; pass negative to undo
 function ClearModifier(string asCategory, string asKind) global native                 ; hard-reset that offset to 0
 float function GetModifier(string asCategory, string asKind) global native             ; current effective aggregate (keyword + script)
+
+; ==========================================================================================================
+; NPC model (personality, mood, acute state, Id, vectors). Every actor-keyed value is 0-100: 50 = average
+; (facets, factors, vectors) or neutral (mood). Names are case-insensitive: "SocialBoldness", "drink", "grief".
+; Mod events (sender = the actor): Animus_OnVectorCrossed (vector, value), Animus_OnIdTriggered (kind),
+; Animus_OnIdCreated (kind), Animus_OnStress (amount), Animus_OnUse (substance), Animus_OnAcuteStart (substance).
+; ==========================================================================================================
+
+; --- read ---
+float function GetFacet(Actor akActor, string asFacet, bool abBaseline = false) global native
+float function GetFactor(Actor akActor, string asFactor, bool abBaseline = false) global native   ; "H","E","X","A","C","O"
+float function GetMood(Actor akActor, string asDimension) global native                           ; "pleasure","activation","dominance"
+float function GetVector(Actor akActor, string asVector, Actor akTarget = None, bool abBaseline = false) global native
+float function GetSexualityTrait(Actor akActor, string asTrait) global native                     ; "libido","men","women","monogamous",...
+float function GetAttraction(Actor akActor, Actor akTarget) global native
+float function GetInterest(Actor akActor, Actor akTarget) global native
+float function GetSubstanceLevel(Actor akActor, string asSubstance) global native
+bool  function IsActorIntoxicated(Actor akActor) global native
+float function GetStress(Actor akActor) global native
+bool  function IsTriggered(Actor akActor) global native
+bool  function HasIdEntry(Actor akActor, string asKind, Form akTarget = None) global native
+int   function GetIdEntryCount(Actor akActor) global native
+string function GetIdKind(Actor akActor, int aiIndex) global native
+Form  function GetIdTarget(Actor akActor, int aiIndex) global native
+float function GetIdStrength(Actor akActor, int aiIndex) global native
+
+; --- write ---
+function NotifyActorUse(Actor akActor, string asSubstance, float afAmount) global native
+; asType: attack, insult, gift, help, trade, theft, rescue, betrayal, scene, victim, pregnancy
+function ReportEvent(string asType, Actor akSubject, Actor akCause = None, Form akLocation = None, float afStrength = 1.0) global native
+function AddIdEntry(Actor akActor, string asKind, Form akTarget, float afStrength, string asVisibility = "private") global native
+function AddAddictionEntry(Actor akActor, string asSubstance, float afStrength, string asVisibility = "private") global native
+function NudgeMood(Actor akActor, float afPleasure, float afActivation, float afDominance) global native   ; -100..100 shifts
+function AddStress(Actor akActor, float afAmount, Form akCue = None) global native                      ; 0-100; Animus decides if it becomes trauma
+function TriggerCue(Actor akActor, Form akCue) global native
+function WatchVector(string asVector, float afThreshold) global native
+
+; --- arousal ---
+float function GetArousal(Actor akActor) global native
+function AddArousal(Actor akActor, float afAmount) global native
+function SetArousal(Actor akActor, float afValue) global native
+function RegisterClimax(Actor akActor) global native
+function SetArousalLocked(Actor akActor, bool abLocked) global native
+bool  function IsArousalLocked(Actor akActor) global native
+function SetArousalGain(Actor akActor, float afGain) global native
+float function GetArousalGain(Actor akActor) global native
+function SetLibido(Actor akActor, float afLibido) global native
+float function GetLibido(Actor akActor) global native
+function SetExhibitionist(Actor akActor, bool abOn) global native
+bool  function IsExhibitionist(Actor akActor) global native
+function SetGenderPreference(Actor akActor, int aiPreference) global native   ; -1 none, 0 men, 1 women, 2 both
+int   function GetGenderPreference(Actor akActor) global native
+float function GetHoursSinceClimax(Actor akActor) global native
+function SetArousalBlocked(Actor akActor, bool abBlocked) global native
+bool  function IsArousalBlocked(Actor akActor) global native
+; Named, timed arousal contributions, 0-100 units. aiFunc: 0 none, 1 decay, 2 linear, 3 sine, 4 delayed step;
+; afParam in game days. Same semantics as SLO Aroused NG's dynamic effects.
+function SetArousalEffect(Actor akActor, string asId, float afValue, int aiFunc, float afParam, float afLimit) global native
+function ModArousalEffect(Actor akActor, string asId, float afModifier, float afLimit) global native
+function ClearArousalEffect(Actor akActor, string asId) global native
+float function GetArousalEffect(Actor akActor, string asId) global native
+; Sex scenes, reported by the AnimusScenes quest. aiKind: 0 start or stage change, 1 climax (akActors are
+; the actors who climaxed), 2 end. akVictims may hold None entries.
+function ReportScene(string asSource, int aiThread, int aiKind, Actor[] akActors, Actor[] akVictims) global native
+bool  function IsInScene(Actor akActor) global native
+bool  function IsSceneVictim(Actor akActor) global native

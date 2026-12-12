@@ -1,6 +1,7 @@
 #include "Blackout.h"
 
 #include "Addiction.h"  // AddictionManager (category-name lookup) + kSerializationVersion
+#include "OStimScene.h"
 
 #include <nlohmann/json.hpp>
 
@@ -31,6 +32,9 @@ namespace
     // "teleport before the screen is black" was the whole reason the blackout felt instant.
     constexpr float kFadeOutHoldSeconds    = 3.5f;   // fade-to-black before the default's time-skip
     constexpr float kFadeInSeconds         = 1.5f;   // Animus's own fade-in window before Idle (default path)
+    constexpr float kHandoffSeconds        = 1.0f;   // Animus_OnBlackout -> outcome, so other mods can clean up
+    constexpr float kMaxBlockSeconds       = 300.0f;
+    constexpr float kDefaultBlockSeconds   = 60.0f;
     constexpr float kDefaultSkipHours      = 6.0f;   // "you were out for ~6 hours"
 
     std::string ToLower(std::string a_s)
@@ -409,8 +413,65 @@ namespace Animus
 
     void BlackoutManager::OnBlackout(std::uint32_t a_category)
     {
+        _begunCategory = a_category;
+        _handoffTimer  = kHandoffSeconds;
+    }
+
+    bool BlackoutManager::OutcomeRunning() const
+    {
+        if (_phase != FadePhase::kIdle) {
+            return true;
+        }
+        for (const auto& o : _outcomes) {
+            if (auto* quest = o.quest ? RE::TESForm::LookupByID<RE::TESQuest>(o.quest) : nullptr;
+                quest && !quest->IsStopped()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool BlackoutManager::IsActive() const
+    {
+        std::scoped_lock lk(_blockLock);
+        return _begun || OutcomeRunning();
+    }
+
+    bool BlackoutManager::Block(const std::string& a_owner, float a_seconds)
+    {
+        if (a_owner.empty()) {
+            return false;
+        }
+        std::scoped_lock lk(_blockLock);
+        if (_begun || OutcomeRunning()) {
+            return false;
+        }
+        _blocks[ToLower(a_owner)] = a_seconds > 0.0f ? std::min(a_seconds, kMaxBlockSeconds) : kDefaultBlockSeconds;
+        return true;
+    }
+
+    void BlackoutManager::Release(const std::string& a_owner)
+    {
+        std::scoped_lock lk(_blockLock);
+        _blocks.erase(ToLower(a_owner));
+    }
+
+    bool BlackoutManager::TryBegin()
+    {
+        std::scoped_lock lk(_blockLock);
+        if (_begun || !_blocks.empty() || OutcomeRunning()) {
+            return false;
+        }
+        _begun        = true;
+        _handoffTimer = kHandoffSeconds;
+        return true;
+    }
+
+    void BlackoutManager::StartOutcome()
+    {
+        const std::uint32_t a_category = _begunCategory;
         if (const BlackoutOutcome* chosen = Select(a_category)) {
-            // SCENARIO: hand off IMMEDIATELY at the moment of the blackout. Animus just Start()s the quest; its
+            // SCENARIO: Animus just Start()s the quest; its
             // start-up-stage fragment owns the entire visual (its own fade-to-black, teleport, and wake-up).
             // No Animus fade, no reveal contract — maximum flexibility for the scenario author.
             auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(chosen->quest);
@@ -482,14 +543,12 @@ namespace Animus
             return false;
         }
         // A previous blackout is still playing out: the default fade, or any scenario quest still running.
-        if (_phase != FadePhase::kIdle) {
+        if (OutcomeRunning()) {
             return false;
         }
-        for (const auto& o : _outcomes) {
-            if (auto* quest = o.quest ? RE::TESForm::LookupByID<RE::TESQuest>(o.quest) : nullptr;
-                quest && !quest->IsStopped()) {
-                return false;
-            }
+        // an OStim scene (or a SexLab one presented as OStim by Framework Unifier)
+        if (OStimScene::PlayerInScene()) {
+            return false;
         }
         // (4) movement controls disabled → a scripted scene/animation owns the player (OStim, SexLab, vanilla
         // sequences, carriage rides, etc.). The broadest guard.
@@ -519,6 +578,28 @@ namespace Animus
 
     void BlackoutManager::Update(float a_deltaSeconds)
     {
+        auto* ui = RE::UI::GetSingleton();
+        if (!ui || !ui->GameIsPaused()) {
+            std::scoped_lock lk(_blockLock);
+            std::erase_if(_blocks, [a_deltaSeconds](auto& b) {
+                b.second -= a_deltaSeconds;
+                if (b.second > 0.0f) {
+                    return false;
+                }
+                logger::info("Blackout: block held by '{}' expired.", b.first);
+                return true;
+            });
+            if (_begun) {
+                _handoffTimer -= a_deltaSeconds;
+            }
+        }
+        // Wait out the delay, then for a safe moment again: a scene or conversation may have started meanwhile.
+        if (_begun && _handoffTimer <= 0.0f && IsSafeToBlackout()) {
+            StartOutcome();
+            std::scoped_lock lk(_blockLock);
+            _begun = false;
+        }
+
         if (_phase == FadePhase::kIdle) {
             return;
         }
@@ -551,6 +632,10 @@ namespace Animus
         _phase       = FadePhase::kIdle;
         _phaseTimer  = 0.0f;
         _pendingSkip = 0.0f;
+        std::scoped_lock lk(_blockLock);
+        _blocks.clear();
+        _begun        = false;
+        _handoffTimer = 0.0f;
     }
 
     // --- Menu surface ---------------------------------------------------------------------------------

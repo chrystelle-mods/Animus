@@ -6,6 +6,7 @@
 #include "Addiction.h"  // AddictionManager::CureAll (maintenance page)
 #include "Blackout.h"
 #include "Settings.h"
+#include "Psyche/Inspector.h"
 #include "SKSEMenuFramework.h"  // vendored: extern/SKSEMenuFramework (header-only, soft-links the DLL)
 
 // This framework fork renames the ImGui namespace to ImGuiMCP (so it can't clash with other ImGui-using
@@ -129,5 +130,6 @@ void Animus::UI::Register()
     SKSEMenuFramework::AddSectionItem("Settings", RenderSettings);
     SKSEMenuFramework::AddSectionItem("Blackout Scenarios", RenderBlackoutScenarios);
     SKSEMenuFramework::AddSectionItem("Maintenance", RenderMaintenance);
+    Animus::Psyche::Inspector::Register();
     logger::info("UI: registered the Animus menu pages (SKSE Menu Framework).");
 }

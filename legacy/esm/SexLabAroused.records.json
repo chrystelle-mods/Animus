@@ -1,0 +1,2815 @@
+[
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Exposure",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Exposure"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Arousal",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Arousal"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Arousal_Blocked",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Arousal_Blocked"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Exhibitionist",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Exhibitionist"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_ExposureRate",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_ExposureRate"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Arousal_Locked",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Arousal_Locked"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_Naked",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_Naked"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_GenderPreference",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_GenderPreference"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "sla_TimeRate",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "sla_TimeRate"
+   },
+   {
+    "field_path": "Flags",
+    "value": "HiddenFromPC"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DominantFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DominantFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SubmissiveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SubmissiveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CageLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CageLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageMasterFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageMasterFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ScumFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ScumFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ReluctantFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ReluctantFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveMasterFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveMasterFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_TopSlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_TopSlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WillBrokenFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WillBrokenFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SkoomaAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SkoomaAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_LactacidAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_LactacidAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RubberLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RubberLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_LeatherLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_LeatherLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ChainsLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ChainsLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PonyLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PonyLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CreatureSexLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CreatureSexLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MonsterSexLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MonsterSexLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_VampireLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_VampireLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WerewolfLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WerewolfLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FalmerLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FalmerLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkMaidFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkMaidFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AttractedToMalesFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AttractedToMalesFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AttractedToFemalesFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AttractedToFemalesFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AttractedToFutasFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AttractedToFutasFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SadistFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SadistFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainHatedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainHatedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainDislikedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainDislikedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainIndifferentFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainIndifferentFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainLikedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainLikedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PainFearfulFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PainFearfulFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WeaponLicensedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WeaponLicensedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WeaponBannedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WeaponBannedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MagicLicensedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MagicLicensedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MagicBannedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MagicBannedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ClothesLicensedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ClothesLicensedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ClothesBannedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ClothesBannedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ArmorLicensedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ArmorLicensedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ArmorBannedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ArmorBannedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageHatedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageHatedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageDislikedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageDislikedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageIndifferentFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageIndifferentFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageLikedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageLikedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageFearfulFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageFearfulFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CagedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CagedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_InFurnitureFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_InFurnitureFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_VisiblyBoundFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_VisiblyBoundFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_VisiblyChasteFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_VisiblyChasteFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_GaggedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_GaggedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_VisiblyFrustratedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_VisiblyFrustratedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_StarvingFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_StarvingFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ThirstyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ThirstyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BeatenFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BeatenFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SkoomaWithdrawalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SkoomaWithdrawalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_LactacidWithdrawalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_LactacidWithdrawalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkWithdrawalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkWithdrawalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkSlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkSlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MilkBoundFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MilkBoundFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsMultiFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsMultiFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SkoomaRavagedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SkoomaRavagedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SkoomaFadedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SkoomaFadedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsNiceFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsNiceFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsAmazingFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsAmazingFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsBigFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsBigFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsFullFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsFullFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsEnormousFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsEnormousFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DraugrLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DraugrLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SprigganLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SprigganLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_TrollLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_TrollLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BoobsTinyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BoobsTinyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AssTinyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AssTinyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AssNiceFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AssNiceFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AssAmazingFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AssAmazingFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AssBigFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AssBigFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FaceUglyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FaceUglyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FacePlainFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FacePlainFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FaceAverageFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FaceAverageFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FacePrettyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FacePrettyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FaceBeautifulFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FaceBeautifulFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FaceScarredFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FaceScarredFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WeightSkinnyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WeightSkinnyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WeightFatFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WeightFatFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WeightMuscularFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WeightMuscularFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SizeSmallFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SizeSmallFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SizeBigFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SizeBigFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CockSmallFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CockSmallFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CockAverageFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CockAverageFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CockBigFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CockBigFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CockHugeFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CockHugeFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_HelplessFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_HelplessFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DangerousFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DangerousFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicWhoreFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicWhoreFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicRapedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicRapedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicCapaciousFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicCapaciousFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicSlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicSlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_LegalSlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_LegalSlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WenchFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WenchFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousWhoreFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousWhoreFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CumCoveredFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CumCoveredFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_UpperClassFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_UpperClassFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_LowerClassFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_LowerClassFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RoyalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RoyalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_ForeignFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_ForeignFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicAdventurerFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicAdventurerFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousAdventurerFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousAdventurerFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_HeroFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_HeroFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MaidFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MaidFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RapistFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RapistFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicNudismFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicNudismFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NudismLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NudismLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveTrainedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveTrainedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicAnalSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicAnalSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicCreatureSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicCreatureSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicDaedricSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicDaedricSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicPainSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicPainSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SleazyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SleazyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_HonorableFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_HonorableFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AggressiveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AggressiveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicCriminalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicCriminalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotorousCriminalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotorousCriminalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_HedonistFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_HedonistFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_GamblerFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_GamblerFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NonRapistFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NonRapistFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AssLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AssLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BreastLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BreastLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FootSexLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FootSexLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CumFilledFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CumFilledFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AnalSexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AnalSexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RapeSexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RapeSexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NudismAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NudismAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BondageSexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BondageSexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_HumiliationAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_HumiliationAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_CrimeAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_CrimeAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_WillfulFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_WillfulFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BrawlAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BrawlAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_TentacleSexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_TentacleSexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MurderAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MurderAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousCriminalFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousCriminalFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousHeroFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousHeroFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicMonsterSlutFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicMonsterSlutFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PublicHeroFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PublicHeroFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveTrustedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveTrustedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveUntrustedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveUntrustedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveEscapedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveEscapedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveryAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveryAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RubberSexAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RubberSexAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RubberAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RubberAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_VoyeurFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_VoyeurFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BrandedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BrandedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_TattooedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_TattooedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_NotoriousSlaveFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_NotoriousSlaveFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_AlcoholAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_AlcoholAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_InfestedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_InfestedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FilthyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FilthyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_StupidFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_StupidFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DollAddictFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DollAddictFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DollLoverFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DollLoverFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_DaedricTaintedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_DaedricTaintedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SuspectedBanditFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SuspectedBanditFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_OutsiderFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_OutsiderFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_RevoltingFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_RevoltingFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SmellyFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SmellyFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_PregnantFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_PregnantFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_BreederFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_BreederFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MotherFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MotherFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SuspectedCheatFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SuspectedCheatFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_InDebtFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_InDebtFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_MagicTaintedFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_MagicTaintedFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_FragrantFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_FragrantFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Faction",
+  "editorid": "SLAX_SlaveDangerousFaction",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLAX_SlaveDangerousFaction"
+   }
+  ]
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "EroticArmor"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorPretty"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorHalfNakedBikini"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorHalfNaked"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_Brabikini"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ThongT"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorSpendex"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "BeautifulSlave"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "UglySlave"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "BanditSlave"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "FalmerSlave"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "FlirtingKey"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PantiesNormal"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ThongLowleg"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ThongCString"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_KillerHeels"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorIllegal"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PantsNormal"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_MicroHotpants"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ThongGstring"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingVulva"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingBelly"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingNipple"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingLips"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingNose"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_Earrings"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorHarness"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorTransparent"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorCapeFull"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorCapeMini"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ImpossibleClothes"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorLewdLeotard"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PelvicCurtain"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ShowgirlSkirt"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_AnalPlug"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_AnalPlugTail"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_AnalPlugBeads"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_VaginalBeads"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_VaginalDildo"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PastiesCrotch"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PastiesNipple"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_PiercingClit"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorCurtain"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_FullSkirt"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_MiniSkirt"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_MicroSkirt"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_BootsHeels"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorFemaleOnly"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_HasLeggings"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorPartTop"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorPartBottom"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_HasSleeves"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_HasStockings"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorRubber"
+ },
+ {
+  "record_type": "Keyword",
+  "editorid": "SLA_ArmorBondage"
+ },
+ {
+  "record_type": "GlobalFloat",
+  "editorid": "sla_NextMaintenance",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalShort",
+  "editorid": "sla_AnimationThreshhold",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "50"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalShort",
+  "editorid": "sla_AnimateMales",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalShort",
+  "editorid": "sla_AnimateFemales",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "GlobalShort",
+  "editorid": "sla_UseLineOfSight",
+  "ops": [
+   {
+    "field_path": "Data",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "record_type": "FormList",
+  "editorid": "sla_ArousedVoiceTypeList",
+  "ops": [
+   {
+    "field_path": "Items",
+    "op": "ReplaceAll",
+    "values": [
+     "013AE0:Skyrim.esm",
+     "013ADC:Skyrim.esm",
+     "013AD1:Skyrim.esm",
+     "013AD4:Skyrim.esm"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "FormList",
+  "editorid": "sla_UnArousedVoiceTypeList",
+  "ops": [
+   {
+    "field_path": "Items",
+    "op": "ReplaceAll",
+    "values": [
+     "013AE2:Skyrim.esm",
+     "013AE1:Skyrim.esm",
+     "013AD7:Skyrim.esm",
+     "013AD6:Skyrim.esm"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "FormList",
+  "editorid": "sla_NakedArmorList",
+  "ops": []
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedIdle1",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedIdle2",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_MaleArousedIdle2",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_MaleArousedIdle1",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArouseTalkingIdle1",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedFemale1",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedFemale2",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedMale1",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedMale2",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "IdleAnimation",
+  "editorid": "sla_ArousedTease",
+  "ops": [
+   {
+    "field_path": "Filename",
+    "value": "Actors\\Character\\Behaviors\\0_Master.hkx"
+   },
+   {
+    "field_path": "Flags",
+    "value": "Parent"
+   },
+   {
+    "field_path": "RelatedIdles",
+    "op": "ReplaceAll",
+    "values": [
+     "Null",
+     "Null"
+    ]
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "sla_Config",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLA Config"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled, RunOnce"
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaConfigScr"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "sla_Main",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLA Main"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled, RunOnce"
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaMainScr"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "sla_Framework",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLA Framework"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled, RunOnce"
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaFrameworkScr"
+     },
+     "sets": [
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaArousal"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Arousal"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaMain"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Main"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaConfig"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Config"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaExposure"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Exposure"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaUtilScr"
+     },
+     "sets": [
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaArousal"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Arousal"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaMain"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Main"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaConfig"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Config"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaExposure"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Exposure"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "sla_Internal",
+  "ops": [
+   {
+    "field_path": "Name",
+    "value": "SLA Framework"
+   },
+   {
+    "field_path": "Flags",
+    "value": "StartGameEnabled, RunOnce"
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaFrameworkScr"
+     },
+     "sets": [
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaArousal"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Arousal"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaMain"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Main"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaConfig"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Config"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaExposure"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Exposure"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "field_path": "VirtualMachineAdapter.Scripts",
+    "op": "Add",
+    "compose": {
+     "type": "ScriptEntry",
+     "fields": {
+      "Name": "slaUtilScr"
+     },
+     "sets": [
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaArousal"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Arousal"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaMain"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Main"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaConfig"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Config"
+         }
+        ]
+       }
+      },
+      {
+       "path": "Properties",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptObjectProperty",
+        "fields": {
+         "Name": "slaExposure"
+        },
+        "sets": [
+         {
+          "path": "Object",
+          "value": "@sla_Exposure"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
