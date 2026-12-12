@@ -35,6 +35,7 @@ set(sources
     src/Addiction.cpp
     src/Blackout.cpp
     src/OStimScene.cpp
+    src/Face.cpp
     src/Display.cpp
     src/Config.cpp
     src/Casting.cpp
@@ -51,8 +52,10 @@ set(sources
     src/Psyche/PapyrusPsyche.cpp
     src/Psyche/Inspector.cpp
     src/Psyche/ExternalArousal.cpp
+    src/Psyche/Legacy.cpp
     src/Psyche/Scenes.cpp
     src/SkyrimNet/Bridge.cpp
+    src/SkyrimNet/Memories.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${sources}
@@ -78,7 +81,7 @@ target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
 ########################################################################################################################
 ## Deploy into an MO2 mod folder (root == Data). Override -DOUTPUT_FOLDER=... to change.
 ########################################################################################################################
-set(OUTPUT_FOLDER "C:/Steam/steamapps/common/Skyrim Special Edition/ModOrganizer Data/mods/Animus"
+set(OUTPUT_FOLDER "C:/Steam/steamapps/common/Skyrim Special Edition/ModOrganizer Data/mods/Animus - Base"
     CACHE PATH "Mod folder to deploy the built DLL/PDB into")
 
 set(DLL_FOLDER "${OUTPUT_FOLDER}/SKSE/Plugins")

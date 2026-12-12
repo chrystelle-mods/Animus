@@ -40,6 +40,27 @@
         "arousal": 1.5, "sex.libido": 0.4, "facet.Unconventionality": 0.2, "facet.Fearfulness": -0.2,
         "mood.pleasure": 0.2, "bias": -0.9
       }
+    },
+    "seekout": {
+      "target": true,
+      "inputs": {
+        "facet.Sociability": 0.2, "facet.SocialBoldness": 0.2, "target.bond": 1.2, "target.relationship": 0.5,
+        "target.interest": 0.4, "target.grudge": -0.8, "mood.pleasure": 0.1, "bias": -0.3
+      }
+    },
+    "avoid": {
+      "target": true,
+      "inputs": {
+        "facet.Fearfulness": 0.4, "facet.SocialBoldness": -0.3, "mood.dominance": -0.2, "stress": 0.2,
+        "target.trauma": 1.5, "target.grudge": 1.2, "target.relationship": -0.4, "target.bond": -0.8, "bias": -0.4
+      }
+    },
+    "help": {
+      "target": true,
+      "inputs": {
+        "facet.Altruism": 0.4, "facet.Gentleness": 0.2, "mood.pleasure": 0.2, "stress": -0.2,
+        "target.bond": 1.2, "target.relationship": 0.6, "target.grudge": -1.5, "target.trauma": -1.0
+      }
     }
   }
 }

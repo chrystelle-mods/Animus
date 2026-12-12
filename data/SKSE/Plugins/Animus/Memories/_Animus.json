@@ -1,0 +1,49 @@
+{
+  "memories": {
+    "bond.rescued": [
+      "{name} stepped in when I was losing a fight, and I'm alive because of it. I won't forget that.",
+      "I thought I was finished until {name} came to my aid. I owe {him}."
+    ],
+    "bond.rescuedagain": [
+      "{name} has saved my life more than once. I'd trust {him} with anything."
+    ],
+    "bond": [
+      "{name} means a great deal to me."
+    ],
+    "grudge.attacked": [
+      "I trusted {name}, and {he} attacked me. I haven't forgiven it.",
+      "{name} turned on me after everything. I won't let that go."
+    ],
+    "grudge.betrayed": [
+      "I trusted {name}, and {he} betrayed me. I haven't forgiven it."
+    ],
+    "grudge.killed": [
+      "{name} killed {other}. I'll never forgive {him} for it."
+    ],
+    "grudge": [
+      "I hold a grudge against {name}, and I have my reasons."
+    ],
+    "grief": [
+      "{name} is dead. I still can't believe {he}'s gone.",
+      "I lost {name}. I think of {him} every day."
+    ],
+    "trauma.neardeath": [
+      "I nearly died fighting {name}. I still feel it."
+    ],
+    "trauma.neardeath.unknown": [
+      "I came close to death, and I haven't been the same since."
+    ],
+    "trauma.victim": [
+      "{name} hurt me in a way I don't talk about. I don't feel safe near {him}."
+    ],
+    "trauma.victim.unknown": [
+      "Something was done to me that I don't talk about. I don't feel safe anymore."
+    ],
+    "trauma": [
+      "Something happened with {name} that I haven't gotten over."
+    ],
+    "trauma.unknown": [
+      "Something happened to me that I haven't gotten over."
+    ]
+  }
+}

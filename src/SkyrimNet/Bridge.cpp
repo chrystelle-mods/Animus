@@ -9,6 +9,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <mutex>
@@ -64,23 +65,83 @@ namespace Animus::SkyrimNet
             return a_level >= 0.7f ? c : a_level >= 0.4f ? b : a;
         }
 
-        std::string IntoxicationText(RE::Actor* a_actor, bool a_visible)
+        std::vector<std::string> IntoxicationPhrases(RE::Actor* a_actor)
         {
-            auto*       eng = Engine::GetSingleton();
-            std::string out;
+            auto*                    eng = Engine::GetSingleton();
+            std::vector<std::string> out;
             for (const auto& name : Definitions::GetSingleton()->SubstanceNames()) {
                 if (name == "combat" || name == "stress") continue;
                 const float lvl = eng->SubstanceLevel(a_actor, name);
                 if (lvl < 0.15f) continue;
-                std::string phrase;
-                if (name == "alcohol") phrase = Band(lvl, "a little tipsy from alcohol", "drunk on alcohol", "very drunk on alcohol");
-                else if (name == "skooma") phrase = Band(lvl, "buzzing from skooma", "high on skooma", "flying on skooma");
-                else if (name == "cannabis") phrase = Band(lvl, "mellow", "high", "very high");
-                else phrase = std::string(Band(lvl, "slightly affected by ", "under the influence of ", "heavily under the influence of ")) + name;
+                if (name == "alcohol") out.emplace_back(Band(lvl, "a little tipsy from alcohol", "drunk on alcohol", "very drunk on alcohol"));
+                else if (name == "skooma") out.emplace_back(Band(lvl, "buzzing from skooma", "high on skooma", "flying on skooma"));
+                else if (name == "cannabis") out.emplace_back(Band(lvl, "mellow", "high", "very high"));
+                else out.push_back(std::string(Band(lvl, "slightly affected by ", "under the influence of ", "heavily under the influence of ")) + name);
+            }
+            return out;
+        }
+
+        std::string IntoxicationText(RE::Actor* a_actor, bool a_visible)
+        {
+            std::string out;
+            for (const auto& phrase : IntoxicationPhrases(a_actor)) {
                 out += std::format("- {} is {}{}.\n", Name(a_actor), phrase, a_visible ? ", and it shows" : "");
             }
             return out;
         }
+
+        // How the NPC is inclined toward the player and toward one other person nearby they have feelings about.
+        std::vector<std::string> SocialPhrases(RE::Actor* a_actor)
+        {
+            auto*                   eng    = Engine::GetSingleton();
+            auto*                   player = RE::PlayerCharacter::GetSingleton();
+            std::vector<RE::Actor*> people;
+            if (player) people.push_back(player);
+            for (const auto& e : eng->IdEntries(a_actor)) {
+                auto* other = e.target ? RE::TESForm::LookupByID<RE::Actor>(e.target) : nullptr;
+                if (other && other != player && other != a_actor && other->Is3DLoaded() && !other->IsDead()) {
+                    people.push_back(other);
+                    break;
+                }
+            }
+            std::vector<std::string> out;
+            for (auto* p : people) {
+                const std::string who   = p->GetDisplayFullName();
+                const float       seek  = eng->Vector(a_actor, "seekout", p);
+                const float       avoid = eng->Vector(a_actor, "avoid", p);
+                const float       help  = eng->Vector(a_actor, "help", p);
+                if (who.empty()) continue;
+                if (avoid >= 75.0f && avoid >= seek) out.push_back(std::format("wants to keep away from {}", who));
+                else if (seek >= 75.0f) out.push_back(std::format("wants to spend time with {}", who));
+                if (help <= 25.0f) out.push_back(std::format("is unwilling to do {} any favors", who));
+                else if (help >= 85.0f) out.push_back(std::format("would go out of {} way to help {}", a_actor->GetActorBase() && a_actor->GetActorBase()->IsFemale() ? "her" : "his", who));
+            }
+            return out;
+        }
+
+        // "" for a vector without wording of its own.
+        std::string UrgePhrase(const std::string& a_vector)
+        {
+            if (a_vector == "drink") return "a drink";
+            if (a_vector == "gamble") return "a wager";
+            if (a_vector == "aggression") return "a fight";
+            if (a_vector == "flee") return "to get away";
+            if (a_vector == "approach") return "to flirt with someone";
+            if (a_vector == "arousal") return "intimacy";
+            return {};
+        }
+
+        std::string Join(const std::vector<std::string>& a_parts, std::string_view a_separator)
+        {
+            std::string out;
+            for (const auto& p : a_parts) {
+                if (!out.empty()) out += a_separator;
+                out += p;
+            }
+            return out;
+        }
+
+        std::unordered_map<RE::FormID, std::string> g_busy;  // NPCs Animus marked busy, main thread only
     }
 
     bool IsConnected() { return g_connected; }
@@ -212,6 +273,7 @@ namespace Animus::SkyrimNet
         const auto  who = Name(a_actor);
         std::string out;
         for (const auto& name : Definitions::GetSingleton()->VectorNames()) {
+            if (IsSocialVector(name)) continue;
             const float v = eng->Vector(a_actor, name);
             if (v < 70.0f) continue;
             const char* strength = v >= 95.0f ? "can barely resist" : v >= 85.0f ? "feels a strong pull" : "feels a pull";
@@ -226,7 +288,53 @@ namespace Animus::SkyrimNet
             if (v >= 95.0f) out += std::format("- {} {} the urge {}.\n", who, strength, what);
             else out += std::format("- {} {} {} right now.\n", who, strength, what);
         }
+        for (const auto& phrase : SocialPhrases(a_actor)) out += std::format("- {} {}.\n", who, phrase);
         return out;
+    }
+
+    std::string InlineText(RE::Actor* a_actor)
+    {
+        if (!a_actor || a_actor->IsPlayerRef()) return {};
+        auto*                    eng   = Engine::GetSingleton();
+        const auto               mood  = eng->GetMood(a_actor);
+        std::vector<std::string> state = IntoxicationPhrases(a_actor);
+        if (mood.pleasure <= -0.4f) state.emplace_back("miserable");
+        else if (mood.pleasure >= 0.4f) state.emplace_back("in high spirits");
+        if (mood.activation >= 0.45f) state.emplace_back("tense");
+        if (mood.dominance <= -0.4f) state.emplace_back("feeling helpless");
+        if (eng->Stress(a_actor) >= 0.3f) state.emplace_back("shaken");
+        if (state.size() > 4) state.resize(4);
+
+        std::vector<std::string> parts;
+        if (!state.empty()) parts.push_back(Join(state, ", "));
+        if (Settings::Psyche().snPulls) {
+            std::vector<std::pair<float, std::string>> urges;
+            for (const auto& name : Definitions::GetSingleton()->VectorNames()) {
+                const auto phrase = UrgePhrase(name);
+                if (phrase.empty()) continue;
+                if (const float v = eng->Vector(a_actor, name); v >= 70.0f) urges.emplace_back(v, phrase);
+            }
+            std::ranges::sort(urges, std::greater{}, &std::pair<float, std::string>::first);
+            for (std::size_t i = 0; i < urges.size() && i < 2; ++i) {
+                parts.push_back((urges[i].first >= 85.0f ? "badly wants " : "wants ") + urges[i].second);
+            }
+            for (auto& phrase : SocialPhrases(a_actor)) parts.push_back(std::move(phrase));
+        }
+        return parts.empty() ? std::string{} : "Right now: " + Join(parts, "; ") + ".";
+    }
+
+    void UpdateBusy(const std::unordered_map<RE::FormID, std::string>& a_busy)
+    {
+        if (!g_connected || !PublicSetActorBusy || !PublicClearActorBusy || !PublicIsActorBusy) return;
+        std::erase_if(g_busy, [&](const auto& b) {
+            if (a_busy.contains(b.first)) return false;
+            PublicClearActorBusy(b.first);
+            return true;
+        });
+        for (const auto& [id, reason] : a_busy) {
+            if (g_busy.contains(id) || PublicIsActorBusy(id)) continue;  // another mod's flag stays as it is
+            if (PublicSetActorBusy(id, reason.c_str())) g_busy.emplace(id, reason);
+        }
     }
 
     void StateChange(RE::Actor* a_actor, const std::string& a_line)
@@ -258,8 +366,10 @@ namespace Animus::SkyrimNet
     {
         std::mutex              g_scoreLock;
         std::set<RE::FormID>    g_attempted;
-        std::atomic_bool        g_inFlight{ false };
+        std::atomic<std::uint32_t> g_pending{ 0 };  // the request awaiting a reply, 0 = none
+        std::uint32_t           g_lastId = 0;
         std::chrono::steady_clock::time_point g_lastRequest{};
+        constexpr auto          kReplyTimeout = std::chrono::minutes(3);
     }
 
     void RequestScoring(RE::Actor* a_actor)
@@ -268,8 +378,10 @@ namespace Animus::SkyrimNet
         const RE::FormID base = PersonalityStore::DataKey(a_actor);
         {
             std::scoped_lock lk(g_scoreLock);
-            if (g_inFlight || g_attempted.contains(base)) return;
-            if (std::chrono::steady_clock::now() - g_lastRequest < std::chrono::seconds(20)) return;
+            if (g_attempted.contains(base)) return;
+            const auto waited = std::chrono::steady_clock::now() - g_lastRequest;
+            if (waited < (g_pending ? kReplyTimeout : std::chrono::seconds(20))) return;
+            if (g_pending.exchange(0)) logger::warn("SkyrimNet: no reply to a personality request; moving on.");
             g_attempted.insert(base);
             g_lastRequest = std::chrono::steady_clock::now();
         }
@@ -281,9 +393,11 @@ namespace Animus::SkyrimNet
         nlohmann::json ctx;
         ctx["actorUUID"] = uuid;
         ctx["facetNames"] = std::vector<std::string>(kFacetNames.begin(), kFacetNames.end());
-        g_inFlight = true;
-        const bool queued = PublicSendCustomPromptToLLM("animus_score_bio", "", ctx.dump().c_str(), [base, hash](const char* a_response, int a_success) {
-            g_inFlight = false;
+        const std::uint32_t id = ++g_lastId;
+        g_pending = id;
+        const bool queued = PublicSendCustomPromptToLLM("animus_score_bio", "", ctx.dump().c_str(), [base, hash, id](const char* a_response, int a_success) {
+            auto expected = id;  // a late reply must not end a newer request's wait
+            g_pending.compare_exchange_strong(expected, 0);
             if (!a_success || !a_response) return;
             try {
                 std::string text = a_response;
@@ -306,7 +420,7 @@ namespace Animus::SkyrimNet
             } catch (...) {
             }
         });
-        if (!queued) g_inFlight = false;
+        if (!queued) g_pending = 0;
     }
 
     bool Connect()
@@ -329,6 +443,7 @@ namespace Animus::SkyrimNet
             reg("animus_state_text", "Animus: this NPC's mood, Id and intoxication as prose", [](RE::Actor* a) { return StateText(a); });
             reg("animus_visible_text", "Animus: what others can see or know about this character", [](RE::Actor* a) { return VisibleText(a); });
             reg("animus_pulls", "Animus: high vectors as worded tendencies", [](RE::Actor* a) { return PullsText(a); });
+            reg("animus_inline", "Animus: state and strongest urges in one line", [](RE::Actor* a) { return InlineText(a); });
             reg("animus_stress", "Animus: stress 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Stress(a) * 100.0f)); });
             reg("animus_arousal", "Animus: arousal 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Arousal(a) * 100.0f)); });
             reg("animus_intoxicated", "Animus: 1 if visibly intoxicated", [](RE::Actor* a) { return std::string(Engine::GetSingleton()->IsIntoxicated(a) ? "1" : "0"); });
@@ -337,7 +452,10 @@ namespace Animus::SkyrimNet
             reg("animus_dominance", "Animus: mood dominance 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).dominance))); });
             for (const auto& v : Definitions::GetSingleton()->VectorNames()) {
                 const std::string name = "animus_vector_" + v;
-                reg(name.c_str(), "Animus: vector 0-100", [v](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Vector(a, v))); });
+                reg(name.c_str(), "Animus: vector 0-100", [v](RE::Actor* a) {
+                    auto* target = IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr;
+                    return std::to_string(std::lround(Engine::GetSingleton()->Vector(a, v, target)));
+                });
             }
             for (std::size_t i = 0; i < kFacetCount; ++i) {
                 const std::string facet(kFacetNames[i]);

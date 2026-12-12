@@ -4,6 +4,7 @@
 #include "Blackout.h"
 #include "Casting.h"
 #include "Config.h"
+#include "Face.h"
 #include "Hooks.h"
 #include "OStimScene.h"
 #include "Papyrus.h"
@@ -12,9 +13,12 @@
 #include "UI.h"
 #include "Psyche/Definitions.h"
 #include "Psyche/Engine.h"
+#include "Psyche/Legacy.h"
 #include "Psyche/Personality.h"
 #include "Psyche/Runtime.h"
+#include "Psyche/Scenes.h"
 #include "Psyche/World.h"
+#include "SkyrimNet/Memories.h"
 
 using namespace SKSE;
 using namespace SKSE::log;
@@ -49,6 +53,7 @@ namespace {
         Animus::Psyche::Engine::GetSingleton()->Save(a_intfc);
         Animus::Psyche::WorldLog::GetSingleton()->Save(a_intfc);
         Animus::Psyche::Runtime::Save(a_intfc);
+        Animus::Psyche::Legacy::Save(a_intfc);
     }
     void LoadCallback(SKSE::SerializationInterface* a_intfc) {
         auto* af = Animus::AddictionManager::GetSingleton();
@@ -59,6 +64,7 @@ namespace {
             if (Animus::Psyche::Engine::GetSingleton()->LoadRecord(a_intfc, type, version)) continue;
             if (Animus::Psyche::WorldLog::GetSingleton()->LoadRecord(a_intfc, type, version)) continue;
             if (Animus::Psyche::Runtime::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::Psyche::Legacy::LoadRecord(a_intfc, type, version)) continue;
             logger::warn("Animus: unexpected record {:08X}, skipping.", type);
         }
     }
@@ -67,6 +73,9 @@ namespace {
         Animus::Psyche::Engine::GetSingleton()->Revert();
         Animus::Psyche::WorldLog::GetSingleton()->Revert();
         Animus::Psyche::Runtime::Revert();
+        Animus::Psyche::Scenes::Revert();
+        Animus::Psyche::Legacy::Revert();
+        Animus::SkyrimNet::Memories::Revert();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_msg) {
@@ -83,6 +92,7 @@ namespace {
             case SKSE::MessagingInterface::kPostLoadGame:
             case SKSE::MessagingInterface::kNewGame:
                 Animus::AddictionManager::GetSingleton()->CureDisabledCategories();
+                Animus::Face::Reset();
                 break;
             case SKSE::MessagingInterface::kDataLoaded:
                 Animus::Settings::Load();

@@ -6,6 +6,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -28,6 +29,8 @@ namespace Animus::Psyche
         float p = 0.0f, a = 0.0f, d = 0.0f;
     };
 
+    enum class MemoryState : std::uint8_t { None, Waiting, Sending };
+
     struct IdEntry
     {
         IdKind      kind          = IdKind::Addiction;
@@ -39,6 +42,20 @@ namespace Animus::Psyche
         float       lastTriggered = -1000.0f;
         float       triggerSize   = 0.0f;  // spike size at the last trigger
         bool        seeded        = false; // from backstory data; rebuilt on load, so not state of its own
+
+        // Why it formed, and the SkyrimNet memory that says so (SkyrimNet/Memories.h).
+        std::string  cause;                // "rescued", "attacked", "neardeath"… "" = not known
+        std::string  note;                 // another mod's own sentence, used instead of the cause's
+        RE::FormID   other         = 0;    // a second person involved: who the target killed
+        std::int32_t memoryId      = 0;
+        MemoryState  memory        = MemoryState::None;
+        std::uint8_t memoryTries   = 0;    // failed sends this session
+    };
+
+    struct PendingMemory
+    {
+        RE::FormID actor = 0;
+        IdEntry    entry;
     };
 
     // A named, timed contribution to arousal, 0…100 units (SLO Aroused NG's dynamic effects).
@@ -63,6 +80,7 @@ namespace Animus::Psyche
         float stressAmount     = 0.0f;     // immediate stress reaction, 0…1 at stressTime
         float stressTime       = -1000.0f;
         RE::FormID stressCue   = 0;
+        std::string stressWhy;             // the cause a trauma would record
         bool  stressResolved   = true;     // the delayed-onset check has run
         float combatIntensity  = 0.0f;
         float combatTime       = -1000.0f;
@@ -117,7 +135,7 @@ namespace Animus::Psyche
         void NotifyUse(RE::Actor* a_actor, std::string_view a_substance, float a_amount);
         void ClearUses(RE::Actor* a_actor, std::string_view a_substance);   // slept it off
         void AddShift(RE::Actor* a_actor, float a_p, float a_a, float a_d, float a_time = -1.0f);
-        void AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue);   // amount 0…1
+        void AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why = {});   // amount 0…1
         void AddCombatStress(RE::Actor* a_actor, float a_amount);
         void AddIdEntry(RE::Actor* a_actor, const IdEntry& a_entry);
         void TriggerCue(RE::Actor* a_actor, RE::FormID a_cue, float a_size = 1.0f);
@@ -128,7 +146,7 @@ namespace Animus::Psyche
         void MarkSleep(RE::Actor* a_actor, float a_time);
         void NoteAttacked(RE::Actor* a_victim, RE::Actor* a_attacker);
         void NoteRescue(RE::Actor* a_rescued, RE::Actor* a_rescuer);
-        void BondToGrudge(RE::Actor* a_actor, RE::FormID a_target);
+        void BondToGrudge(RE::Actor* a_actor, RE::FormID a_target, std::string_view a_why);
 
         // Legacy overrides
         void SetArousalLocked(RE::Actor* a_actor, bool a_on);
@@ -140,7 +158,9 @@ namespace Animus::Psyche
         bool IsExhibitionist(RE::Actor* a_actor);
         void SetGenderPreference(RE::Actor* a_actor, int a_pref);
         int  GetGenderPreference(RE::Actor* a_actor);
+        bool HasGenderPreference(RE::Actor* a_actor);  // set by another mod rather than from personality
         float HoursSinceClimax(RE::Actor* a_actor);
+        float Frustration(RE::Actor* a_actor);  // 0…1: aroused, and a long time without release
         void SetArousalBlocked(RE::Actor* a_actor, bool a_on);
         bool IsArousalBlocked(RE::Actor* a_actor);
 
@@ -153,6 +173,9 @@ namespace Animus::Psyche
 
         // Housekeeping on the slow tick: prune states back at baseline, sleep checks, delayed onset.
         void Maintain();
+
+        std::vector<PendingMemory> TakePendingMemories();  // marks them as being sent
+        void FinishMemory(const PendingMemory& a_sent, std::int32_t a_memoryId, bool a_ok);
         std::vector<RE::FormID> TrackedActors();
         void ClearActor(RE::Actor* a_actor);
         void ClearAll();
@@ -162,7 +185,7 @@ namespace Animus::Psyche
         void Revert();
 
         static constexpr std::uint32_t kStateRecord = 'PSST';
-        static constexpr std::uint32_t kVersion     = 2;
+        static constexpr std::uint32_t kVersion     = 3;
 
     private:
         ActorState&       Touch(RE::Actor* a_actor);            // lock held

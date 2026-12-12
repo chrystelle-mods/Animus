@@ -103,20 +103,21 @@ namespace
         else if (t == "trade") E()->AddShift(subject, 0.1f * s, 0.0f, 0.0f);
         else if (t == "theft" || t == "robbed") E()->AddShift(subject, -0.2f * s, 0.2f * s, -0.2f * s);
         else if (t == "rescue") E()->NoteRescue(subject, cause);
-        else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID());
+        else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID(), "betrayed");
         else if (t == "scene" || t == "consensualscene") E()->AddShift(subject, 0.3f * s, -0.3f * s, 0.0f);
-        else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0);
+        else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0, "victim");
         else if (t == "pregnant" || t == "pregnancy") E()->AddShift(subject, 0.1f * s, 0.1f * s, 0.0f);
         else logger::warn("Psyche: ReportEvent: unknown type '{}'.", type.c_str());
     }
 
-    void AddIdEntry(Tag*, RE::Actor* a, Fixed kind, RE::TESForm* target, float strength, Fixed visibility)
+    void AddIdEntry(Tag*, RE::Actor* a, Fixed kind, RE::TESForm* target, float strength, Fixed visibility, Fixed memory)
     {
         auto k = ParseIdKind(kind.c_str());
         if (!a || !k) return;
         IdEntry e;
         e.kind       = *k;
         e.target     = target ? target->GetFormID() : 0;
+        e.note       = memory.c_str();
         e.strength   = std::clamp(strength, 0.0f, 100.0f) / 100.0f;
         e.visibility = ParseVisibility(visibility.c_str()).value_or(Visibility::Private);
         E()->AddIdEntry(a, e);
@@ -158,7 +159,9 @@ namespace
     bool  IsExhibitionist(Tag*, RE::Actor* a) { return E()->IsExhibitionist(a); }
     void  SetGenderPreference(Tag*, RE::Actor* a, std::int32_t p) { E()->SetGenderPreference(a, p); }
     std::int32_t GetGenderPreference(Tag*, RE::Actor* a) { return E()->GetGenderPreference(a); }
+    void NotifyOffscreenSex(Tag*, std::vector<RE::Actor*> actors, RE::Actor* victim) { Animus::Psyche::Scenes::ReportOffscreen(std::move(actors), victim); }
     float GetHoursSinceClimax(Tag*, RE::Actor* a) { return E()->HoursSinceClimax(a); }
+    float GetFrustration(Tag*, RE::Actor* a) { return E()->Frustration(a) * 100.0f; }
     void  SetArousalBlocked(Tag*, RE::Actor* a, bool on) { E()->SetArousalBlocked(a, on); }
     bool  IsArousalBlocked(Tag*, RE::Actor* a) { return E()->IsArousalBlocked(a); }
     void  SetArousalEffect(Tag*, RE::Actor* a, RE::BSFixedString id, float value, std::int32_t func, float param, float limit)
@@ -204,6 +207,7 @@ bool Animus::Papyrus::BindPsyche(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("TriggerCue", C, TriggerCue);
     a_vm->RegisterFunction("WatchVector", C, WatchVector);
     a_vm->RegisterFunction("GetArousal", C, GetArousal);
+    a_vm->RegisterFunction("GetFrustration", C, GetFrustration);
     a_vm->RegisterFunction("AddArousal", C, AddArousal);
     a_vm->RegisterFunction("SetArousal", C, SetArousal);
     a_vm->RegisterFunction("RegisterClimax", C, RegisterClimax);
@@ -226,6 +230,7 @@ bool Animus::Papyrus::BindPsyche(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("IsExhibitionist", C, IsExhibitionist);
     a_vm->RegisterFunction("SetGenderPreference", C, SetGenderPreference);
     a_vm->RegisterFunction("GetGenderPreference", C, GetGenderPreference);
+    a_vm->RegisterFunction("NotifyOffscreenSex", C, NotifyOffscreenSex);
     a_vm->RegisterFunction("GetHoursSinceClimax", C, GetHoursSinceClimax);
     logger::info("Animus: registered the NPC (Psyche) API.");
     return true;

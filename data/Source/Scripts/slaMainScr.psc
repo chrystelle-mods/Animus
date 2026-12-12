@@ -16,7 +16,7 @@ bool Function IsActorNaked(Actor akRef)
 EndFunction
 
 Actor[] function getLoadedActors(int lockNum)
-    return AnimusLegacyArousal.NearbyActors()
+    return AnimusLegacyArousal.CellActors()
 endFunction
 
 bool function UnlockScan(int lockNum)

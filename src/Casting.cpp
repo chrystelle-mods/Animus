@@ -42,7 +42,7 @@ namespace
                 Animus::Psyche::Runtime::OnConsume(caster, alch);
                 if (auto* addict = alch->data.addictionItem) {
                     const float chance = alch->data.addictionChance;
-                    Animus::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance);
+                    Animus::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance, alch);
                     logger::info("Consume(player): '{}' addictionItem=[{:08X}] chance={}", alch->GetName(),
                                  addict->GetFormID(), chance);
                 }

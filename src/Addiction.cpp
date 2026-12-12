@@ -133,6 +133,12 @@ namespace Animus
 
     void AddictionManager::FireEvent(const char* a_eventName, std::uint32_t a_category, float a_numArg) const
     {
+        FireEvent(a_eventName, a_category, a_numArg, RE::TESForm::LookupByID(a_category));
+    }
+
+    void AddictionManager::FireEvent(const char* a_eventName, std::uint32_t a_category, float a_numArg,
+                                     RE::TESForm* a_sender) const
+    {
         auto* source = SKSE::GetModCallbackEventSource();
         if (!source) {
             return;
@@ -142,7 +148,7 @@ namespace Animus
         ev.eventName = a_eventName;
         ev.strArg    = name.c_str();  // category STRING — event handlers stay master-free (Form is hidden)
         ev.numArg    = a_numArg;
-        ev.sender    = RE::TESForm::LookupByID(a_category);  // group spell (internal detail; use strArg)
+        ev.sender    = a_sender;  // Animus_OnUse: the item used, if any; otherwise the group spell (use strArg)
         source->SendEvent(&ev);
     }
 
@@ -428,7 +434,7 @@ namespace Animus
         return KeywordModifierPercent(a_key, a_kind) + ScriptModifierPercent(a_key, a_kind);
     }
 
-    float AddictionManager::RegisterUse(std::uint32_t a_category, float a_potency)
+    float AddictionManager::RegisterUse(std::uint32_t a_category, float a_potency, RE::TESForm* a_item)
     {
         const Category* cat = FindCategory(a_category);
         if (!cat) {
@@ -463,7 +469,7 @@ namespace Animus
         }
 
         UpdateState(a_category, st, *cat, now);
-        FireEvent("Animus_OnUse", a_category, gain);  // fired for every use (any trigger source, §12)
+        FireEvent("Animus_OnUse", a_category, gain, a_item);  // fired for every use (any trigger source, §12)
 
         logger::info("RegisterUse: cat={:08X} potency={:.2f} gain={:.2f} -> level={:.2f}", a_category, a_potency, gain,
                      st.level);

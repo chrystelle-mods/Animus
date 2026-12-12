@@ -7,7 +7,8 @@ Scriptname Animus Hidden
 ;
 ; Mod events (RegisterForModEvent), sent as SKSE mod-callback events. The category STRING rides in the
 ; string arg, so handlers stay master-free:
-;   "Animus_OnUse"          (string asCategory, float afGained)   ; every use, any trigger source
+;   "Animus_OnUse"          (string asCategory, float afGained)   ; every use, any trigger source. sender = the item
+;                                                             ; used, or None when a mod reported the use
 ;   "Animus_OnStageChanged" (string asCategory, float afStage)    ; new stage: 0 clean / 1 satisfied / 2 withdrawal
 ;   "Animus_OnCured"        (string asCategory, float afZero)
 ;   "Animus_OnAcuteStart"   (string asCategory, float afOne)      ; acute status turned ON (Drunk/High/Wired/…)
@@ -68,6 +69,8 @@ float function GetModifier(string asCategory, string asKind) global native      
 ; (facets, factors, vectors) or neutral (mood). Names are case-insensitive: "SocialBoldness", "drink", "grief".
 ; Mod events (sender = the actor): Animus_OnVectorCrossed (vector, value), Animus_OnIdTriggered (kind),
 ; Animus_OnIdCreated (kind), Animus_OnStress (amount), Animus_OnUse (substance), Animus_OnAcuteStart (substance).
+; Animus_OnOffscreenSex: NotifyOffscreenSex was called. sender = the victim, or None. string = everyone's FormID in
+; hex, comma separated. To report a scene, call the function instead of sending this.
 ; ==========================================================================================================
 
 ; --- read ---
@@ -92,7 +95,9 @@ float function GetIdStrength(Actor akActor, int aiIndex) global native
 function NotifyActorUse(Actor akActor, string asSubstance, float afAmount) global native
 ; asType: attack, insult, gift, help, trade, theft, rescue, betrayal, scene, victim, pregnancy
 function ReportEvent(string asType, Actor akSubject, Actor akCause = None, Form akLocation = None, float afStrength = 1.0) global native
-function AddIdEntry(Actor akActor, string asKind, Form akTarget, float afStrength, string asVisibility = "private") global native
+; asMemory: your own sentence for the SkyrimNet memory, in the actor's own words ("She drugged my drink at the inn.").
+; {name}, {he}, {him} and {his} stand for the target. Empty = one of Animus's.
+function AddIdEntry(Actor akActor, string asKind, Form akTarget, float afStrength, string asVisibility = "private", string asMemory = "") global native
 function AddAddictionEntry(Actor akActor, string asSubstance, float afStrength, string asVisibility = "private") global native
 function NudgeMood(Actor akActor, float afPleasure, float afActivation, float afDominance) global native   ; -100..100 shifts
 function AddStress(Actor akActor, float afAmount, Form akCue = None) global native                      ; 0-100; Animus decides if it becomes trauma
@@ -101,9 +106,14 @@ function WatchVector(string asVector, float afThreshold) global native
 
 ; --- arousal ---
 float function GetArousal(Actor akActor) global native
+float function GetFrustration(Actor akActor) global native                  ; 0-100: aroused, and a long time without release
 function AddArousal(Actor akActor, float afAmount) global native
 function SetArousal(Actor akActor, float afValue) global native
 function RegisterClimax(Actor akActor) global native
+; Sex that no animation framework played, such as behind a fade to black. Pass everyone who took part, including the
+; player if they did, and the victim if there was one. Call once per scene. Sends Animus_OnOffscreenSex, which OMania
+; listens for, so don't call OMania's version too.
+function NotifyOffscreenSex(Actor[] akActors, Actor akVictim = None) global native
 function SetArousalLocked(Actor akActor, bool abLocked) global native
 bool  function IsArousalLocked(Actor akActor) global native
 function SetArousalGain(Actor akActor, float afGain) global native

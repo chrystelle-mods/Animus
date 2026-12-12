@@ -2,20 +2,23 @@
   "categories": {
     "skooma": {
       "archetype": "fast-onset-slow-fade",
-      "addictionThreshold": 4.0,
+      "gain": 12.0,
+      "gainFalloff": 1.5,
+      "decay": 0.35,
+      "addictionThreshold": 15.0,
       "hoursToWithdrawal": 20.0,
-      "addiction":  [ { "av": "StaminaRateMult", "max": 100.0 } ],
-      "withdrawal": [ { "av": "Stamina", "max": 50.0 }, { "av": "Health", "max": 50.0 }, { "av": "Magicka", "max": 50.0 } ],
+      "addiction":  { "effects": [ { "av": "MagickaRateMult", "max": 50 } ], "detrimental": true, "name": "Skooma Addiction" },
+      "withdrawal": { "effects": [ { "av": "Stamina", "max": 50 }, { "av": "Health", "max": 50 }, { "av": "Magicka", "max": 50 } ], "detrimental": true, "name": "Skooma Withdrawal" },
       "acute":      { "threshold": 1.5, "windowHours": 1.0, "effect": "High" },
-      "blackout": { "threshold": 3.0, "windowHours": 1.0 }
+      "blackout":   { "threshold": 3.0, "windowHours": 1.0 }
     }
   },
   "consumables": {
     "Skyrim.esm|0x057A7A":     { "category": "skooma", "potency": 1.0 },
     "Skyrim.esm|0x057A7B":     { "category": "skooma", "potency": 1.0 },
-    "Dawnguard.esm|0x01391D":  { "category": "skooma", "potency": 1.5 },
-    "Skyrim.esm|0x03F4BD":     { "category": "skooma", "potency": 1.5 },
+    "Dawnguard.esm|0x01391D":  { "category": "skooma", "potency": 1.0 },
+    "Skyrim.esm|0x03F4BD":     { "category": "skooma", "potency": 1.0 },
     "Skyrim.esm|0x0DC172":     { "category": "skooma", "potency": 1.5 },
-    "Skyrim.esm|0x0AED90":     { "category": "skooma", "potency": 1.5 }
+    "Skyrim.esm|0x0AED90":     { "category": "skooma", "potency": 1.0 }
   }
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 
 // Animus's optional SkyrimNet layer (DESIGN §3). Every call is a no-op when SkyrimNet isn't installed.
 namespace Animus::SkyrimNet
@@ -21,4 +22,8 @@ namespace Animus::SkyrimNet
     std::string StateText(RE::Actor* a_actor);    // the NPC's own prompt: mood, Id, intoxication, moved facets
     std::string VisibleText(RE::Actor* a_actor);  // what others can see or know
     std::string PullsText(RE::Actor* a_actor);    // high vectors as worded tendencies (tier 2)
+    std::string InlineText(RE::Actor* a_actor);   // all of it in one line, for lists of people
+
+    // Who can't be given anything to do right now, and why ("is currently …"). Main thread.
+    void UpdateBusy(const std::unordered_map<RE::FormID, std::string>& a_busy);
 }

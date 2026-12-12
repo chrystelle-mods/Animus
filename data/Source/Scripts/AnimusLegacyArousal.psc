@@ -72,19 +72,19 @@ bool function IsNaked(Actor akActor) global
     return naked && naked.HasForm(body)
 endfunction
 
-Actor[] function NearbyActors() global
-    Actor player = Game.GetPlayer()
-    Actor[] found = MiscUtil.ScanCellNPCs(player, 0.0, None, true)
-    if !found
-        found = new Actor[1]
-        found[0] = player
-    endif
-    return found
-endfunction
+Actor[] function CellActors() global native
+Form[] function WornArmor(Actor akActor) global native
+float[] function NoFloats() global native
+int[] function NoInts() global native
+bool function HasGenderPreference(Actor akActor) global native
+bool function IsClothing(Form akArmor) global native
+function SetClothing(Form akArmor, bool abOn) global native
+string[] function GetKeywords() global native
+bool function AddKeyword(string asName) global native
 
 Actor function MostAroused() global
     Actor player = Game.GetPlayer()
-    Actor[] near = NearbyActors()
+    Actor[] near = CellActors()
     Actor best = None
     float bestValue = -1.0
     int i = near.Length
@@ -111,22 +111,6 @@ bool function InScene(Actor akActor) global
     endif
     Faction animating = Game.GetFormFromFile(0x00E50F, "SexLab.esm") as Faction
     return animating && akActor.IsInFaction(animating)
-endfunction
-
-Form[] function WornArmor(Actor akActor) global
-    Form[] out = PapyrusUtil.FormArray(0)
-    if !akActor
-        return out
-    endif
-    int slot = 0
-    while slot < 32
-        Form worn = akActor.GetWornForm(Math.LeftShift(1, slot))
-        if worn && out.Find(worn) < 0
-            out = PapyrusUtil.PushForm(out, worn)
-        endif
-        slot += 1
-    endwhile
-    return out
 endfunction
 
 bool function HasKeywordNamed(Form akForm, string asKeyword) global

@@ -121,7 +121,7 @@ namespace Animus
         bool IsAcuteEffectActive(const std::string& a_name) const;
 
         // Register a use of `potency` (the item's AddictionChance) toward a category. Returns new level.
-        float RegisterUse(std::uint32_t a_category, float a_potency);
+        float RegisterUse(std::uint32_t a_category, float a_potency, RE::TESForm* a_item = nullptr);
 
         float GetLevel(std::uint32_t a_category);
         Stage GetStage(std::uint32_t a_category);
@@ -216,6 +216,7 @@ namespace Animus
         // drops the Drunk status in the same pass.
         void            DriveBlackout(std::uint32_t a_category, State& a_st, const Category& a_cat, float a_now);
         void            FireEvent(const char* a_eventName, std::uint32_t a_category, float a_numArg) const;
+        void            FireEvent(const char* a_eventName, std::uint32_t a_category, float a_numArg, RE::TESForm* a_sender) const;
         const Category* FindCategory(std::uint32_t a_category) const;         // nullptr if unknown
 
         // Modifier aggregation (§7): effective = live keyword percent + script offset. Key 0 → 0.

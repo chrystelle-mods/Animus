@@ -228,11 +228,13 @@ namespace Animus::Psyche
                         IdEntry g;
                         g.kind = IdKind::Grief; g.target = e.subject; g.strength = Clamp01(0.6f * sent);
                         g.visibility = Visibility::Close; g.created = e.time;
+                        g.cause = "death"; g.memory = MemoryState::Waiting;
                         a_st.id.push_back(g);
                         if (e.causeKnown && e.cause) {
                             IdEntry gr;
                             gr.kind = IdKind::Grudge; gr.target = e.cause; gr.strength = 0.7f;
                             gr.visibility = Visibility::Public; gr.created = e.time;
+                            gr.cause = "killed"; gr.other = e.subject; gr.memory = MemoryState::Waiting;
                             a_st.id.push_back(gr);
                         }
                     } else if (rank >= 1.0f) {
@@ -731,6 +733,15 @@ namespace Animus::Psyche
                 if (t == "hurt") return 1.0f - HealthRatio(a_target);
                 if (t == "armed") return a_target->IsWeaponDrawn() ? 1.0f : 0.0f;
                 if (t == "aroused") return Arousal(a_target);
+                if (t == "trauma") {
+                    float sum = 0.0f;
+                    for (const auto& e : snap.id) {
+                        if (e.kind == IdKind::Trauma && e.target && TargetMatches(e.target, a_target)) {
+                            sum += e.strength * IdDrift(e, now) + e.triggerSize * HalfLife(now - e.lastTriggered, 2.0f);
+                        }
+                    }
+                    return sum;
+                }
                 if (t == "grudge" || t == "bond") {
                     const auto k = t == "grudge" ? IdKind::Grudge : IdKind::Bond;
                     float sum = 0.0f;
@@ -829,7 +840,7 @@ namespace Animus::Psyche
         Touch(a_actor).shifts.push_back({ a_time > 0.0f ? a_time : NowHours(), a_p, a_a, a_d });
     }
 
-    void Engine::AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue)
+    void Engine::AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why)
     {
         if (!a_actor || a_amount <= 0.0f) return;
         const auto  p   = PersonalityStore::GetSingleton()->Get(a_actor);
@@ -842,7 +853,10 @@ namespace Animus::Psyche
             const float      current = StressLocked(a_actor, st, p.facets, now);
             st.stressAmount   = Clamp01(current + a_amount);
             st.stressTime     = now;
-            st.stressCue      = a_cue ? a_cue : st.stressCue;
+            if (a_cue || !a_why.empty()) {
+                st.stressCue = a_cue;
+                st.stressWhy = a_why;
+            }
             st.stressResolved = false;
             if (!a_actor->IsPlayerRef()) {
                 st.shifts.push_back({ now, -0.4f * a_amount, 0.0f, -0.2f * a_amount });
@@ -862,6 +876,7 @@ namespace Animus::Psyche
                 IdEntry e;
                 e.kind = IdKind::Trauma; e.target = st.stressCue; e.strength = std::clamp(0.3f + 1.5f * (risk - 0.85f), 0.3f, 0.8f);
                 e.visibility = Visibility::Private; e.created = now;
+                e.cause = st.stressWhy; e.memory = MemoryState::Waiting;
                 st.id.push_back(e);
                 st.stressResolved = true;
                 trauma = true;
@@ -893,13 +908,22 @@ namespace Animus::Psyche
             auto it = std::find_if(st.id.begin(), st.id.end(), [&](const IdEntry& e) {
                 return e.kind == a_entry.kind && e.target == a_entry.target && Normalize(e.substance) == Normalize(a_entry.substance);
             });
+            const bool remembered = a_entry.kind != IdKind::Addiction;
             if (it != st.id.end()) {
+                const bool why = (!a_entry.cause.empty() && a_entry.cause != it->cause) || (!a_entry.note.empty() && a_entry.note != it->note);
+                if (remembered && (why || a_entry.strength >= it->strength + 0.1f)) it->memory = MemoryState::Waiting;
+                if (why) {
+                    it->cause = a_entry.cause;
+                    it->note  = a_entry.note;
+                    it->other = a_entry.other;
+                }
                 it->strength   = std::max(it->strength, a_entry.strength);
                 it->visibility = std::max(it->visibility, a_entry.visibility);
                 it->seeded     = false;
             } else {
                 IdEntry e = a_entry;
                 if (e.created <= 0.0f) e.created = NowHours();
+                if (remembered) e.memory = MemoryState::Waiting;
                 st.id.push_back(e);
             }
         }
@@ -1053,7 +1077,7 @@ namespace Animus::Psyche
             if (a_attacker) {
                 cue = a_attacker->GetRace() ? a_attacker->GetRace()->GetFormID() : a_attacker->GetFormID();
             }
-            AddStress(a_victim, 0.7f, cue);
+            AddStress(a_victim, 0.7f, cue, "neardeath");
         }
     }
 
@@ -1071,20 +1095,25 @@ namespace Animus::Psyche
         }
         IdEntry e;
         e.kind = IdKind::Bond; e.target = a_rescuer->GetFormID(); e.strength = strength;
-        e.visibility = Visibility::Public;
+        e.visibility = Visibility::Public; e.cause = "rescued";
         {
             std::scoped_lock lk(_lock);
             auto&            st = Touch(a_rescued);
             auto it = std::find_if(st.id.begin(), st.id.end(), [&](const IdEntry& x) { return x.kind == IdKind::Bond && x.target == e.target; });
             if (it != st.id.end()) {
                 it->strength = Clamp01(it->strength + strength);
+                it->seeded   = false;
+                if (it->cause != "rescuedagain" && it->note.empty()) {
+                    it->cause  = it->cause.empty() ? "rescued" : "rescuedagain";
+                    it->memory = MemoryState::Waiting;
+                }
                 return;
             }
         }
         AddIdEntry(a_rescued, e);
     }
 
-    void Engine::BondToGrudge(RE::Actor* a_actor, RE::FormID a_target)
+    void Engine::BondToGrudge(RE::Actor* a_actor, RE::FormID a_target, std::string_view a_why)
     {
         if (!a_actor || !a_target) return;
         float strength = 0.5f;
@@ -1101,6 +1130,7 @@ namespace Animus::Psyche
         }
         IdEntry g;
         g.kind = IdKind::Grudge; g.target = a_target; g.strength = strength; g.visibility = Visibility::Public;
+        g.cause = a_why;
         AddIdEntry(a_actor, g);
     }
 
@@ -1121,6 +1151,12 @@ namespace Animus::Psyche
         return a && PersonalityStore::GetSingleton()->Get(a).sex.exhibitionist;
     }
     void Engine::SetGenderPreference(RE::Actor* a, int pref) { if (!a) return; std::scoped_lock lk(_lock); Touch(a).genderPreference = static_cast<std::int8_t>(std::clamp(pref, -1, 2)); }
+    bool Engine::HasGenderPreference(RE::Actor* a)
+    {
+        std::scoped_lock lk(_lock);
+        const auto* st = a ? Find(a) : nullptr;
+        return st && st->genderPreference >= 0;
+    }
     int Engine::GetGenderPreference(RE::Actor* a)
     {
         {
@@ -1132,6 +1168,14 @@ namespace Animus::Psyche
         if (p.sex.attractMen > 0.3f && p.sex.attractWomen > 0.3f) return 2;
         return p.sex.attractWomen > p.sex.attractMen ? 1 : 0;
     }
+    float Engine::Frustration(RE::Actor* a)
+    {
+        if (!a) return 0.0f;
+        const float want = std::clamp((Arousal(a) - 0.5f) / 0.5f, 0.0f, 1.0f);
+        const float wait = std::clamp((HoursSinceClimax(a) - 24.0f) / 72.0f, 0.0f, 1.0f);
+        return want * wait;
+    }
+
     float Engine::HoursSinceClimax(RE::Actor* a)
     {
         std::scoped_lock lk(_lock);
@@ -1165,7 +1209,7 @@ namespace Animus::Psyche
     void Engine::Maintain()
     {
         const float now = NowHours();
-        std::vector<std::pair<RE::FormID, std::pair<float, RE::FormID>>> delayed;
+        std::vector<std::pair<RE::FormID, IdEntry>> delayed;
         {
             std::scoped_lock lk(_lock);
             for (auto it = _states.begin(); it != _states.end();) {
@@ -1188,7 +1232,10 @@ namespace Animus::Psyche
                     st.stressResolved = true;
                     const auto p = actor ? PersonalityStore::GetSingleton()->Get(actor) : Personality{};
                     if (StressLocked(actor, st, p.facets, now) > 0.1f) {
-                        delayed.push_back({ it->first, { Clamp01(st.stressAmount * 0.6f), st.stressCue } });
+                        IdEntry e;
+                        e.kind = IdKind::Trauma; e.target = st.stressCue; e.strength = std::max(0.2f, Clamp01(st.stressAmount * 0.6f));
+                        e.visibility = Visibility::Private; e.cause = st.stressWhy;
+                        delayed.push_back({ it->first, e });
                     }
                 }
                 if (!actor || AtBaseline(st, now)) {
@@ -1198,13 +1245,40 @@ namespace Animus::Psyche
                 }
             }
         }
-        for (auto& [id, d] : delayed) {
+        for (const auto& [id, e] : delayed) {
             if (auto* actor = RE::TESForm::LookupByID<RE::Actor>(id)) {
-                IdEntry e;
-                e.kind = IdKind::Trauma; e.target = d.second; e.strength = std::max(0.2f, d.first);
-                e.visibility = Visibility::Private;
                 AddIdEntry(actor, e);
             }
+        }
+    }
+
+    std::vector<PendingMemory> Engine::TakePendingMemories()
+    {
+        constexpr std::uint8_t     kMaxTries = 5;
+        std::vector<PendingMemory> out;
+        std::scoped_lock           lk(_lock);
+        for (auto& [id, st] : _states) {
+            if (id == 0x14 || (id >> 24) == 0xFF || !RE::TESForm::LookupByID<RE::Actor>(id)) continue;
+            for (auto& e : st.id) {
+                if (e.memory != MemoryState::Waiting || e.memoryTries >= kMaxTries) continue;
+                e.memory = MemoryState::Sending;
+                out.push_back({ id, e });
+            }
+        }
+        return out;
+    }
+
+    void Engine::FinishMemory(const PendingMemory& a_sent, std::int32_t a_memoryId, bool a_ok)
+    {
+        std::scoped_lock lk(_lock);
+        const auto       st = _states.find(a_sent.actor);
+        if (st == _states.end()) return;
+        for (auto& e : st->second.id) {
+            if (e.kind != a_sent.entry.kind || e.target != a_sent.entry.target || e.created != a_sent.entry.created) continue;
+            if (a_ok) e.memoryId = a_memoryId;
+            else ++e.memoryTries;
+            if (e.memory == MemoryState::Sending) e.memory = a_ok ? MemoryState::None : MemoryState::Waiting;
+            return;
         }
     }
 
@@ -1274,11 +1348,17 @@ namespace Animus::Psyche
                 s->WriteRecordData(e.created);
                 s->WriteRecordData(e.lastTriggered);
                 s->WriteRecordData(e.triggerSize);
+                WriteString(s, e.cause);
+                WriteString(s, e.note);
+                s->WriteRecordData(e.other);
+                s->WriteRecordData(e.memoryId);
+                s->WriteRecordData(static_cast<std::uint8_t>(e.memory != MemoryState::None));
             }
             s->WriteRecordData(st.lastSleep);
             s->WriteRecordData(st.stressAmount);
             s->WriteRecordData(st.stressTime);
             s->WriteRecordData(st.stressCue);
+            WriteString(s, st.stressWhy);
             s->WriteRecordData(static_cast<std::uint8_t>(st.stressResolved));
             s->WriteRecordData(st.combatIntensity);
             s->WriteRecordData(st.combatTime);
@@ -1340,6 +1420,14 @@ namespace Animus::Psyche
                 s->ReadRecordData(e.created);
                 s->ReadRecordData(e.lastTriggered);
                 s->ReadRecordData(e.triggerSize);
+                std::uint8_t waiting = 0;
+                e.cause = ReadString(s);
+                e.note  = ReadString(s);
+                s->ReadRecordData(e.other);
+                s->ReadRecordData(e.memoryId);
+                s->ReadRecordData(waiting);
+                e.other  = Resolve(s, e.other);
+                e.memory = waiting ? MemoryState::Waiting : MemoryState::None;
                 e.kind = static_cast<IdKind>(kind);
                 e.visibility = static_cast<Visibility>(vis);
                 e.target = Resolve(s, e.target);
@@ -1350,6 +1438,7 @@ namespace Animus::Psyche
             s->ReadRecordData(st.stressAmount);
             s->ReadRecordData(st.stressTime);
             s->ReadRecordData(st.stressCue);
+            st.stressWhy = ReadString(s);
             s->ReadRecordData(resolved);
             s->ReadRecordData(st.combatIntensity);
             s->ReadRecordData(st.combatTime);

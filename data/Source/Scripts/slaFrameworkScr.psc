@@ -238,15 +238,13 @@ Function SetGenderPreference(Actor akRef, Int gender)
     endif
     if gender < 0 || gender > 2
         Animus.SetGenderPreference(akRef, -1)
-        StorageUtil.UnsetIntValue(akRef, "AnimusLegacyGenderPreferenceSet")
     else
         Animus.SetGenderPreference(akRef, gender)
-        StorageUtil.SetIntValue(akRef, "AnimusLegacyGenderPreferenceSet", 1)
     endif
 endfunction
 
 bool function HasPreferenceOverride(Actor akRef)
-    return StorageUtil.GetIntValue(akRef, "AnimusLegacyGenderPreferenceSet", 0) == 1
+    return AnimusLegacyArousal.HasGenderPreference(akRef)
 endfunction
 
 function Log(string msg) global

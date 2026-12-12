@@ -15,6 +15,17 @@ namespace Animus::Settings
     int  BlackoutChance();
     int* BlackoutChancePtr();
 
+    // Player expressions (need MFG Fix).
+    struct FaceSettings
+    {
+        bool drunk      = true;
+        bool high       = true;
+        bool stoned     = true;
+        bool wired      = true;
+        bool frustrated = true;
+    };
+    FaceSettings& Faces();
+
     // World, player and SkyrimNet settings (DESIGN §5). Fields are bound directly by the menu page.
     struct PsycheSettings
     {
@@ -35,6 +46,7 @@ namespace Animus::Settings
         bool  cravingMessages     = true;
         // SkyrimNet
         bool  snPulls             = true;
+        bool  snMemories          = true;  // lasting feelings saved as memories
         int   snNudges            = 2;     // 0 Off, 1 Rare, 2 Normal, 3 Often
     };
     PsycheSettings& Psyche();

@@ -2,10 +2,11 @@
   Animus: the character's current state as prose. Volatile, so never in the cached "stable" part.
   Own view (full / thoughts): mood, intoxication, Id, moved facets, pulls.
   Listener view (dialogue_target): only what others can see or know.
-  GameMaster actor list (short_inline): pulls only.
+  Lists of people (short_inline, tton_gm): one line.
+  The bio_* and other raw sections stay untouched.
 #}
 {% if actorUUID and actorUUID != 0 %}
-{% if render_mode == "full" or render_mode == "thoughts" or render_mode == "transform" %}
+{% if render_mode == "full" or render_mode == "thoughts" or render_mode == "transform" or render_mode == "action" %}
 {% set animus_state = animus_state_text(actorUUID) %}
 {% set animus_pulls = animus_pulls(actorUUID) %}
 {% if length(animus_state) > 0 or length(animus_pulls) > 0 %}
@@ -18,8 +19,8 @@
 ## What can be seen of {{ decnpc(actorUUID).name }}
 {{ animus_visible }}
 {% endif %}
-{% elif render_mode == "short_inline" %}
-{% set animus_pulls = animus_pulls(actorUUID) %}
-{% if length(animus_pulls) > 0 %} {{ animus_pulls }}{% endif %}
+{% elif render_mode == "short_inline" or render_mode == "tton_gm" %}
+{% set animus_line = animus_inline(actorUUID) %}
+{% if length(animus_line) > 0 %} {{ animus_line }}{% endif %}
 {% endif %}
 {% endif %}

@@ -38,6 +38,9 @@ namespace Animus::Psyche
         std::vector<std::pair<std::string, float>> inputs; // prefixed keys: facet., factor., mood., acute., id., sex., target., arousal, bias
     };
 
+    // Urges about a particular person; with no target given, they are read toward the player.
+    inline bool IsSocialVector(std::string_view a_name) { return a_name == "seekout" || a_name == "avoid" || a_name == "help"; }
+
     class Definitions
     {
     public:

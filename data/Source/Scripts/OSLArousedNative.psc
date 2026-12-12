@@ -6,7 +6,7 @@ float function GetArousal(Actor akActor) global
 endfunction
 
 float[] function GetArousalMultiple(Actor[] actorArray) global
-    float[] out = PapyrusUtil.FloatArray(actorArray.Length)
+    float[] out = Utility.CreateFloatArray(actorArray.Length)
     int i = actorArray.Length
     while i > 0
         i -= 1
@@ -91,7 +91,7 @@ float function GetDaysSinceLastOrgasm(Actor akActor) global
 endfunction
 
 Actor[] function GetLastScannedActors() global
-    return AnimusLegacyArousal.NearbyActors()
+    return AnimusLegacyArousal.CellActors()
 endfunction
 
 Actor function GetMostArousedActorInLocation() global
@@ -159,18 +159,11 @@ bool function RemoveKeywordFromForm(Form akForm, Keyword akKeyword) global
 endfunction
 
 bool function GetArmorCountsAsClothing(Form armorForm) global
-    return armorForm && StorageUtil.GetIntValue(armorForm, "AnimusLegacyCountsAsClothing", 0) == 1
+    return AnimusLegacyArousal.IsClothing(armorForm)
 endfunction
 
 function SetArmorCountsAsClothing(Form armorForm, bool countsAsClothing) global
-    if !armorForm
-        return
-    endif
-    if countsAsClothing
-        StorageUtil.SetIntValue(armorForm, "AnimusLegacyCountsAsClothing", 1)
-    else
-        StorageUtil.UnsetIntValue(armorForm, "AnimusLegacyCountsAsClothing")
-    endif
+    AnimusLegacyArousal.SetClothing(armorForm, countsAsClothing)
 endfunction
 
 bool function FormHasKeywordString(Form akForm, string kwd) global
@@ -178,15 +171,11 @@ bool function FormHasKeywordString(Form akForm, string kwd) global
 endfunction
 
 string[] function GetRegisteredKeywords() global
-    return StorageUtil.StringListToArray(None, "AnimusLegacyKeywords")
+    return AnimusLegacyArousal.GetKeywords()
 endfunction
 
 bool function RegisterNewKeyword(string kwd) global
-    if kwd == "" || StorageUtil.StringListFind(None, "AnimusLegacyKeywords", kwd) >= 0
-        return false
-    endif
-    StorageUtil.StringListAdd(None, "AnimusLegacyKeywords", kwd, false)
-    return true
+    return AnimusLegacyArousal.AddKeyword(kwd)
 endfunction
 
 float function GenerateRandomFloat(float min, float max) global
@@ -251,5 +240,5 @@ float function GetANDNudityScore(Actor akActor) global
 endfunction
 
 float[] function GetANDFactionContributions(Actor akActor) global
-    return PapyrusUtil.FloatArray(0)
+    return AnimusLegacyArousal.NoFloats()
 endfunction

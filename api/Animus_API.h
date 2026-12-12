@@ -83,7 +83,7 @@ namespace AnimusAPI
         kInterfaceVersion2 = 2,  // adds IsAcuteEffectActive (IVAnimus2)
         kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAnimus3)
         kInterfaceVersion4 = 4,  // adds the NPC model: personality, mood, vectors, Id, arousal (IVAnimus4)
-        kInterfaceVersion5 = 5,  // adds blackout state and blocking (IVAnimus5)
+        kInterfaceVersion5 = 5,  // adds blackouts, frustration and face holding (IVAnimus5)
 
         kInterfaceVersionLatest = kInterfaceVersion5,
     };
@@ -165,7 +165,7 @@ namespace AnimusAPI
         virtual void ResetWithdrawalTimer(const char* a_category) = 0;
 
         // Is this category enabled by a loaded config (activated), as opposed to an inert roster slot or
-        // an unknown name? For UI/status logic only — you never need this for call safety. Unknown → false.
+        // an unknown name, and not switched off by the player? For UI/status logic only — you never need this for call safety. Unknown → false.
         [[nodiscard]] virtual bool IsCategoryActive(const char* a_category) = 0;
 
         // Acute axis (short-term "how affected right now"): true if any acute status is active for the
@@ -254,7 +254,7 @@ namespace AnimusAPI
         virtual void RegisterClimax(RE::Actor* a_actor) = 0;
     };
 
-    // v5 — blackouts. Listen for the "Animus_OnBlackout" mod event and cancel anything in progress; the
+    // v5 — blackouts, frustration and faces. Listen for the "Animus_OnBlackout" mod event and cancel anything in progress; the
     // outcome (teleport, time-skip) starts about a second later. Main-thread only.
     class IVAnimus5 : public IVAnimus4
     {
@@ -266,6 +266,20 @@ namespace AnimusAPI
         // Cleared on load. Only the player can black out, so a block on an NPC always returns true.
         virtual bool BlockBlackout(RE::Actor* a_actor, const char* a_modName, float a_seconds) = 0;
         virtual void ReleaseBlackout(RE::Actor* a_actor, const char* a_modName) = 0;
+
+        // 0-100: aroused, and a long time without release.
+        [[nodiscard]] virtual float GetFrustration(RE::Actor* a_actor) = 0;
+        // Your mod is driving this actor's facial expression: Animus leaves it alone for a_seconds. Call again
+        // while you still need it.
+        virtual void HoldFace(RE::Actor* a_actor, float a_seconds) = 0;
+        // Sex that no animation framework played, such as behind a fade to black. Pass everyone who took part,
+        // including the player if they did, and the victim or nullptr. Call once per scene. Sends
+        // "Animus_OnOffscreenSex", which OMania listens for too.
+        virtual void NotifyOffscreenSex(RE::Actor* const* a_actors, std::uint32_t a_count, RE::Actor* a_victim) = 0;
+        // AddIdEntry with your own sentence for the SkyrimNet memory, in the actor's own words ("She drugged my drink
+        // at the inn."). {name}, {he}, {him} and {his} stand for the target.
+        virtual void AddIdEntryWithMemory(RE::Actor* a_actor, const char* a_kind, std::uint32_t a_targetFormID, float a_strength,
+                                          const char* a_visibility, const char* a_memory) = 0;
     };
 }
 

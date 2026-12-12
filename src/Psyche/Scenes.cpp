@@ -1,5 +1,6 @@
 #include "Psyche/Scenes.h"
 
+#include "Psyche/Bus.h"
 #include "Psyche/Engine.h"
 
 #include <Windows.h>
@@ -94,6 +95,14 @@ namespace Animus::Psyche::Scenes
         }
     }
 
+    void Revert()
+    {
+        std::scoped_lock lk(g_lock);
+        g_scenes.clear();
+        g_keys.clear();
+        g_lastClimax.clear();
+    }
+
     void Report(const std::string& a_source, std::int32_t a_thread, Kind a_kind,
                 const std::vector<RE::Actor*>& a_actors, const std::vector<RE::Actor*>& a_victims)
     {
@@ -147,7 +156,7 @@ namespace Animus::Psyche::Scenes
             auto* a = RE::TESForm::LookupByID<RE::Actor>(id);
             if (!a) continue;
             if (s.victims.contains(id)) {
-                eng->AddStress(a, 0.8f, agg);
+                eng->AddStress(a, 0.8f, agg, "victim");
             } else if (s.victims.empty() && !a->IsPlayerRef()) {
                 eng->AddShift(a, 0.2f, -0.2f, 0.0f);
             }
@@ -161,11 +170,45 @@ namespace Animus::Psyche::Scenes
         }
     }
 
+    void ReportOffscreen(std::vector<RE::Actor*> a_actors, RE::Actor* a_victim)
+    {
+        a_actors.push_back(a_victim);
+        std::vector<RE::Actor*> actors;
+        for (auto* a : a_actors) {
+            if (!a) continue;
+            if (a->IsChild()) return;
+            if (std::find(actors.begin(), actors.end(), a) == actors.end()) actors.push_back(a);
+        }
+        if (actors.size() < 2) return;
+
+        auto*       eng = Engine::GetSingleton();
+        std::string ids;
+        for (auto* a : actors) {
+            if (a == a_victim) {
+                eng->AddStress(a, 0.8f, (actors[0] == a ? actors[1] : actors[0])->GetFormID(), "victim");
+            } else {
+                eng->RegisterClimax(a);
+                if (!a_victim && !a->IsPlayerRef()) eng->AddShift(a, 0.2f, -0.2f, 0.0f);
+            }
+            ids += std::format("{}{:08X}", ids.empty() ? "" : ",", a->GetFormID());
+        }
+        logger::info("Scenes: offscreen sex between {}; victim {:08X}.", ids, a_victim ? a_victim->GetFormID() : 0);
+        SendModEvent("Animus_OnOffscreenSex", ids, 0.0f, a_victim);
+    }
+
     bool IsInScene(RE::Actor* a_actor)
     {
         if (!a_actor) return false;
         std::scoped_lock lk(g_lock);
         return FindByActor(a_actor->GetFormID()) != nullptr;
+    }
+
+    std::vector<RE::FormID> Participants()
+    {
+        std::scoped_lock        lk(g_lock);
+        std::vector<RE::FormID> out;
+        for (const auto& s : g_scenes) out.insert(out.end(), s.actors.begin(), s.actors.end());
+        return out;
     }
 
     bool IsVictim(RE::Actor* a_actor)
@@ -178,7 +221,8 @@ namespace Animus::Psyche::Scenes
 
     void WriteLegacyOrgasmDate(RE::Actor* a_actor)
     {
-        if (!a_actor) return;
+        static const bool hasPapyrusUtil = ::GetModuleHandleA("PapyrusUtil.dll") != nullptr;
+        if (!a_actor || !hasPapyrusUtil) return;
         auto handle = a_actor->CreateRefHandle();
         if (auto* task = SKSE::GetTaskInterface()) {
             task->AddTask([handle]() {

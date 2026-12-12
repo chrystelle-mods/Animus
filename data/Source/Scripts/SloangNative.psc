@@ -36,7 +36,7 @@ int function GetArousalInt(Actor who) global
     if !who
         return 0
     endif
-    return PapyrusUtil.ClampInt(Animus.GetArousal(who) as int, 0, 100)
+    return AnimusLegacyArousal.ClampFloat(Animus.GetArousal(who), 0.0, 100.0) as int
 endFunction
 
 float function GetExposure(Actor who) global

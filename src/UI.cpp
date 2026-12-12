@@ -5,6 +5,7 @@
 
 #include "Addiction.h"  // AddictionManager::CureAll (maintenance page)
 #include "Blackout.h"
+#include "Face.h"
 #include "Settings.h"
 #include "Psyche/Inspector.h"
 #include "SKSEMenuFramework.h"  // vendored: extern/SKSEMenuFramework (header-only, soft-links the DLL)
@@ -37,6 +38,16 @@ namespace
         changed |= ImGui::SliderInt("Blackout Chance", Animus::Settings::BlackoutChancePtr(), 0, 100, "%d%%");
         ImGui::TextWrapped("Chance of losing consciousness after each consumption once a blackout threshold "
                            "is reached.");
+
+        if (Animus::Face::Available()) {
+            auto& faces = Animus::Settings::Faces();
+            ImGui::SeparatorText("Facial Expressions");
+            changed |= ImGui::Checkbox("Drunk", &faces.drunk);
+            changed |= ImGui::Checkbox("High", &faces.high);
+            changed |= ImGui::Checkbox("Stoned", &faces.stoned);
+            changed |= ImGui::Checkbox("Wired", &faces.wired);
+            changed |= ImGui::Checkbox("Sexually frustrated", &faces.frustrated);
+        }
 
         if (changed) {
             Animus::Settings::Save();

@@ -1,44 +1,40 @@
 ;BEGIN FRAGMENT CODE - Do not edit anything between this and the end comment
 ;NEXT FRAGMENT INDEX 3
-Scriptname QF_AF_WakeUpInJailQuest_01 Extends Quest Hidden
+Scriptname QF_AnimusWakeUpInJailQuest_01 Extends Quest Hidden
 
 ;BEGIN FRAGMENT Fragment_1
 Function Fragment_1()
 ;BEGIN CODE
 Actor player = Game.GetPlayer()
 
-; Addiction Framework hands off at the instant of the blackout and does NOTHING visual — this scenario owns
-; the whole look. Pass out with the engine's own screen fade (Game.FadeOutGame survives ENB / Community
-; Shaders, unlike an image-space modifier). A scenario could stagger, play audio, etc. here first.
-Game.FadeOutGame(true, true, 0.0, 3.0)  ; fade to black over 3s
-Utility.Wait(3.5)                        ; let the fade finish + a beat of full black
+; Animus only starts this quest. Everything the player sees is up to the scenario, starting with the fade.
+player.PlayIdle(StaggerStart)
+FadeToBlackImod.Apply()
+Utility.Wait(2.5) ; let the fade finish
+FadeToBlackImod.PopTo(FadeToBlackHoldImod) ; keep the screen black
 
-; teleport under full black
+; move the player while the screen is black
 Faction crime = GetHoldCrimeFaction(player)
 If (crime)
-    crime.SendPlayerToJail(true, true)  ; remove inventory to the evidence chest, a "real" jail cell
+    crime.SendPlayerToJail(true, true)  ; gear goes to the evidence chest
 EndIf
 
-; woozy wake-up: first person + the get-up idle, revealed by the engine fade-in with the SleepyTimeFadeIn
-; wobble layered on top. (Tune to taste — the imod/engine-fade interaction is setup-dependent.)
+; fade back in to a first-person get-up
 Game.DisablePlayerControls(abLooking = true, abCamSwitch = true)
 Game.ForceFirstPerson()
-SleepyTimeFadeIn.Apply()                  ; woozy wobble overlay
-Game.FadeOutGame(false, true, 0.0, 2.0)   ; fade the black back in over 2s
+FadeToBlackHoldImod.PopTo(SleepyTimeFadeIn)
+FadeToBlackHoldImod.Remove()
 player.PlayIdle(Idle_1stPersonWoozyGetUpFromBed)
 Utility.Wait(3.0)
 Game.EnablePlayerControls()
-Self.Stop()  ; the next blackout's Start() re-runs this start-up stage
+Self.Stop()  ; required: no other blackout can happen while this quest is running
 ;END CODE
 EndFunction
 ;END FRAGMENT
 
 ;END FRAGMENT CODE - Do not edit anything between this and the begin comment
 
-; Walk the player's current-location parent chain; the first ancestor that is one of the nine hold
-; locations decides the jail. Fallback = Whiterun (covers a modded/no-location cell). Every form below is a
-; base-game (Skyrim.esm) property named EXACTLY after its editorID, so the CK's Auto-Fill fills them all at
-; once — NOT Game.GetFormFromFile (that would be a per-call Papyrus lookup for base-game forms).
+; The jail of the hold the player is in, or Whiterun's if that can't be told.
 Faction Function GetHoldCrimeFaction(Actor akPlayer)
     Location loc = akPlayer.GetCurrentLocation()
     int guard = 0
@@ -65,10 +61,10 @@ Faction Function GetHoldCrimeFaction(Actor akPlayer)
         loc = loc.GetParent()
         guard += 1
     EndWhile
-    Return CrimeFactionWhiterun  ; fallback: Whiterun
+    Return CrimeFactionWhiterun
 EndFunction
 
-; --- properties (name == editorID; use the CK's Auto-Fill) ---
+; Each property is named after its EditorID, so Auto-Fill in the Creation Kit fills them all.
 Location Property WhiterunHoldLocation   Auto
 Location Property HaafingarHoldLocation  Auto
 Location Property FalkreathHoldLocation  Auto
@@ -89,5 +85,8 @@ Faction Property CrimeFactionWinterhold  Auto
 Faction Property CrimeFactionEastmarch   Auto
 Faction Property CrimeFactionReach       Auto
 
+ImageSpaceModifier Property FadeToBlackImod  Auto
+ImageSpaceModifier Property FadeToBlackHoldImod  Auto
 ImageSpaceModifier Property SleepyTimeFadeIn              Auto
-Idle               Property Idle_1stPersonWoozyGetUpFromBed Auto
+Idle Property Idle_1stPersonWoozyGetUpFromBed Auto
+Idle Property StaggerStart  Auto

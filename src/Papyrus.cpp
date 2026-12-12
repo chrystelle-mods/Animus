@@ -1,5 +1,7 @@
 #include "Papyrus.h"
 
+#include "Psyche/Legacy.h"
+
 #include "Addiction.h"
 #include "Blackout.h"
 
@@ -185,5 +187,6 @@ bool Animus::Papyrus::Bind(RE::BSScript::IVirtualMachine* a_vm)
 
     logger::info("Animus: registered public API (Addiction.*).");
     BindPsyche(a_vm);
+    Psyche::Legacy::Bind(a_vm);
     return true;
 }

@@ -17,6 +17,7 @@ namespace
     std::map<std::string, bool> g_categories;
     int                         g_blackoutChance = 100;
     Animus::Settings::PsycheSettings g_psyche;
+    Animus::Settings::FaceSettings   g_faces;
 
     std::string Lower(std::string a_s)
     {
@@ -33,6 +34,7 @@ namespace Animus::Settings
         g_categories.clear();
         g_blackoutChance = 100;
         g_psyche         = {};
+        g_faces          = {};
 
         std::error_code ec;
         if (!fs::exists(kPath, ec)) {
@@ -50,6 +52,13 @@ namespace Animus::Settings
                     }
                 }
             }
+            if (auto p = j.find("faces"); p != j.end() && p->is_object()) {
+                g_faces.drunk      = p->value("drunk", g_faces.drunk);
+                g_faces.high       = p->value("high", g_faces.high);
+                g_faces.stoned     = p->value("stoned", g_faces.stoned);
+                g_faces.wired      = p->value("wired", g_faces.wired);
+                g_faces.frustrated = p->value("frustrated", g_faces.frustrated);
+            }
             if (auto p = j.find("psyche"); p != j.end() && p->is_object()) {
                 auto& s = g_psyche;
                 s.sameSexPercent     = std::clamp(p->value("sameSexPercent", s.sameSexPercent), 0, 100);
@@ -66,6 +75,7 @@ namespace Animus::Settings
                 s.reactToPlayerState = p->value("reactToPlayerState", s.reactToPlayerState);
                 s.cravingMessages    = p->value("cravingMessages", s.cravingMessages);
                 s.snPulls            = p->value("snPulls", s.snPulls);
+                s.snMemories         = p->value("snMemories", s.snMemories);
                 s.snNudges           = std::clamp(p->value("snNudges", s.snNudges), 0, 3);
             }
             logger::info("Settings: loaded (blackoutChance {}, {} category switch(es)).", g_blackoutChance,
@@ -82,6 +92,8 @@ namespace Animus::Settings
             std::scoped_lock lk(g_lock);
             j["blackoutChance"] = g_blackoutChance;
             j["categories"]     = g_categories;
+            j["faces"]          = { { "drunk", g_faces.drunk }, { "high", g_faces.high }, { "stoned", g_faces.stoned },
+                                    { "wired", g_faces.wired }, { "frustrated", g_faces.frustrated } };
             const auto& s       = g_psyche;
             j["psyche"]         = {
                 { "sameSexPercent", s.sameSexPercent }, { "bisexualPercent", s.bisexualPercent },
@@ -90,7 +102,8 @@ namespace Animus::Settings
                 { "worldEventStrength", s.worldEventStrength }, { "romance", s.romance },
                 { "approachMen", s.approachMen }, { "approachWomen", s.approachWomen },
                 { "spousesInterested", s.spousesInterested }, { "reactToPlayerState", s.reactToPlayerState },
-                { "cravingMessages", s.cravingMessages }, { "snPulls", s.snPulls }, { "snNudges", s.snNudges }
+                { "cravingMessages", s.cravingMessages }, { "snPulls", s.snPulls }, { "snMemories", s.snMemories },
+                { "snNudges", s.snNudges }
             };
         }
         try {
@@ -120,4 +133,6 @@ namespace Animus::Settings
     int* BlackoutChancePtr() { return &g_blackoutChance; }
 
     PsycheSettings& Psyche() { return g_psyche; }
+
+    FaceSettings& Faces() { return g_faces; }
 }

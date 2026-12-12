@@ -2,8 +2,11 @@
 
 #include "Addiction.h"
 #include "Blackout.h"
+#include "Face.h"
+#include "Settings.h"
 #include "Animus_API.h"  // the shipped interface definition (api/)
 #include "Psyche/Engine.h"
+#include "Psyche/Scenes.h"
 
 #include <algorithm>
 #include <cctype>
@@ -106,7 +109,8 @@ namespace
         {
             // Registered (activated by a config) ⟺ the name resolves to a non-zero group key. Inert roster
             // slots and unknown names never register a name → key 0.
-            return AddictionManager::GetSingleton()->KeyForName(a_category ? a_category : "") != 0;
+            const std::string name = a_category ? a_category : "";
+            return AddictionManager::GetSingleton()->KeyForName(name) != 0 && Settings::IsCategoryEnabled(name);
         }
         bool IsInAcuteStatus(const char* a_category) override
         {
@@ -186,9 +190,9 @@ namespace
             else if (t == "trade") E()->AddShift(subject, 0.1f * s, 0.0f, 0.0f);
             else if (t == "theft" || t == "robbed") E()->AddShift(subject, -0.2f * s, 0.2f * s, -0.2f * s);
             else if (t == "rescue") E()->NoteRescue(subject, cause);
-            else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID());
+            else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID(), "betrayed");
             else if (t == "scene" || t == "consensualscene") E()->AddShift(subject, 0.3f * s, -0.3f * s, 0.0f);
-            else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0);
+            else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0, "victim");
             else if (t == "pregnant" || t == "pregnancy") E()->AddShift(subject, 0.1f * s, 0.1f * s, 0.0f);
         }
         void AddStress(RE::Actor* a, float amount, std::uint32_t cue) override { E()->AddStress(a, std::clamp(amount, 0.0f, 100.0f) / 100.0f, cue); }
@@ -199,6 +203,16 @@ namespace
             Psyche::IdEntry e;
             e.kind = *k; e.target = target; e.strength = std::clamp(strength, 0.0f, 100.0f) / 100.0f;
             e.visibility = Psyche::ParseVisibility(S(vis)).value_or(Psyche::Visibility::Private);
+            E()->AddIdEntry(a, e);
+        }
+        void AddIdEntryWithMemory(RE::Actor* a, const char* kind, std::uint32_t target, float strength, const char* vis, const char* memory) override
+        {
+            auto k = Psyche::ParseIdKind(S(kind));
+            if (!a || !k) return;
+            Psyche::IdEntry e;
+            e.kind = *k; e.target = target; e.strength = std::clamp(strength, 0.0f, 100.0f) / 100.0f;
+            e.visibility = Psyche::ParseVisibility(S(vis)).value_or(Psyche::Visibility::Private);
+            e.note = S(memory);
             E()->AddIdEntry(a, e);
         }
         void NudgeMood(RE::Actor* a, float p, float act, float d) override { E()->AddShift(a, p / 100.0f, act / 100.0f, d / 100.0f); }
@@ -215,6 +229,12 @@ namespace
         void ReleaseBlackout(RE::Actor* a, const char* mod) override
         {
             if (a && a->IsPlayerRef()) BlackoutManager::GetSingleton()->Release(S(mod));
+        }
+        float GetFrustration(RE::Actor* a) override { return E()->Frustration(a) * 100.0f; }
+        void  HoldFace(RE::Actor* a, float seconds) override { Face::Hold(a, seconds); }
+        void  NotifyOffscreenSex(RE::Actor* const* actors, std::uint32_t count, RE::Actor* victim) override
+        {
+            if (actors) Psyche::Scenes::ReportOffscreen({ actors, actors + count }, victim);
         }
     };
 

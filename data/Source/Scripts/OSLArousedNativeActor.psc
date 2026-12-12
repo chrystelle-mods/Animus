@@ -6,5 +6,5 @@ Form[] Function GetAllEquippedArmor(Actor akActor) global
 EndFunction
 
 int[] Function GetActiveDeviceTypeIds(Actor akActor) global
-    return PapyrusUtil.IntArray(0)
+    return AnimusLegacyArousal.NoInts()
 EndFunction

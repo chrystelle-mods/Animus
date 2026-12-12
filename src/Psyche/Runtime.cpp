@@ -10,6 +10,7 @@
 #include "Psyche/World.h"
 #include "Settings.h"
 #include "SkyrimNet/Bridge.h"
+#include "SkyrimNet/Memories.h"
 
 #include <nlohmann/json.hpp>
 
@@ -41,6 +42,9 @@ namespace Animus::Psyche::Runtime
         std::unordered_map<RE::FormID, float>        g_firstPlayerRank;
         std::set<RE::FormID>                         g_intoxicated;
         std::set<RE::FormID>                         g_triggered;
+        std::set<RE::FormID>                         g_seen;         // checked since the load: state found then isn't news
+        std::unordered_map<RE::FormID, std::string>  g_moodEvent;    // the strong mood last reported
+        std::unordered_map<RE::FormID, float>        g_moodTime;
         std::unordered_map<RE::FormID, float>        g_giftTime;
         std::map<RE::FormID, float>                  g_dragonAttack;  // location → time
         std::set<std::pair<RE::FormID, RE::FormID>>  g_ownedLegacy;   // (actor, SLAX faction) Animus added
@@ -168,6 +172,17 @@ namespace Animus::Psyche::Runtime
             return "visibly intoxicated";
         }
 
+        // A mood strong enough for others to notice. a_scale < 1 asks whether it still holds.
+        std::string StrongMood(const Mood& a_m, float a_scale)
+        {
+            const float s = a_scale;
+            if (a_m.pleasure <= -0.4f * s && a_m.activation >= 0.45f * s && a_m.dominance >= -0.1f) return "furious";
+            if (a_m.activation >= 0.45f * s && a_m.dominance <= -0.4f * s) return "badly frightened";
+            if (a_m.pleasure <= -0.6f * s) return "in despair";
+            if (a_m.pleasure >= 0.6f * s && a_m.activation >= 0.2f * s) return "overjoyed";
+            return {};
+        }
+
         void UpdateActor(RE::Actor* a_actor, float a_now)
         {
             auto*       eng = Engine::GetSingleton();
@@ -209,19 +224,21 @@ namespace Animus::Psyche::Runtime
                 for (auto& [v, t] : g_watches) names.push_back(v);
                 const bool nudge = SkyrimNet::IsConnected() && cfg.snNudges > 0 && eng->HasState(a_actor);
                 if (nudge) {
-                    for (auto& v : Definitions::GetSingleton()->VectorNames()) names.push_back(v);
+                    for (auto& v : Definitions::GetSingleton()->VectorNames()) {
+                        if (!IsSocialVector(v)) names.push_back(v);
+                    }
                 }
                 std::sort(names.begin(), names.end());
                 names.erase(std::unique(names.begin(), names.end()), names.end());
                 for (const auto& v : names) {
-                    const float value = eng->Vector(a_actor, v);
+                    const float value = eng->Vector(a_actor, v, IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr);
                     auto&       last  = g_lastVector[{ a_actor->GetFormID(), v }];
                     for (auto& [wv, th] : g_watches) {
                         if (Normalize(wv) == v && last < th && value >= th) {
                             SendModEvent("Animus_OnVectorCrossed", v, value, a_actor);
                         }
                     }
-                    if (nudge && last < 85.0f && value >= 85.0f) {
+                    if (nudge && !IsSocialVector(v) && last < 85.0f && value >= 85.0f) {
                         static constexpr std::array<float, 4> kCooldown{ 0.0f, 4.0f, 2.0f, 1.0f };
                         auto& t = g_nudgeTime[{ a_actor->GetFormID(), v }];
                         if (a_now - t >= kCooldown[std::clamp(cfg.snNudges, 0, 3)]) {
@@ -244,6 +261,7 @@ namespace Animus::Psyche::Runtime
 
             // State-change events for SkyrimNet (Animus-held state only).
             const RE::FormID id = a_actor->GetFormID();
+            const bool       known = !g_seen.insert(id).second;
             const bool       intox = eng->IsIntoxicated(a_actor);
             if (intox && !g_intoxicated.contains(id)) {
                 g_intoxicated.insert(id);
@@ -253,7 +271,7 @@ namespace Animus::Psyche::Runtime
                     const float l = eng->SubstanceLevel(a_actor, s);
                     if (l > lvl) { lvl = l; best = s; }
                 }
-                SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), SubstanceDrunkWord(best)));
+                if (known) SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), SubstanceDrunkWord(best)));
             } else if (!intox && g_intoxicated.contains(id)) {
                 g_intoxicated.erase(id);
                 SkyrimNet::StateChange(a_actor, std::format("{} has sobered up.", a_actor->GetName()));
@@ -261,9 +279,24 @@ namespace Animus::Psyche::Runtime
             const bool trig = eng->IsTriggered(a_actor);
             if (trig && !g_triggered.contains(id)) {
                 g_triggered.insert(id);
-                SkyrimNet::StateChange(a_actor, std::format("{} is visibly shaken.", a_actor->GetName()));
+                if (known) SkyrimNet::StateChange(a_actor, std::format("{} is visibly shaken.", a_actor->GetName()));
             } else if (!trig) {
                 g_triggered.erase(id);
+            }
+            if (!player && eng->HasState(a_actor) && !a_actor->IsInCombat()) {
+                const auto        m    = eng->GetMood(a_actor);
+                const std::string mood = StrongMood(m, 1.0f);
+                auto&             last = g_moodEvent[id];
+                if (!mood.empty() && mood != last) {
+                    last = mood;
+                    auto& t = g_moodTime.try_emplace(id, -1000.0f).first->second;
+                    if (known && a_now - t >= 6.0f) {
+                        t = a_now;
+                        SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), mood));
+                    }
+                } else if (mood.empty() && StrongMood(m, 0.7f).empty()) {
+                    last.clear();
+                }
             }
 
             // Proximity cues for person-targeted Id entries.
@@ -325,7 +358,7 @@ namespace Animus::Psyche::Runtime
                     if (attacker->IsPlayerRef() && !victim->IsPlayerRef() && victim->IsHostileToActor(attacker)) {
                         auto* eng = Engine::GetSingleton();
                         if (eng->RelationshipRank(victim, attacker) >= 1.0f) {
-                            eng->BondToGrudge(victim, attacker->GetFormID());
+                            eng->BondToGrudge(victim, attacker->GetFormID(), "attacked");
                         }
                     }
                 }
@@ -477,6 +510,7 @@ namespace Animus::Psyche::Runtime
             holder->AddEventSink<RE::TESActorLocationChangeEvent>(Sinks::Get());
         }
         SkyrimNet::Connect();
+        SkyrimNet::Memories::Load();
         logger::info("Psyche: event sinks installed.");
     }
 
@@ -548,6 +582,17 @@ namespace Animus::Psyche::Runtime
             UpdateActor(player, now);
         }
 
+        if (SkyrimNet::IsConnected()) {
+            std::unordered_map<RE::FormID, std::string> busy;
+            for (const auto id : Scenes::Participants()) busy.emplace(id, "occupied with someone");
+            for (auto* a : actors) {
+                const auto* state = a->AsActorState();
+                if (state && state->GetLifeState() == RE::ACTOR_LIFE_STATE::kUnconcious) busy.insert_or_assign(a->GetFormID(), "unconscious");
+            }
+            busy.erase(player->GetFormID());
+            SkyrimNet::UpdateBusy(busy);
+        }
+
         // Nudity of the player raises arousal in nearby NPCs attracted to them.
         if (!ExternalArousal::Present() && Settings::Psyche().reactToPlayerState && !player->GetWornArmor(RE::BGSBipedObjectForm::BipedObjectSlot::kBody)) {
             for (auto* a : actors) {
@@ -562,6 +607,7 @@ namespace Animus::Psyche::Runtime
             g_maintainAccum = 0.0f;
             Engine::GetSingleton()->Maintain();
             PlayerIdFromAddiction();
+            SkyrimNet::Memories::Flush();
         }
     }
 
@@ -628,6 +674,10 @@ namespace Animus::Psyche::Runtime
         g_lastRank.clear();
         g_intoxicated.clear();
         g_triggered.clear();
+        g_seen.clear();
+        g_moodEvent.clear();
+        g_moodTime.clear();
+        SkyrimNet::UpdateBusy({});
         g_giftTime.clear();
         g_dragonAttack.clear();
         g_ownedLegacy.clear();

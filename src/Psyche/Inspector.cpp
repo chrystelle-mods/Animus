@@ -271,6 +271,7 @@ namespace Animus::Psyche::Inspector
             changed |= ImGui::Checkbox("Craving messages", &cfg.cravingMessages);
             ImGui::SeparatorText("SkyrimNet");
             changed |= ImGui::Checkbox("Pulls in decision prompts", &cfg.snPulls);
+            changed |= ImGui::Checkbox("Save lasting feelings as memories", &cfg.snMemories);
             changed |= ImGui::Combo("Nudges", &cfg.snNudges, kNudges, 4);
             if (changed) {
                 Settings::Save();
