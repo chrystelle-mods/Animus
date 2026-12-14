@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "attitudes": {
+    "amorous.subtle": {
+      "low": { "bold": "{name} lets their eyes linger on {target} a moment too long.", "shy": "{name} sometimes catches themselves looking at {target} and looks away." },
+      "medium": { "bold": "{name} finds reasons to talk with {target} and lets the small talk run long.", "shy": "{name} blushes around {target} and stumbles over their words." },
+      "high": { "bold": "{name} is plainly drawn to {target}: warm looks, lingering conversation, any excuse to stay close.", "shy": "{name} is smitten with {target} but can barely bring themselves to show it." }
+    },
+    "amorous.romantic": {
+      "low": { "bold": "{name} has a kind word for {target}'s looks or deeds now and then.", "shy": "{name} admires {target} quietly and offers the odd shy compliment." },
+      "medium": { "bold": "{name} courts {target} with compliments and flattery, praising their looks and deeds.", "shy": "{name} admires {target} openly in small, earnest compliments." },
+      "high": { "bold": "{name} courts {target} ardently: heartfelt compliments, flattery, talk of what they could be together.", "shy": "{name} is deeply taken with {target} and lets it show in tender, earnest words." }
+    },
+    "amorous.playful": {
+      "low": { "bold": "{name} teases {target} with a wink now and then.", "shy": "{name} slips the odd bit of innuendo into talk with {target}, then grins." },
+      "medium": { "bold": "{name} flirts with {target} through teasing, innuendo and winks, light and good-humoured.", "shy": "{name} flirts with {target} in sly jokes and suggestive looks." },
+      "high": { "bold": "{name} flirts shamelessly with {target}: constant teasing, double meanings, cheeky invitations.", "shy": "{name} can't stop dropping suggestive jokes around {target}, blushing at their own boldness." }
+    },
+    "amorous.lewd": {
+      "low": { "bold": "{name} makes the odd crude remark about {target}'s body.", "shy": "{name} stares at {target}'s body and mutters crude things under their breath." },
+      "medium": { "bold": "{name} catcalls {target} and makes crude, suggestive remarks about their body in rough language.", "shy": "{name} leers at {target} and lets crude remarks slip when they think they can get away with it." },
+      "high": { "bold": "{name} is openly lewd with {target}: catcalls, crude talk about their body, blunt propositions.", "shy": "{name} can barely hide their lust for {target}; crude remarks keep escaping them." }
+    },
+    "amorous.dragonblood": {
+      "low": { "bold": "{name} wonders aloud what it would be like to carry on the Dragonborn's bloodline.", "shy": "{name} privately dreams of bearing the Dragonborn's blood." },
+      "medium": { "bold": "{name} wants {target}'s child and says so: the honour of the dragon's blood in their family line.", "shy": "{name} longs for {target}'s child and hints at it, thinking of the honour of the bloodline." },
+      "high": { "bold": "{name} is fixated on having {target}'s child and urges it openly, as the greatest honour of their life.", "shy": "{name} aches to carry on {target}'s bloodline and can hardly speak of anything else." }
+    },
+    "crude.refined": "{name} speaks with care and good manners, never coarse.",
+    "crude.rough": "{name}'s everyday speech is rough: blunt, coarse and peppered with curses.",
+    "crude.vulgar": "{name} talks like a sailor: vulgar, foul-mouthed and crude about everything.",
+    "prudish.scandalised": "{name} is scandalised by nudity, revealing clothes and public affection, and lets it show.",
+    "prudish.appreciative": "{name} enjoys a bit of bare skin or a revealing outfit and isn't shy about noticing.",
+    "irritable.short": "{name} is short-fused: quick to take offence, curt and barbed when annoyed.",
+    "irritable.patient": "{name} is patient and slow to anger, answering rudeness with calm.",
+    "suspicious.hostile": {
+      "low": "{name} is wary of {target} as an outsider and watches them closely.",
+      "medium": "{name} distrusts {target} for being an outsider and lets suspicion colour every word.",
+      "high": "{name} openly despises {target} as an outsider, with slurs and hostility."
+    },
+    "suspicious.tolerant": "{name} doesn't care where {target} comes from, and is curious about their people.",
+    "judgemental.pitying": "{name} pities drunks, skooma users and gamblers, and talks to them with sad concern.",
+    "judgemental.mocking": "{name} mocks drunks, skooma users and gamblers behind their backs and to their faces.",
+    "judgemental.scornful": "{name} scorns drunks, skooma users and gamblers as worthless and says so.",
+    "reverent.respectful": {
+      "low": "{name} treats {target} with respect, knowing their deeds.",
+      "medium": "{name} respects {target} deeply and speaks to them with deference.",
+      "high": "{name} is in awe of {target}, the Dragonborn, and treats them with reverence."
+    },
+    "reverent.starstruck": {
+      "low": "{name} is a little starstruck around {target}.",
+      "medium": "{name} is a fan of {target} and gushes about their deeds.",
+      "high": "{name} adores {target} and hangs on their every word, an admirer through and through."
+    },
+    "fearful.wary": {
+      "low": "{name} is a little wary of {target}.",
+      "medium": "{name} is wary of {target}, the dangerous Dragonborn, and chooses their words carefully.",
+      "high": "{name} is guarded and nervous around {target}."
+    },
+    "fearful.terrified": {
+      "low": "{name} is afraid of {target}.",
+      "medium": "{name} is frightened of {target} and wants them gone, but dares not say it.",
+      "high": "{name} is terrified of {target}, the Dragonborn, and would agree to anything to avoid their anger."
+    },
+    "contemptuous.contemptuous": {
+      "low": "{name} looks down on {target}.",
+      "medium": "{name} sees {target} as a drunk and a wastrel and treats them with contempt.",
+      "high": "{name} openly despises {target} as a worthless addict and criminal."
+    },
+    "contemptuous.resentful": {
+      "low": "{name} resents {target}'s fame and what they stand for.",
+      "medium": "{name} resents {target}; whatever their deeds, they serve the wrong side.",
+      "high": "{name} bitterly resents {target} and hides it poorly."
+    }
+  }
+}

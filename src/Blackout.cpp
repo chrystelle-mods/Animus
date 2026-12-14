@@ -33,6 +33,47 @@ namespace
     constexpr float kFadeOutHoldSeconds    = 3.5f;   // fade-to-black before the default's time-skip
     constexpr float kFadeInSeconds         = 1.5f;   // Animus's own fade-in window before Idle (default path)
     constexpr float kHandoffSeconds        = 1.0f;   // Animus_OnBlackout -> outcome, so other mods can clean up
+    constexpr float kSkoomaTripHandoff     = 8.0f;   // Skyrim on Skooma starts its trip up to ~5.4s after the drink
+
+    constexpr const char*  kSkyrimOnSkooma  = "Skyrim On Skooma.esp";
+    constexpr RE::FormID   kSosMidTripID    = 0x000A40;  // SOS_MidTrip: 1 while a trip runs
+    constexpr RE::FormID   kSosSkoomaLands  = 0x0004FB;  // SOS_SkoomaLands
+
+    RE::TESGlobal* SosMidTrip()
+    {
+        static RE::TESGlobal* g = [] {
+            auto* dh = RE::TESDataHandler::GetSingleton();
+            return dh ? dh->LookupForm<RE::TESGlobal>(kSosMidTripID, kSkyrimOnSkooma) : nullptr;
+        }();
+        return g;
+    }
+
+    RE::BGSLocation* SosSkoomaLands()
+    {
+        static RE::BGSLocation* l = [] {
+            auto* dh = RE::TESDataHandler::GetSingleton();
+            return dh ? dh->LookupForm<RE::BGSLocation>(kSosSkoomaLands, kSkyrimOnSkooma) : nullptr;
+        }();
+        return l;
+    }
+
+    float HandoffSeconds() { return SosMidTrip() ? kSkoomaTripHandoff : kHandoffSeconds; }
+
+    // A Skyrim on Skooma trip can teleport the player and moves them back when it ends.
+    bool InSkoomaTrip(RE::PlayerCharacter* a_player)
+    {
+        if (auto* g = SosMidTrip(); g && g->value >= 1.0f) {
+            return true;
+        }
+        if (auto* lands = SosSkoomaLands()) {
+            for (auto* loc = a_player->GetCurrentLocation(); loc; loc = loc->parentLoc) {
+                if (loc == lands) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     constexpr float kMaxBlockSeconds       = 300.0f;
     constexpr float kDefaultBlockSeconds   = 60.0f;
     constexpr float kDefaultSkipHours      = 6.0f;   // "you were out for ~6 hours"
@@ -414,7 +455,7 @@ namespace Animus
     void BlackoutManager::OnBlackout(std::uint32_t a_category)
     {
         _begunCategory = a_category;
-        _handoffTimer  = kHandoffSeconds;
+        _handoffTimer  = HandoffSeconds();
     }
 
     bool BlackoutManager::OutcomeRunning() const
@@ -463,7 +504,7 @@ namespace Animus
             return false;
         }
         _begun        = true;
-        _handoffTimer = kHandoffSeconds;
+        _handoffTimer = HandoffSeconds();
         return true;
     }
 
@@ -557,6 +598,9 @@ namespace Animus
         }
         // (2) mounted (horse/creature) — teleporting off a mount is buggy.
         if (player->IsOnMount()) {
+            return false;
+        }
+        if (InSkoomaTrip(player)) {
             return false;
         }
         // cinematic kill-move — the camera/animation is engine-driven.

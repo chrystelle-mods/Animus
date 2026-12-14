@@ -1,0 +1,128 @@
+#include "SkoomaWhore.h"
+
+#include "DrinkIdle.h"
+#include "Settings.h"
+
+#include <algorithm>
+#include <filesystem>
+
+#include "SKSEMenuFramework.h"
+
+namespace ImGui = ImGuiMCP;
+
+namespace
+{
+    constexpr const char* kPlugin      = "SexLabSkoomaWhore.esp";
+    constexpr RE::FormID  kPatchMarker = 0x03A3E4;
+    constexpr RE::FormID  kDrugList    = 0x020C71;
+
+    RE::TESBoundObject* FindDrugIn(RE::TESObjectREFR* a_ref, RE::BGSListForm* a_list)
+    {
+        if (!a_ref || !a_list) {
+            return nullptr;
+        }
+        auto inv = a_ref->GetInventory([a_list](RE::TESBoundObject& a_obj) { return a_list->HasForm(&a_obj); });
+        for (auto& [obj, entry] : inv) {
+            if (obj && entry.first > 0) {
+                return obj;
+            }
+        }
+        return nullptr;
+    }
+}
+
+namespace Animus::SkoomaWhore
+{
+    bool IsPatched()
+    {
+        static const bool patched = [] {
+            auto* dh = RE::TESDataHandler::GetSingleton();
+            return dh && dh->LookupForm(kPatchMarker, kPlugin) != nullptr;
+        }();
+        return patched;
+    }
+
+    void PushSettings()
+    {
+        if (!IsPatched()) {
+            return;
+        }
+        auto*       dh = RE::TESDataHandler::GetSingleton();
+        const auto& s  = Settings::SkoomaWhore();
+        auto set = [dh](RE::FormID a_id, float a_value) {
+            if (auto* g = dh->LookupForm<RE::TESGlobal>(a_id, kPlugin)) {
+                g->value = a_value;
+            }
+        };
+        set(0x03A3EA, (s.effects && Settings::IsCategoryEnabled("skooma")) ? 1.0f : 0.0f);
+        set(0x03A3EB, std::max(0.25f, s.effectInterval));
+        set(0x03A3EC, static_cast<float>(std::clamp(s.highRiskChance, 0, 100)));
+        set(0x03A3E8, static_cast<float>(std::clamp(s.forcedDrugChance, 0, 100)));
+        set(0x03A3ED, s.visuals ? 1.0f : 0.0f);
+        set(0x03A3EE, static_cast<float>(std::clamp(s.lightVerminasPrice, 0, 2)));
+        set(0x03A3EF, static_cast<float>(std::clamp(s.lightMagesFriend, 0, 2)));
+        set(0x03A3F0, static_cast<float>(std::clamp(s.lightArchMage, 0, 2)));
+        set(0x03A3F1, s.scum ? 1.0f : 0.0f);
+        set(0x0237A4, s.comments ? 1.0f : 0.0f);
+    }
+
+    void CompelDrink()
+    {
+        if (!IsPatched()) {
+            return;
+        }
+        auto* dh     = RE::TESDataHandler::GetSingleton();
+        auto* drugs  = dh ? dh->LookupForm<RE::BGSListForm>(kDrugList, kPlugin) : nullptr;
+        auto* player = RE::PlayerCharacter::GetSingleton();
+        auto* eqm    = RE::ActorEquipManager::GetSingleton();
+        auto* drug   = (drugs && player) ? FindDrugIn(player, drugs) : nullptr;
+        if (!drug || !eqm) {
+            return;
+        }
+        if (auto* cmap = RE::ControlMap::GetSingleton(); cmap && !cmap->IsMovementControlsEnabled()) {
+            return;
+        }
+        eqm->EquipObject(player, drug, nullptr, 1, nullptr, true, false, true, false);
+        DrinkIdle::Play(player);
+    }
+
+    void __stdcall RenderTab()
+    {
+        auto& s       = Settings::SkoomaWhore();
+        bool  changed = false;
+
+        changed |= ImGui::Checkbox("Active withdrawal effects", &s.effects);
+        ImGui::TextWrapped("When heavily addicted, your vision periodically blurs and you either stumble or are "
+                           "compelled to drink a drug you carry.");
+        if (s.effects) {
+            changed |= ImGui::SliderFloat("Effect Interval (hours)", &s.effectInterval, 1.0f, 10.0f, "%.1f");
+        }
+        ImGui::Spacing();
+
+        changed |= ImGui::SliderInt("High Risk Chance", &s.highRiskChance, 0, 100, "%d%%");
+        ImGui::TextWrapped("Chance that a drug taken while barely addicted hooks you at once, jumping straight to a "
+                           "serious addiction");
+        changed |= ImGui::SliderInt("Forced Drugging Chance", &s.forcedDrugChance, 0, 100, "%d%%");
+        ImGui::TextWrapped("Chance of being forced to take a random drug when an assault begins");
+        ImGui::Spacing();
+
+        changed |= ImGui::Checkbox("Drug visual effects", &s.visuals);
+        if (s.visuals) {
+            const char* kLightItems = "Normal\0Light\0Off\0";
+            changed |= ImGui::Combo("Vaermina's Price", &s.lightVerminasPrice, kLightItems);
+            changed |= ImGui::Combo("Mage's Friend", &s.lightMagesFriend, kLightItems);
+            changed |= ImGui::Combo("The Arch Mage", &s.lightArchMage, kLightItems);
+        }
+        ImGui::Spacing();
+
+        changed |= ImGui::Checkbox("Addicts are treated as scum by guards and innkeepers.", &s.scum);
+        changed |= ImGui::Checkbox("People make humiliating comments about your addiction as you pass.", &s.comments);
+
+        if (changed) {
+            Settings::Save();
+            if (auto* task = SKSE::GetTaskInterface()) {
+                task->AddTask([] { PushSettings(); });
+            }
+        }
+    }
+}

@@ -2,6 +2,7 @@
 
 #include "Addiction.h"
 #include "Blackout.h"
+#include "DrinkIdle.h"
 #include "Face.h"
 #include "Settings.h"
 #include "Animus_API.h"  // the shipped interface definition (api/)
@@ -45,7 +46,7 @@ namespace
     // The concrete interface. A THIN export layer: every method forwards to AddictionManager, the same
     // singleton src/Papyrus.cpp's API_* natives call — no logic of its own. Main-thread only (documented
     // in the shipped header): these touch the manager, player, and magic effects.
-    class AnimusAPIImpl final : public AnimusAPI::IVAnimus5
+    class AnimusAPIImpl final : public AnimusAPI::IVAnimus6
     {
     public:
         std::uint32_t GetVersion() override { return AnimusAPI::kInterfaceVersionLatest; }
@@ -232,6 +233,7 @@ namespace
         }
         float GetFrustration(RE::Actor* a) override { return E()->Frustration(a) * 100.0f; }
         void  HoldFace(RE::Actor* a, float seconds) override { Face::Hold(a, seconds); }
+        void  PlayDrinkIdle(RE::Actor* a) override { DrinkIdle::Play(a); }
         void  NotifyOffscreenSex(RE::Actor* const* actors, std::uint32_t count, RE::Actor* victim) override
         {
             if (actors) Psyche::Scenes::ReportOffscreen({ actors, actors + count }, victim);

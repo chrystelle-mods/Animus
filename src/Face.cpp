@@ -2,7 +2,6 @@
 
 #include "Addiction.h"
 #include "OStimScene.h"
-#include "Psyche/Engine.h"
 #include "Settings.h"
 
 #include <algorithm>
@@ -39,7 +38,7 @@ namespace
     }
 
     // Returns false when nothing applies (fade to neutral).
-    bool Resolve(RE::PlayerCharacter* a_player, Expression& a_out)
+    bool Resolve(Expression& a_out)
     {
         const auto& cfg    = Animus::Settings::Faces();
         const auto* status = Animus::AddictionManager::GetSingleton();
@@ -61,15 +60,6 @@ namespace
             a_out        = {};
             a_out.mod[6] = a_out.mod[7] = 75.0f;
             return true;
-        }
-        if (cfg.frustrated) {
-            if (const float f = Animus::Psyche::Engine::GetSingleton()->Frustration(a_player); f > 0.1f) {
-                const float k = 0.3f + 0.7f * f;
-                a_out         = Simple(8, 40.0f * k);
-                a_out.mod[2] = a_out.mod[3] = 22.0f * k;
-                a_out.mod[4] = a_out.mod[5] = 18.0f * k;
-                return true;
-            }
         }
         return false;
     }
@@ -95,9 +85,10 @@ namespace
 
 namespace Animus::Face
 {
+    // SkyrimNet drives faces itself, so Animus stays out of it when SkyrimNet is loaded.
     bool Available()
     {
-        static const bool present = ::GetModuleHandleA("mfgfix.dll") != nullptr;
+        static const bool present = ::GetModuleHandleA("mfgfix.dll") != nullptr && ::GetModuleHandleA("SkyrimNet") == nullptr;
         return present;
     }
 
@@ -140,7 +131,7 @@ namespace Animus::Face
             return;
         }
         Expression target;
-        const bool want = !data->dialogueData && !OStimScene::PlayerInScene() && Resolve(player, target);
+        const bool want = !data->dialogueData && !OStimScene::PlayerInScene() && Resolve(target);
         if (!want && !g_active) {
             return;  // nothing to show and nothing of ours applied: never touch the face
         }

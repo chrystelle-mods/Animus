@@ -1,0 +1,13 @@
+{#
+  Animus attitudes: how this character talks, from the world attitude settings and their personality.
+  Own views only; lines aimed at the player name the player.
+#}
+{% if actorUUID and actorUUID != 0 %}
+{% if render_mode == "full" or render_mode == "thoughts" or render_mode == "action" %}
+{% set animus_attitudes = animus_attitudes_text(actorUUID) %}
+{% if length(animus_attitudes) > 0 %}
+## How {{ decnpc(actorUUID).name }} talks
+{{ animus_attitudes }}
+{% endif %}
+{% endif %}
+{% endif %}

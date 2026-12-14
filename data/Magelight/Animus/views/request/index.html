@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Animus Request</title>
+<style>
+  :root { --u: calc(100vh / 1080); }
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent !important; overflow: hidden;
+    pointer-events: none; color: #e6e6e6; font-family: 'Futura Condensed', 'Futura', 'Bahnschrift', 'Segoe UI', sans-serif; }
+  body { display: flex; align-items: flex-end; justify-content: center; }
+  .box { display: none; pointer-events: auto; margin-bottom: calc(var(--u) * 140); width: calc(var(--u) * 720);
+    background: rgba(0, 0, 0, .85); border: calc(var(--u) * 2) solid rgba(210, 210, 210, .8); padding: calc(var(--u) * 28) calc(var(--u) * 36) 0; }
+  .box.visible { display: block; }
+  .text { font-size: calc(var(--u) * 30); line-height: 1.4; text-align: center; margin-bottom: calc(var(--u) * 22); }
+  .row { display: flex; border-top: calc(var(--u) * 2) solid rgba(200, 200, 200, .35); margin: 0 calc(var(--u) * -36); }
+  button { flex: 1; background: transparent; border: 0; color: #a9a9a9; font: inherit; font-size: calc(var(--u) * 28);
+    padding: calc(var(--u) * 18) 0; cursor: pointer; outline: none; }
+  button + button { border-left: calc(var(--u) * 2) solid rgba(200, 200, 200, .35); }
+  button:focus { color: #fff; }
+  button.give:focus { background: rgba(60, 150, 35, .6); }
+  button.refuse:focus { background: rgba(165, 30, 22, .6); }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="text" id="text"></div>
+  <div class="row">
+    <button type="button" class="give" data-answer="give">Give</button>
+    <button type="button" class="refuse" data-answer="refuse">Refuse</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('box');
+  var text = document.getElementById('text');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('button'));
+  var token = '';
+  function answer(a) {
+    if (!token) { return; }
+    var t = token;
+    token = '';
+    box.classList.remove('visible');
+    if (typeof window.AnimusChoice === 'function') { window.AnimusChoice(t + '|' + a); }
+  }
+  window.animusShow = function (arg) {
+    var d = {};
+    try { d = JSON.parse(arg); } catch (e) { return; }
+    token = d.token || '';
+    text.textContent = d.body || '';
+    buttons[0].textContent = d.yes || 'Give';
+    buttons[1].textContent = d.no || 'Refuse';
+    box.classList.add('visible');
+    buttons[0].focus();
+  };
+  buttons.forEach(function (b) { b.addEventListener('click', function () { answer(b.getAttribute('data-answer')); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!token) { return; }
+    var i = buttons.indexOf(document.activeElement);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Tab' || e.key === 'a' || e.key === 'd') {
+      buttons[i === 0 ? 1 : 0].focus(); e.preventDefault();
+    } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'e') {
+      answer(buttons[i < 0 ? 0 : i].getAttribute('data-answer')); e.preventDefault();
+    } else if (e.key === 'Escape' || e.key === 'Tab') {
+      answer('refuse'); e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>

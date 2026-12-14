@@ -11,7 +11,7 @@ namespace SKSE
 
 namespace Animus::Psyche
 {
-    enum class WorldEventType : std::uint8_t { Death, DragonAttack, Battle, QuestOutcome, Funeral };
+    enum class WorldEventType : std::uint8_t { Death, DragonAttack, Battle, QuestOutcome, Victory };
 
     // One entry in the shared world event log (DESIGN §2.5). NPCs read it lazily when next evaluated.
     struct WorldEvent

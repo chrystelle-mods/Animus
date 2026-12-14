@@ -1,0 +1,11 @@
+{
+  "categories": {
+    "psilocybin": {
+      "archetype": "slow-onset-fast-fade",
+      "addictionThreshold": 101.0,
+      "addiction":  "none",
+      "withdrawal": "none",
+      "acute":      { "threshold": 2.0, "windowHours": 6.0, "effect": "Tripping" }
+    }
+  }
+}

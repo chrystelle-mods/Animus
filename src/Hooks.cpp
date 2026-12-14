@@ -1,8 +1,10 @@
 #include "Hooks.h"
 
 #include "Addiction.h"
+#include "DrinkIdle.h"
 #include "Face.h"
 #include "Psyche/Runtime.h"
+#include "StatusHud.h"
 
 namespace
 {
@@ -19,6 +21,8 @@ namespace
             Animus::AddictionManager::GetSingleton()->Tick(delta);
             Animus::Psyche::Runtime::Tick(delta);
             Animus::Face::Tick(delta);
+            Animus::DrinkIdle::Tick();
+            Animus::StatusHud::Tick();
             func();
         }
         static inline REL::Relocation<decltype(thunk)> func;

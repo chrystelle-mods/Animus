@@ -751,6 +751,15 @@
                             "Active effects only": false
                         },
                         {
+                            "condition": "HasMagicEffect",
+                            "requiredVersion": "1.0.0.0",
+                            "Magic effect": {
+                                "pluginName": "Animus.esm",
+                                "formID": "EDD"
+                            },
+                            "Active effects only": false
+                        },
+                        {
                             "condition": "FactionRank",
                             "requiredVersion": "1.0.0.0",
                             "Faction": {

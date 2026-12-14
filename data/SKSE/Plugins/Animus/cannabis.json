@@ -1,0 +1,12 @@
+{
+  "categories": {
+    "cannabis": {
+      "archetype": "slow-onset-slow-fade",
+      "addictionThreshold": 20.0,
+      "hoursToWithdrawal": 48.0,
+      "addiction":  { "detrimental": false, "effects": [ { "av": "HealRateMult", "max": 25.0 } ] },
+      "withdrawal": [ { "av": "MagickaRateMult", "max": 30.0 } ],
+      "acute":      { "threshold": 2.0, "windowHours": 3.0, "effect": "Stoned" }
+    }
+  }
+}

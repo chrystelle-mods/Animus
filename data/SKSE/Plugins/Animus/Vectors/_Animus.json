@@ -18,12 +18,14 @@
       "inputs": {
         "facet.Patience": -0.5, "facet.Forgivingness": -0.4, "facet.Gentleness": -0.4, "mood.activation": 0.4,
         "mood.pleasure": -0.3, "facet.Fearfulness": -0.2, "combat": 0.5, "stress": 0.2,
-        "target.grudge": 1.5, "target.relationship": -0.4
+        "target.grudge": 1.5, "target.relationship": -0.4,
+        "target.outsider": 0.3, "target.contemptuous": 0.3
       }
     },
     "flee": {
       "inputs": {
-        "facet.Fearfulness": 0.5, "mood.dominance": -0.4, "mood.activation": 0.3, "id.trauma": 1.5, "stress": 0.5
+        "facet.Fearfulness": 0.5, "mood.dominance": -0.4, "mood.activation": 0.3, "id.trauma": 1.5, "stress": 0.5,
+        "player.fearful": 0.6
       }
     },
     "approach": {
@@ -52,14 +54,16 @@
       "target": true,
       "inputs": {
         "facet.Fearfulness": 0.4, "facet.SocialBoldness": -0.3, "mood.dominance": -0.2, "stress": 0.2,
-        "target.trauma": 1.5, "target.grudge": 1.2, "target.relationship": -0.4, "target.bond": -0.8, "bias": -0.4
+        "target.trauma": 1.5, "target.grudge": 1.2, "target.relationship": -0.4, "target.bond": -0.8, "bias": -0.4,
+        "target.outsider": 0.3, "target.fearful": 1.0, "target.contemptuous": 0.5
       }
     },
     "help": {
       "target": true,
       "inputs": {
         "facet.Altruism": 0.4, "facet.Gentleness": 0.2, "mood.pleasure": 0.2, "stress": -0.2,
-        "target.bond": 1.2, "target.relationship": 0.6, "target.grudge": -1.5, "target.trauma": -1.0
+        "target.bond": 1.2, "target.relationship": 0.6, "target.grudge": -1.5, "target.trauma": -1.0,
+        "target.reverent": 0.8, "target.contemptuous": -0.6
       }
     }
   }

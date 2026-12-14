@@ -1,0 +1,13 @@
+{
+  "modId": "Animus",
+  "name": "Animus",
+  "minHost": "1.6.0",
+  "views": {
+    "request": {
+      "path": "views/request/index.html",
+      "layer": "popup",
+      "fullscreen": true,
+      "gamepad": "keys"
+    }
+  }
+}

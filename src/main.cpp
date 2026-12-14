@@ -8,9 +8,12 @@
 #include "Hooks.h"
 #include "OStimScene.h"
 #include "Papyrus.h"
+#include "SkoomaWhore.h"
+#include "StatusHud.h"
 #include "PluginAPI.h"
 #include "Settings.h"
 #include "UI.h"
+#include "Psyche/Attitudes.h"
 #include "Psyche/Definitions.h"
 #include "Psyche/Engine.h"
 #include "Psyche/Legacy.h"
@@ -19,6 +22,8 @@
 #include "Psyche/Scenes.h"
 #include "Psyche/World.h"
 #include "SkyrimNet/Memories.h"
+#include "SkyrimNet/Actions.h"
+#include "SkyrimNet/Signs.h"
 
 using namespace SKSE;
 using namespace SKSE::log;
@@ -54,6 +59,8 @@ namespace {
         Animus::Psyche::WorldLog::GetSingleton()->Save(a_intfc);
         Animus::Psyche::Runtime::Save(a_intfc);
         Animus::Psyche::Legacy::Save(a_intfc);
+        Animus::SkyrimNet::Signs::Save(a_intfc);
+        Animus::SkyrimNet::Actions::Save(a_intfc);
     }
     void LoadCallback(SKSE::SerializationInterface* a_intfc) {
         auto* af = Animus::AddictionManager::GetSingleton();
@@ -65,6 +72,8 @@ namespace {
             if (Animus::Psyche::WorldLog::GetSingleton()->LoadRecord(a_intfc, type, version)) continue;
             if (Animus::Psyche::Runtime::LoadRecord(a_intfc, type, version)) continue;
             if (Animus::Psyche::Legacy::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::SkyrimNet::Signs::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::SkyrimNet::Actions::LoadRecord(a_intfc, type, version)) continue;
             logger::warn("Animus: unexpected record {:08X}, skipping.", type);
         }
     }
@@ -76,6 +85,8 @@ namespace {
         Animus::Psyche::Scenes::Revert();
         Animus::Psyche::Legacy::Revert();
         Animus::SkyrimNet::Memories::Revert();
+        Animus::SkyrimNet::Signs::Revert();
+        Animus::SkyrimNet::Actions::Revert();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_msg) {
@@ -93,15 +104,19 @@ namespace {
             case SKSE::MessagingInterface::kNewGame:
                 Animus::AddictionManager::GetSingleton()->CureDisabledCategories();
                 Animus::Face::Reset();
+                Animus::StatusHud::Reset();
+                Animus::SkoomaWhore::PushSettings();
                 break;
             case SKSE::MessagingInterface::kDataLoaded:
                 Animus::Settings::Load();
                 Animus::Config::Load();          // parse JSON, register categories, stamp ENIT
                 Animus::BlackoutManager::GetSingleton()->Init();  // fade imods + scenario registry
                 Animus::UI::Register();           // SKSE Menu Framework page (no-op if absent)
+                Animus::SkoomaWhore::PushSettings();
                 Animus::CastingSpike::Install();  // consumption sink (player + NPCs)
                 Animus::Psyche::Definitions::GetSingleton()->Load();
                 Animus::Psyche::PersonalityStore::GetSingleton()->Load();
+                Animus::Psyche::Attitudes::Load();
                 Animus::Psyche::Runtime::OnDataLoaded();
                 logger::info("kDataLoaded reached — Animus is live.");
                 break;

@@ -22,9 +22,17 @@ namespace Animus::Settings
         bool high       = true;
         bool stoned     = true;
         bool wired      = true;
-        bool frustrated = true;
     };
     FaceSettings& Faces();
+
+    // HUD status icons; position on the 1280x720 HUD base, anchored top-left.
+    struct WidgetSettings
+    {
+        bool  stress      = true;
+        float x           = 140.0f;
+        float y           = 640.0f;
+    };
+    WidgetSettings& Widgets();
 
     // World, player and SkyrimNet settings (DESIGN §5). Fields are bound directly by the menu page.
     struct PsycheSettings
@@ -32,22 +40,78 @@ namespace Animus::Settings
         // World
         int   sameSexPercent      = 5;     // % of NPCs attracted only to their own sex
         int   bisexualPercent     = 10;    // % attracted to both
-        float worldLibido         = 0.0f;  // −50…+50, added to every NPC's libido when read
-        int   faithfulness        = 1;     // 0 Low, 1 Normal, 2 High
         bool  useBodyGender       = true;  // Use SoS / TNG gender
-        bool  worldEvents         = true;
-        int   worldEventStrength  = 1;     // 0 Low, 1 Normal, 2 High
-        // Player
-        bool  romance             = true;
-        bool  approachMen         = true;
-        bool  approachWomen       = true;
-        bool  spousesInterested   = true;
-        bool  reactToPlayerState  = true;
-        bool  cravingMessages     = true;
         // SkyrimNet
         bool  snPulls             = true;
         bool  snMemories          = true;  // lasting feelings saved as memories
         int   snNudges            = 2;     // 0 Off, 1 Rare, 2 Normal, 3 Often
+        bool  snSubstanceActions  = true;  // NPCs can choose to drink, smoke or take something
+        bool  snBuying            = true;  // ...and buy it from a merchant nearby
+        bool  snAskPlayer         = true;  // ...and ask the player for it (Magelight UI)
+        bool  snOnTheHouse        = false; // purchases cost them nothing
+        bool  snShortLivedEvents  = false; // their uses stay in the scene, not in event history and memories
     };
     PsycheSettings& Psyche();
+
+    // An attitude's world value: the player sees −50…+50, Attitudes::Multiplier turns it into ×0.5…×2.
+    struct AttitudeValue
+    {
+        float value = 0.0f;
+        int   flavor = 0;
+        bool  operator==(const AttitudeValue&) const = default;
+    };
+
+    // The toward-you line: Same as everyone, or its own value and flavor.
+    struct TowardYou
+    {
+        bool          custom = false;
+        AttitudeValue own{};
+        bool          operator==(const TowardYou&) const = default;
+    };
+
+    struct AttitudeSettings
+    {
+        // Amorous: value = intensity (multiplies libido), flavor = Subtle, Romantic, Playful, Lewd.
+        AttitudeValue amorous{ 0.0f, 0 };
+        TowardYou     amorousYou{};         // flavor 4 = Desires dragon blood
+        bool          amorousYouOff   = false;
+        bool          menToYou        = true;
+        bool          womenToYou      = true;
+        bool          spousesToYou    = true;
+        AttitudeValue crude{};
+        TowardYou     crudeYou{};
+        AttitudeValue prudish{};
+        TowardYou     prudishYou{};
+        AttitudeValue irritable{};
+        TowardYou     irritableYou{};
+        AttitudeValue suspicious{};
+        TowardYou     suspiciousYou{};
+        AttitudeValue judgemental{};
+        TowardYou     judgementalYou{};
+        AttitudeValue nosy{};
+        TowardYou     nosyYou{};
+        int           faithful        = 1;  // 0 Low, 1 Normal, 2 High
+        // Toward the Dragonborn
+        AttitudeValue reverent{};
+        AttitudeValue fearful{};
+        AttitudeValue contemptuous{};
+        bool          operator==(const AttitudeSettings&) const = default;
+    };
+    AttitudeSettings& Attitudes();
+
+    // Skooma Whore tab (only shown with the patched SexLabSkoomaWhore.esp); written into SW's globals.
+    struct SkoomaWhoreSettings
+    {
+        bool  effects            = true;
+        float effectInterval     = 1.0f;
+        int   highRiskChance     = 1;
+        int   forcedDrugChance   = 30;
+        bool  visuals            = true;
+        int   lightVerminasPrice = 0;   // 0 normal, 1 light, 2 off
+        int   lightMagesFriend   = 0;
+        int   lightArchMage      = 0;
+        bool  scum               = false;
+        bool  comments           = false;
+    };
+    SkoomaWhoreSettings& SkoomaWhore();
 }

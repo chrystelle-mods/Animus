@@ -6,6 +6,7 @@
 #include "Blackout.h"
 #include "Display.h"
 #include "Psyche/Engine.h"
+#include "SkyrimNet/Bridge.h"
 
 #include <algorithm>
 #include <cctype>
@@ -348,6 +349,12 @@ namespace Animus
         logger::info("BLACKOUT: cat={:08X} (window sum {:.2f} >= threshold {:.2f})", a_category, sum,
                      a_cat.blackoutThreshold);
         FireEvent("Animus_OnBlackout", a_category, sum);
+        if (auto* player = RE::PlayerCharacter::GetSingleton()) {
+            const std::string what = NameForKey(a_category);
+            const char*       he   = player->GetActorBase() && player->GetActorBase()->IsFemale() ? "she" : "he";
+            SkyrimNet::StateChange(player, what == "alcohol" ? std::format("{} drank so much that {} passed out.", player->GetName(), he)
+                                                             : std::format("{} took so much {} that {} passed out.", player->GetName(), what, he));
+        }
 
         // Hand off to the outcome selector (after a short delay): a scenario quest, or the default fade+skip.
         BlackoutManager::GetSingleton()->OnBlackout(a_category);

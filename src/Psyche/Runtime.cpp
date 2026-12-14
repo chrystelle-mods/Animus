@@ -1,4 +1,5 @@
 #include "Psyche/Runtime.h"
+#include "Psyche/Attitudes.h"
 #include "Psyche/ExternalArousal.h"
 #include "Psyche/Scenes.h"
 
@@ -11,6 +12,8 @@
 #include "Settings.h"
 #include "SkyrimNet/Bridge.h"
 #include "SkyrimNet/Memories.h"
+#include "SkyrimNet/Actions.h"
+#include "SkyrimNet/Signs.h"
 
 #include <nlohmann/json.hpp>
 
@@ -30,6 +33,9 @@ namespace Animus::Psyche::Runtime
         constexpr std::array<RE::FormID, 3> kMoodFactions{ 0xECE, 0xECF, 0xED0 };
         constexpr RE::FormID                kStressFaction = 0xED1;
         constexpr RE::FormID                kIntoxicationFaction = 0xED7;
+        constexpr RE::FormID                kReverentFaction = 0xEDA;
+        constexpr RE::FormID                kFearfulFaction = 0xEDB;
+        constexpr RE::FormID                kContemptuousFaction = 0xEDC;
 
         std::mutex                                   g_lock;
         float                                        g_accum = 0.0f;
@@ -50,6 +56,22 @@ namespace Animus::Psyche::Runtime
         std::set<std::pair<RE::FormID, RE::FormID>>  g_ownedLegacy;   // (actor, SLAX faction) Animus added
         std::map<RE::FormID, int>                    g_lastArousal;   // last sla_Arousal sent per actor
         std::map<RE::FormID, bool>                   g_lastNaked;
+        bool                                         g_helgenLogged = false;  // Alduin's attack, saved
+
+        constexpr RE::FormID kUnbound        = 0x03372B;  // MQ101
+        constexpr RE::FormID kHelgen         = 0x018A4A;  // HelgenLocation
+        constexpr RE::FormID kFalkreathHold  = 0x01676F;  // FalkreathHoldLocation
+
+        // Civil War city battles: CWSiegeObj runs once per city (Whiterun, then Solitude or Windhelm).
+        constexpr RE::FormID kSiegeQuest   = 0x096E71;  // CWSiegeObj
+        constexpr std::uint32_t kSiegeGate = 2;         // its CityGate alias
+        constexpr RE::FormID kWhiterun     = 0x018A56;
+        constexpr RE::FormID kSolitude     = 0x018A5A;
+        constexpr RE::FormID kWindhelm     = 0x018A57;
+        constexpr RE::FormID kSons         = 0x02BF9B;  // CWSonsFaction
+        constexpr RE::FormID kLegion       = 0x02BF9A;  // CWImperialFaction
+        RE::FormID           g_siegeCity   = 0;          // the city of the battle under way, saved
+        std::set<RE::FormID> g_battlesLogged;            // cities whose battle is logged, saved
 
         void SetRank(RE::Actor* a_actor, RE::TESFaction* a_faction, float a_value);
 
@@ -79,7 +101,7 @@ namespace Animus::Psyche::Runtime
 
         void UpdateLegacy(RE::Actor* a_actor)
         {
-            if (!Sla(0x03FC36)) return;  // no SexLabAroused.esm loaded
+            if (!Sla(0x03FC36) || IsChildActor(a_actor)) return;  // no SexLabAroused.esm loaded
             auto*      eng = Engine::GetSingleton();
             const auto p   = PersonalityStore::GetSingleton()->Get(a_actor);
             const float arousal = eng->Arousal(a_actor) * 100.0f;
@@ -143,6 +165,103 @@ namespace Animus::Psyche::Runtime
 
         RE::Actor* AsActor(RE::TESObjectREFR* a_ref) { return a_ref ? a_ref->As<RE::Actor>() : nullptr; }
 
+        // A disapproving mood hit, at most once every two game hours per NPC.
+        std::unordered_map<RE::FormID, float> g_disapproved;
+        void Disapprove(RE::Actor* a_actor, float a_now, float a_pleasure)
+        {
+            auto& t = g_disapproved.try_emplace(a_actor->GetFormID(), -1000.0f).first->second;
+            if (a_now - t < 2.0f) return;
+            t = a_now;
+            Engine::GetSingleton()->AddShift(a_actor, a_pleasure, 0.05f, 0.0f);
+        }
+
+        // Alduin's attack on Helgen, once per playthrough: from the moment the dragon appears in Unbound (stage 150),
+        // or when an intro-skipping mod moves the quest past it or completes it. Falkreath Hold feels it; all of
+        // Skyrim knows.
+        void LogHelgen()
+        {
+            if (g_helgenLogged) return;
+            auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(kUnbound);
+            if (!quest || (!quest->IsCompleted() && quest->GetCurrentStageID() < 150)) return;
+            g_helgenLogged = true;
+            WorldEvent we;
+            we.type     = WorldEventType::DragonAttack;
+            we.location = kFalkreathHold;
+            we.strength = 1.0f;
+            we.text     = "A dragon attacked Helgen and burned it to the ground.";
+            WorldLog::GetSingleton()->Add(we);
+            SkyrimNet::WorldKnowledge(we.text, "", "Dragon attack");
+            logger::info("World: logged the dragon attack on Helgen.");
+        }
+
+        RE::FormID CityOf(RE::TESObjectREFR* a_ref)
+        {
+            for (auto* loc = a_ref ? a_ref->GetEditorLocation() : nullptr; loc; loc = loc->parentLoc) {
+                const auto id = loc->GetFormID();
+                if (id == kWhiterun || id == kSolitude || id == kWindhelm) return id;
+            }
+            return 0;
+        }
+
+        // A city battle won by the player's side. The attacked city's residents always lose by it (Whiterun is
+        // attacked by the Stormcloaks; the final battle is the player's side attacking the other capital); the
+        // winning side's capital is pleased.
+        void LogCityBattle()
+        {
+            auto* quest = RE::TESForm::LookupByID<RE::TESQuest>(kSiegeQuest);
+            if (!quest) return;
+            if (quest->IsRunning()) {
+                if (auto ref = quest->GetAliasedRef(kSiegeGate).get(); ref) {
+                    if (const auto city = CityOf(ref.get())) g_siegeCity = city;
+                }
+            }
+            const bool won = quest->IsCompleted() || quest->GetCurrentStageID() >= 9000;
+            if (!won || !g_siegeCity || g_battlesLogged.contains(g_siegeCity)) return;
+            auto*      player = RE::PlayerCharacter::GetSingleton();
+            auto*      sons   = RE::TESForm::LookupByID<RE::TESFaction>(kSons);
+            if (!player || !sons) return;
+            const bool sonsWon     = player->IsInFaction(sons);
+            const bool sonsAttack  = g_siegeCity == kWhiterun || sonsWon;
+            const bool attackerWon = sonsAttack == sonsWon;
+            auto*      city        = RE::TESForm::LookupByID<RE::BGSLocation>(g_siegeCity);
+            const std::string name     = city ? city->GetName() : "the city";
+            const std::string attacker = sonsAttack ? "The Stormcloaks" : "The Imperial Legion";
+            const std::string winner   = sonsWon ? "the Stormcloaks" : "the Imperial Legion";
+            g_battlesLogged.insert(g_siegeCity);
+
+            WorldEvent battle;
+            battle.type     = WorldEventType::Battle;
+            battle.location = g_siegeCity;
+            battle.subject  = sonsWon ? kLegion : kSons;
+            battle.strength = 1.0f;
+            if (g_siegeCity == kWindhelm) {
+                battle.text = "The Imperial Legion took Windhelm and executed Ulfric Stormcloak. The rebellion is over.";
+            } else if (g_siegeCity == kSolitude) {
+                battle.text = "The Stormcloaks took Solitude and executed General Tullius. The Empire has been driven out of Skyrim.";
+            } else {
+                battle.text = attackerWon ? std::format("{} took {} after a bloody battle.", attacker, name)
+                                          : std::format("{} attacked {} and were driven back by {}.", attacker, name, winner);
+            }
+            WorldLog::GetSingleton()->Add(battle);
+            SkyrimNet::WorldKnowledge(battle.text, "", "Civil War");
+
+            WorldEvent victory;
+            victory.type     = WorldEventType::Victory;
+            victory.location = sonsWon ? kWindhelm : kSolitude;
+            victory.strength = 1.0f;
+            victory.text     = std::format("{} celebrates {}'s victory at {}.", sonsWon ? "Windhelm" : "Solitude", winner, name);
+            WorldLog::GetSingleton()->Add(victory);
+            logger::info("World: logged the battle for {} ({} won).", name, winner);
+            g_siegeCity = 0;
+        }
+
+        // Nosy: whether a visible change is noticed and talked about.
+        bool Noticed()
+        {
+            const float chance = Attitudes::NoticeChance();
+            return chance >= 1.0f || static_cast<float>(std::rand()) / RAND_MAX < chance;
+        }
+
         std::vector<RE::Actor*> LoadedActors()
         {
             std::vector<RE::Actor*> out;
@@ -169,6 +288,7 @@ namespace Animus::Psyche::Runtime
             if (a_sub == "alcohol") return "visibly drunk";
             if (a_sub == "skooma") return "visibly high on skooma";
             if (a_sub == "cannabis") return "visibly high";
+            if (a_sub == "psilocybin") return "visibly tripping on mushrooms";
             return "visibly intoxicated";
         }
 
@@ -199,6 +319,10 @@ namespace Animus::Psyche::Runtime
                 SetRank(a_actor, Faction(kMoodFactions[1]), ToPublic(m.activation));
                 SetRank(a_actor, Faction(kMoodFactions[2]), ToPublic(m.dominance));
                 SetRank(a_actor, Faction(kStressFaction), eng->Stress(a_actor) * 100.0f);
+                const auto r = Attitudes::TowardDragonborn(a_actor);
+                SetRank(a_actor, Faction(kReverentFaction), r.reverent * 100.0f);
+                SetRank(a_actor, Faction(kFearfulFaction), r.fearful * 100.0f);
+                SetRank(a_actor, Faction(kContemptuousFaction), r.contemptuous * 100.0f);
             }
             {
                 // Highest inebriating substance level, 0-100: drives drunk/drugged animations (OAR FactionRank).
@@ -208,7 +332,7 @@ namespace Animus::Psyche::Runtime
                     if (sub && sub->inebriating) intox = std::max(intox, eng->SubstanceLevel(a_actor, name));
                 }
                 SetRank(a_actor, Faction(kIntoxicationFaction), intox * 100.0f);
-                if (ExternalArousal::Present()) {
+                if (ExternalArousal::Present() && !IsChildActor(a_actor)) {
                     // Animus's own causes, added into the arousal mod's total.
                     const auto  m = eng->GetMood(a_actor);
                     const float c = 15.0f * intox - 15.0f * std::max(0.0f, -m.pleasure) - 10.0f * std::max(0.0f, -m.dominance) - 20.0f * eng->Stress(a_actor);
@@ -271,15 +395,15 @@ namespace Animus::Psyche::Runtime
                     const float l = eng->SubstanceLevel(a_actor, s);
                     if (l > lvl) { lvl = l; best = s; }
                 }
-                if (known) SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), SubstanceDrunkWord(best)));
+                if (known && Noticed()) SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), SubstanceDrunkWord(best)));
             } else if (!intox && g_intoxicated.contains(id)) {
                 g_intoxicated.erase(id);
-                SkyrimNet::StateChange(a_actor, std::format("{} has sobered up.", a_actor->GetName()));
+                if (Noticed()) SkyrimNet::StateChange(a_actor, std::format("{} has sobered up.", a_actor->GetName()));
             }
             const bool trig = eng->IsTriggered(a_actor);
             if (trig && !g_triggered.contains(id)) {
                 g_triggered.insert(id);
-                if (known) SkyrimNet::StateChange(a_actor, std::format("{} is visibly shaken.", a_actor->GetName()));
+                if (known && Noticed()) SkyrimNet::StateChange(a_actor, std::format("{} is visibly shaken.", a_actor->GetName()));
             } else if (!trig) {
                 g_triggered.erase(id);
             }
@@ -290,7 +414,7 @@ namespace Animus::Psyche::Runtime
                 if (!mood.empty() && mood != last) {
                     last = mood;
                     auto& t = g_moodTime.try_emplace(id, -1000.0f).first->second;
-                    if (known && a_now - t >= 6.0f) {
+                    if (known && a_now - t >= 6.0f && Noticed()) {
                         t = a_now;
                         SkyrimNet::StateChange(a_actor, std::format("{} is {}.", a_actor->GetName(), mood));
                     }
@@ -377,7 +501,7 @@ namespace Animus::Psyche::Runtime
                 // A dragon attacking a town or city.
                 auto* race = a->GetRace();
                 auto* loc  = a->GetCurrentLocation();
-                if (race && loc && race->HasKeywordString("ActorTypeDragon") &&
+                if (race && loc && loc->GetFormID() != kHelgen && race->HasKeywordString("ActorTypeDragon") &&
                     (loc->HasKeywordString("LocTypeCity") || loc->HasKeywordString("LocTypeTown"))) {
                     std::scoped_lock lk(g_lock);
                     const float      now = NowHours();
@@ -431,9 +555,14 @@ namespace Animus::Psyche::Runtime
                     }
                 }
 
-                // Named NPCs: the world log reaches family, friends and fellow residents.
-                auto* base = victim->GetActorBase();
-                if (base && base->IsUnique() && !victim->IsPlayerRef() && Settings::Psyche().worldEvents) {
+                // Named NPCs: the world log reaches family, friends and fellow residents. Named hostiles (bandit chiefs,
+                // necromancers, vampire lords) are aggressive by nature in their record and are left out; a townsperson
+                // who only turned on the player keeps their unaggressive base value and still counts.
+                auto* base       = victim->GetActorBase();
+                auto* av         = victim->AsActorValueOwner();
+                const bool named = base && base->IsUnique() && !victim->IsPlayerRef();
+                const bool hostile = av && av->GetBaseActorValue(RE::ActorValue::kAggression) >= 1.0f;
+                if (named && !hostile) {
                     WorldEvent we;
                     we.type       = WorldEventType::Death;
                     auto* loc     = victim->GetEditorLocation() ? victim->GetEditorLocation() : victim->GetCurrentLocation();
@@ -481,15 +610,6 @@ namespace Animus::Psyche::Runtime
                         eng->TriggerCue(a, (*kw)->GetFormID(), 1.0f);
                     }
                 }
-                // The player's cravings, as messages (never debuffs).
-                if (a->IsPlayerRef() && Settings::Psyche().cravingMessages && e->newLoc->HasKeywordString("LocTypeInn")) {
-                    for (const auto& entry : eng->IdEntries(a)) {
-                        if (entry.kind == IdKind::Addiction && Normalize(entry.substance) == "alcohol" && entry.strength > 0.2f) {
-                            Notify("You could really use a drink");
-                            break;
-                        }
-                    }
-                }
                 return RE::BSEventNotifyControl::kContinue;
             }
 
@@ -511,6 +631,7 @@ namespace Animus::Psyche::Runtime
         }
         SkyrimNet::Connect();
         SkyrimNet::Memories::Load();
+        SkyrimNet::Signs::Load();
         logger::info("Psyche: event sinks installed.");
     }
 
@@ -530,6 +651,17 @@ namespace Animus::Psyche::Runtime
             if (kwf->HasKeywordString("AnimusWeak")) potency *= 0.5f;
             if (kwf->HasKeywordString("AnimusStrong")) potency *= 1.5f;
         }
+        Engine::GetSingleton()->NotifyUse(a_actor, sub->name, potency);
+    }
+
+    void OnConsume(RE::Actor* a_actor, RE::IngredientItem* a_item)
+    {
+        if (!a_actor || !a_item) return;
+        const Substance* sub = Definitions::GetSingleton()->SubstanceForItem(a_item);
+        if (!sub) return;
+        float potency = 1.0f;
+        if (a_item->HasKeywordString("AnimusWeak")) potency *= 0.5f;
+        if (a_item->HasKeywordString("AnimusStrong")) potency *= 1.5f;
         Engine::GetSingleton()->NotifyUse(a_actor, sub->name, potency);
     }
 
@@ -593,20 +725,43 @@ namespace Animus::Psyche::Runtime
             SkyrimNet::UpdateBusy(busy);
         }
 
-        // Nudity of the player raises arousal in nearby NPCs attracted to them.
-        if (!ExternalArousal::Present() && Settings::Psyche().reactToPlayerState && !player->GetWornArmor(RE::BGSBipedObjectForm::BipedObjectSlot::kBody)) {
+        // Nudity of the player: arousal in nearby NPCs attracted to them, scaled by Prudish toward you; the scandalised
+        // take a mood hit instead.
+        if (!player->GetWornArmor(RE::BGSBipedObjectForm::BipedObjectSlot::kBody)) {
             for (auto* a : actors) {
-                if (a->GetPosition().GetDistance(player->GetPosition()) < 1000.0f) {
+                if (a->IsPlayerRef() || IsChildActor(a) || a->GetPosition().GetDistance(player->GetPosition()) >= 1000.0f) continue;
+                if (!ExternalArousal::Present()) {
                     const float att = Engine::GetSingleton()->Attraction(a, player);
-                    if (att > 0.0f) Engine::GetSingleton()->AddArousal(a, 0.02f * att);
+                    if (att > 0.0f) Engine::GetSingleton()->AddArousal(a, 0.02f * att * Attitudes::NudityArousalScale(a));
+                }
+                if (Attitudes::Scandalised(a, true)) Disapprove(a, now, -0.15f);
+            }
+        }
+
+        // Judgemental: someone visibly intoxicated nearby.
+        {
+            std::vector<RE::Actor*> drunk;
+            for (auto* a : actors) if (Engine::GetSingleton()->IsIntoxicated(a)) drunk.push_back(a);
+            if (Engine::GetSingleton()->IsIntoxicated(player)) drunk.push_back(player);
+            for (auto* a : actors) {
+                if (a->IsPlayerRef() || IsChildActor(a) || drunk.empty()) continue;
+                for (auto* d : drunk) {
+                    if (d == a || d->GetPosition().GetDistance(a->GetPosition()) >= 1000.0f) continue;
+                    const float j = Attitudes::Judgement(a, d->IsPlayerRef());
+                    if (j >= 1.3f) Disapprove(a, now, -0.05f * std::min(3.0f, j));
+                    break;
                 }
             }
         }
 
         if (g_maintainAccum >= 10.0f) {
             g_maintainAccum = 0.0f;
+            LogHelgen();
+            LogCityBattle();
             Engine::GetSingleton()->Maintain();
             PlayerIdFromAddiction();
+            SkyrimNet::Signs::Refresh();
+            SkyrimNet::Actions::Refresh();
             SkyrimNet::Memories::Flush();
         }
     }
@@ -614,7 +769,7 @@ namespace Animus::Psyche::Runtime
     void Save(SKSE::SerializationInterface* a_intfc)
     {
         std::scoped_lock lk(g_lock);
-        if (!a_intfc->OpenRecord('PSRT', 2)) return;
+        if (!a_intfc->OpenRecord('PSRT', 3)) return;
         a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_firstPlayerRank.size()));
         for (auto& [id, r] : g_firstPlayerRank) { a_intfc->WriteRecordData(id); a_intfc->WriteRecordData(r); }
         a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_watches.size()));
@@ -626,6 +781,10 @@ namespace Animus::Psyche::Runtime
         }
         a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_ownedLegacy.size()));
         for (auto& [a, f] : g_ownedLegacy) { a_intfc->WriteRecordData(a); a_intfc->WriteRecordData(f); }
+        a_intfc->WriteRecordData(static_cast<std::uint8_t>(g_helgenLogged ? 1 : 0));
+        a_intfc->WriteRecordData(g_siegeCity);
+        a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_battlesLogged.size()));
+        for (const auto id : g_battlesLogged) a_intfc->WriteRecordData(id);
     }
 
     bool LoadRecord(SKSE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version)
@@ -634,7 +793,10 @@ namespace Animus::Psyche::Runtime
         std::scoped_lock lk(g_lock);
         g_firstPlayerRank.clear();
         g_watches.clear();
-        if (a_version != 1 && a_version != 2) return true;
+        g_helgenLogged = false;
+        g_siegeCity    = 0;
+        g_battlesLogged.clear();
+        if (a_version < 1 || a_version > 3) return true;
         std::uint32_t n = 0;
         a_intfc->ReadRecordData(n);
         for (std::uint32_t i = 0; i < n; ++i) {
@@ -661,6 +823,18 @@ namespace Animus::Psyche::Runtime
                 if (a_intfc->ResolveFormID(a, ra) && a_intfc->ResolveFormID(f, rf)) g_ownedLegacy.insert({ ra, rf });
             }
         }
+        if (a_version >= 3) {
+            std::uint8_t helgen = 0;
+            a_intfc->ReadRecordData(helgen);
+            g_helgenLogged = helgen != 0;
+            a_intfc->ReadRecordData(g_siegeCity);
+            a_intfc->ReadRecordData(n);
+            for (std::uint32_t i = 0; i < n; ++i) {
+                RE::FormID id = 0;
+                a_intfc->ReadRecordData(id);
+                g_battlesLogged.insert(id);
+            }
+        }
         return true;
     }
 
@@ -683,5 +857,9 @@ namespace Animus::Psyche::Runtime
         g_ownedLegacy.clear();
         g_lastArousal.clear();
         g_lastNaked.clear();
+        g_disapproved.clear();
+        g_helgenLogged = false;
+        g_siegeCity    = 0;
+        g_battlesLogged.clear();
     }
 }

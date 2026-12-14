@@ -541,7 +541,7 @@ namespace Animus::Psyche
 
         static constexpr std::array<float, 3> kMonogamy{ 0.5f, 0.75f, 0.9f };
         const float sincerity = a_facets[static_cast<std::size_t>(Facet::Sincerity)];
-        s.monogamous = Hash01(seed, 104) < Clamp01(kMonogamy[std::clamp(cfg.faithfulness, 0, 2)] + 0.2f * sincerity);
+        s.monogamous = Hash01(seed, 104) < Clamp01(kMonogamy[std::clamp(Settings::Attitudes().faithful, 0, 2)] + 0.2f * sincerity);
 
         const auto F = [&](Facet x) { return a_facets[static_cast<std::size_t>(x)]; };
         s.exhibitionist = (F(Facet::Unconventionality) + F(Facet::SocialBoldness)) / 2.0f > 0.35f && Hash01(seed, 105) < 0.5f;

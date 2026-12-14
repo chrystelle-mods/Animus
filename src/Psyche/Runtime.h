@@ -16,6 +16,7 @@ namespace Animus::Psyche::Runtime
 
     // A consumable was used by an actor (the cast sink calls this for the player and NPCs).
     void OnConsume(RE::Actor* a_actor, RE::AlchemyItem* a_item);
+    void OnConsume(RE::Actor* a_actor, RE::IngredientItem* a_item);  // eaten, matched by keyword only
 
     void WatchVector(const std::string& a_vector, float a_threshold);
 

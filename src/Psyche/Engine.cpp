@@ -1,4 +1,5 @@
 #include "Psyche/Engine.h"
+#include "Psyche/Attitudes.h"
 #include "Psyche/ExternalArousal.h"
 #include "Psyche/Scenes.h"
 
@@ -51,12 +52,6 @@ namespace Animus::Psyche
             case L::kArchnemesis:  return -4.0f;
             default:               return 0.0f;
             }
-        }
-
-        float WorldStrength()
-        {
-            static constexpr std::array<float, 3> k{ 0.5f, 1.0f, 1.5f };
-            return k[std::clamp(Settings::Psyche().worldEventStrength, 0, 2)];
         }
 
         // Does this Id entry aim at the given actor (the actor itself, its base, a faction it is in, its race)?
@@ -191,7 +186,7 @@ namespace Animus::Psyche
 
     void Engine::ApplyWorld(RE::Actor* a_actor, ActorState& a_st)
     {
-        if (!Settings::Psyche().worldEvents || a_actor->IsPlayerRef()) {
+        if (a_actor->IsPlayerRef()) {
             a_st.worldCursor = WorldLog::GetSingleton()->LastId();
             return;
         }
@@ -203,7 +198,7 @@ namespace Animus::Psyche
         const auto p      = PersonalityStore::GetSingleton()->Get(a_actor);
         auto*      home   = a_actor->GetEditorLocation();
         auto*      base   = a_actor->GetActorBase();
-        const float scale = WorldStrength();
+        const float scale = 1.0f;
         const float sent  = 1.0f + 0.5f * F(p.facets, Facet::Sentimentality);
         const float fear  = 1.0f + 0.5f * F(p.facets, Facet::Fearfulness);
 
@@ -212,17 +207,12 @@ namespace Animus::Psyche
             const bool resident = where && home && LocationWithin(home, where);
             switch (e.type) {
             case WorldEventType::Death:
-            case WorldEventType::Funeral:
                 {
                     auto* victim = RE::TESForm::LookupByID<RE::TESNPC>(e.subject);
                     if (!victim || victim == base) break;
                     auto* rel  = base ? RE::BGSRelationship::GetRelationship(base, victim) : nullptr;
                     if (!rel && base) rel = RE::BGSRelationship::GetRelationship(victim, base);
                     const float rank = rel ? RankOf(rel) : -99.0f;
-                    if (e.type == WorldEventType::Funeral) {
-                        if (resident) a_st.shifts.push_back({ e.time, -0.05f * scale, 0.0f, 0.0f });
-                        break;
-                    }
                     if (rank >= 3.0f) {
                         a_st.shifts.push_back({ e.time, -0.6f * sent * scale, 0.2f * scale, -0.2f * scale });
                         IdEntry g;
@@ -251,6 +241,11 @@ namespace Animus::Psyche
             case WorldEventType::DragonAttack:
                 if (resident) {
                     a_st.shifts.push_back({ e.time, -0.3f * scale * e.strength, 0.4f * fear * scale * e.strength, -0.3f * fear * scale * e.strength });
+                }
+                break;
+            case WorldEventType::Victory:
+                if (resident) {
+                    a_st.shifts.push_back({ e.time, 0.25f * e.strength, 0.1f * e.strength, 0.15f * e.strength });
                 }
                 break;
             case WorldEventType::Battle:
@@ -555,8 +550,21 @@ namespace Animus::Psyche
         return rel ? RankOf(rel) : 0.0f;
     }
 
+    bool IsChildActor(RE::Actor* a_actor)
+    {
+        if (!a_actor) return false;
+        const auto named = [](const char* a_text) {
+            std::string s = a_text ? a_text : "";
+            std::ranges::transform(s, s.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+            return s.find("child") != std::string::npos;
+        };
+        const auto* race = a_actor->GetRace();
+        return a_actor->IsChild() || (race && (race->IsChildRace() || named(race->GetName()) || named(race->GetFormEditorID())));
+    }
+
     float Engine::Attraction(RE::Actor* a_actor, RE::Actor* a_target, bool a_romantic)
     {
+        if (IsChildActor(a_actor) || IsChildActor(a_target)) return 0.0f;
         if (!a_actor || !a_target) return 0.0f;
         const auto p = PersonalityStore::GetSingleton()->Get(a_actor);
         float men   = a_romantic ? p.sex.romanticMen : p.sex.attractMen;
@@ -574,7 +582,7 @@ namespace Animus::Psyche
         if (female && Settings::Psyche().useBodyGender && MaleAnatomy(a_target)) {
             att = std::max(women, men);
         }
-        if (a_target->IsPlayerRef() && Settings::Psyche().spousesInterested && IsPotentialSpouse(a_actor)) {
+        if (a_target->IsPlayerRef() && Attitudes::SpousesTowardPlayer() && IsPotentialSpouse(a_actor)) {
             att = std::max(att, 0.7f);
         }
         return Clamp01(att);
@@ -583,11 +591,12 @@ namespace Animus::Psyche
     float Engine::LibidoLocked(ActorState* a_st, const Personality& a_p) const
     {
         float lib = (a_st && a_st->libidoOverride >= 0.0f) ? a_st->libidoOverride : a_p.sex.libido;
-        return Clamp01(lib + Settings::Psyche().worldLibido / 100.0f);
+        return Clamp01(lib * Attitudes::LibidoMultiplier());
     }
 
     float Engine::Libido(RE::Actor* a_actor)
     {
+        if (IsChildActor(a_actor)) return 0.0f;
         const auto       p = PersonalityStore::GetSingleton()->Get(a_actor);
         std::scoped_lock lk(_lock);
         return LibidoLocked(Find(a_actor), p);
@@ -595,6 +604,7 @@ namespace Animus::Psyche
 
     float Engine::ArousalLocked(RE::Actor* a_actor, ActorState* a_st, const Personality& a_p, float a_now) const
     {
+        if (IsChildActor(a_actor)) return 0.0f;
         const float lib       = LibidoLocked(a_st, a_p);
         const float sinceDays = a_st ? (a_now - a_st->lastClimax) / 24.0f : 3.0f;
         float       baseline  = 0.5f * lib + lib * std::min(0.3f, std::max(0.0f, sinceDays) * 0.05f);
@@ -611,6 +621,7 @@ namespace Animus::Psyche
 
     float Engine::Arousal(RE::Actor* a_actor)
     {
+        if (IsChildActor(a_actor)) return 0.0f;
         if (float ext; ExternalArousal::Cached(a_actor, ext)) {
             return ext;
         }
@@ -627,6 +638,7 @@ namespace Animus::Psyche
     float Engine::Interest(RE::Actor* a_actor, RE::Actor* a_target)
     {
         if (!a_actor || !a_target || a_actor == a_target) return 0.0f;
+        if (a_target->IsPlayerRef() && !Attitudes::AllowedTowardPlayer(a_actor)) return 0.0f;
         const float att  = Attraction(a_actor, a_target, true);
         if (att <= 0.0f) return 0.0f;
         const float rank = RelationshipRank(a_actor, a_target);
@@ -645,7 +657,7 @@ namespace Animus::Psyche
         const float drink   = SubstanceLevel(a_actor, "alcohol");
         const Mood  m       = GetMood(a_actor);
         const float v = 0.3f + 0.25f * std::max(0.0f, rank) / 4.0f + 0.25f * bond + 0.2f * arousal + 0.1f * drink + 0.1f * m.pleasure - 0.5f * grudge;
-        return Clamp01(att * v);
+        return Clamp01(att * v * (a_target->IsPlayerRef() ? Attitudes::InterestTowardPlayerRatio() : 1.0f));
     }
 
     // ------------------------------------------------------------------ vectors
@@ -656,6 +668,9 @@ namespace Animus::Psyche
         const auto* def = Definitions::GetSingleton()->FindVector(a_vector);
         if (!def || !a_actor) {
             return 50.0f;
+        }
+        if (const auto v = Normalize(a_vector); (v == "arousal" || v == "approach") && (IsChildActor(a_actor) || IsChildActor(a_target))) {
+            return 0.0f;
         }
         if (!def->target) {
             a_target = nullptr;
@@ -683,6 +698,8 @@ namespace Animus::Psyche
             }
             arousal = ArousalLocked(a_actor, st, p, now);
         }
+        auto& patience = eff[static_cast<std::size_t>(Facet::Patience)];
+        patience = Attitudes::Patience(a_actor, patience, a_target && a_target->IsPlayerRef());
 
         auto input = [&](const std::string& key) -> float {
             const auto dot = key.find('.');
@@ -693,6 +710,14 @@ namespace Animus::Psyche
             if (head == "factor") { auto i = ParseFactor(tail); return i ? FactorOf(eff, *i) : 0.0f; }
             if (head == "mood") { auto d = ParseMood(tail); return d ? mood.Get(*d) : 0.0f; }
             if (head == "acute") { auto it = levels.find(Normalize(tail)); return it == levels.end() ? 0.0f : it->second; }
+            if (head == "player") {
+                // The Dragonborn attitudes while the player is close, for untargeted vectors (flee).
+                auto* pc = RE::PlayerCharacter::GetSingleton();
+                if (!pc || pc == a_actor || pc->GetPosition().GetDistance(a_actor->GetPosition()) > 1500.0f) return 0.0f;
+                const auto r = Attitudes::TowardDragonborn(a_actor);
+                const auto t = Normalize(tail);
+                return t == "reverent" ? r.reverent : t == "fearful" ? r.fearful : t == "contemptuous" ? r.contemptuous : 0.0f;
+            }
             if (head == "stress") return stress;
             if (head == "combat") return combat;
             if (head == "arousal") return arousal;
@@ -733,6 +758,12 @@ namespace Animus::Psyche
                 if (t == "hurt") return 1.0f - HealthRatio(a_target);
                 if (t == "armed") return a_target->IsWeaponDrawn() ? 1.0f : 0.0f;
                 if (t == "aroused") return Arousal(a_target);
+                if (t == "outsider") return Attitudes::Outsider(a_actor, a_target);
+                if (t == "reverent" || t == "fearful" || t == "contemptuous") {
+                    if (!a_target->IsPlayerRef()) return 0.0f;
+                    const auto r = Attitudes::TowardDragonborn(a_actor);
+                    return t == "reverent" ? r.reverent : t == "fearful" ? r.fearful : r.contemptuous;
+                }
                 if (t == "trauma") {
                     float sum = 0.0f;
                     for (const auto& e : snap.id) {
@@ -766,11 +797,7 @@ namespace Animus::Psyche
             float gate = 0.0f;
             if (a_target) {
                 gate = Attraction(a_actor, a_target);
-                if (a_target->IsPlayerRef()) {
-                    const auto& cfg = Settings::Psyche();
-                    const bool  male = MaleAnatomy(a_actor) || (a_actor->GetActorBase() && a_actor->GetActorBase()->GetSex() == RE::SEX::kMale);
-                    if (!cfg.romance || (male ? !cfg.approachMen : !cfg.approachWomen)) gate = 0.0f;
-                }
+                if (a_target->IsPlayerRef() && !Attitudes::AllowedTowardPlayer(a_actor)) gate = 0.0f;
             } else {
                 gate = std::max(p.sex.attractMen, p.sex.attractWomen);
             }
@@ -842,6 +869,7 @@ namespace Animus::Psyche
 
     void Engine::AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why)
     {
+        if (a_why == "victim" && IsChildActor(a_actor)) return;
         if (!a_actor || a_amount <= 0.0f) return;
         const auto  p   = PersonalityStore::GetSingleton()->Get(a_actor);
         const float now = NowHours();
@@ -986,6 +1014,7 @@ namespace Animus::Psyche
 
     void Engine::AddArousal(RE::Actor* a_actor, float a_amount)
     {
+        if (IsChildActor(a_actor)) return;
         if (!a_actor) return;
         if (ExternalArousal::Present()) {
             ExternalArousal::Add(a_actor, a_amount * GetArousalGain(a_actor));
@@ -1003,6 +1032,7 @@ namespace Animus::Psyche
 
     void Engine::SetArousal(RE::Actor* a_actor, float a_value)
     {
+        if (IsChildActor(a_actor)) return;
         if (!a_actor) return;
         if (ExternalArousal::Present()) {
             ExternalArousal::Set(a_actor, a_value);
@@ -1017,6 +1047,7 @@ namespace Animus::Psyche
 
     void Engine::RegisterClimax(RE::Actor* a_actor, bool a_moodShift)
     {
+        if (IsChildActor(a_actor)) return;
         if (!a_actor) return;
         {
             std::scoped_lock lk(_lock);
@@ -1168,9 +1199,10 @@ namespace Animus::Psyche
         if (p.sex.attractMen > 0.3f && p.sex.attractWomen > 0.3f) return 2;
         return p.sex.attractWomen > p.sex.attractMen ? 1 : 0;
     }
+    // NPCs only: the player's mind is the player's own.
     float Engine::Frustration(RE::Actor* a)
     {
-        if (!a) return 0.0f;
+        if (!a || a->IsPlayerRef()) return 0.0f;
         const float want = std::clamp((Arousal(a) - 0.5f) / 0.5f, 0.0f, 1.0f);
         const float wait = std::clamp((HoursSinceClimax(a) - 24.0f) / 72.0f, 0.0f, 1.0f);
         return want * wait;

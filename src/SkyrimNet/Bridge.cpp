@@ -1,11 +1,14 @@
 #include "SkyrimNet/Bridge.h"
 
+#include "Psyche/Attitudes.h"
 #include "Psyche/Definitions.h"
 #include "Psyche/Engine.h"
 #include "Psyche/Personality.h"
 #include "Psyche/Runtime.h"
 #include "Settings.h"
 #include "SkyrimNet/PublicAPI.h"
+#include "SkyrimNet/Actions.h"
+#include "SkyrimNet/Signs.h"
 
 #include <nlohmann/json.hpp>
 
@@ -76,6 +79,7 @@ namespace Animus::SkyrimNet
                 if (name == "alcohol") out.emplace_back(Band(lvl, "a little tipsy from alcohol", "drunk on alcohol", "very drunk on alcohol"));
                 else if (name == "skooma") out.emplace_back(Band(lvl, "buzzing from skooma", "high on skooma", "flying on skooma"));
                 else if (name == "cannabis") out.emplace_back(Band(lvl, "mellow", "high", "very high"));
+                else if (name == "psilocybin") out.emplace_back(Band(lvl, "a little dreamy from mushrooms", "tripping on mushrooms", "deep in a mushroom trip"));
                 else out.push_back(std::string(Band(lvl, "slightly affected by ", "under the influence of ", "heavily under the influence of ")) + name);
             }
             return out;
@@ -199,8 +203,9 @@ namespace Animus::SkyrimNet
                 else if (e.strength > 0.3f) out += std::format("- {} still grieves for {}.\n", who, target);
                 break;
             case IdKind::Addiction:
-                if (spike > 0.2f || e.strength > 0.6f) out += std::format("- {} craves {}{}.\n", who, target, spike > 0.2f ? " badly right now" : "");
-                else if (e.strength > 0.3f) out += std::format("- {} struggles with {}.\n", who, target);
+                if (spike > 0.2f) out += std::format("- {} is addicted to {} and craves it badly right now.\n", who, target);
+                else if (e.strength > 0.6f) out += std::format("- {} is badly addicted to {} and craves it.\n", who, target);
+                else if (e.strength > 0.3f) out += std::format("- {} is addicted to {} and uses it often.\n", who, target);
                 break;
             case IdKind::Grudge:
                 if (e.strength > 0.3f) out += std::format("- {} holds a grudge against {}.\n", who, target);
@@ -247,6 +252,7 @@ namespace Animus::SkyrimNet
         auto*       eng  = Engine::GetSingleton();
         const auto  who  = Name(a_actor);
         std::string out  = IntoxicationText(a_actor, true);
+        out += Signs::Text(a_actor);
         if (!a_actor->IsPlayerRef()) {
             const auto mood = eng->GetMood(a_actor);
             if (mood.pleasure <= -0.5f) out += std::format("- {} looks unhappy.\n", who);
@@ -443,7 +449,12 @@ namespace Animus::SkyrimNet
             reg("animus_state_text", "Animus: this NPC's mood, Id and intoxication as prose", [](RE::Actor* a) { return StateText(a); });
             reg("animus_visible_text", "Animus: what others can see or know about this character", [](RE::Actor* a) { return VisibleText(a); });
             reg("animus_pulls", "Animus: high vectors as worded tendencies", [](RE::Actor* a) { return PullsText(a); });
+            reg("animus_carried_substances", "Animus: drinks and other substances this character carries", [](RE::Actor* a) { return Actions::Carried(a); });
             reg("animus_inline", "Animus: state and strongest urges in one line", [](RE::Actor* a) { return InlineText(a); });
+            reg("animus_attitudes_text", "Animus: how this NPC talks, from the world attitudes", [](RE::Actor* a) { return Attitudes::Text(a); });
+            reg("animus_reverent", "Animus: Reverent toward the player 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Attitudes::TowardDragonborn(a).reverent * 100.0f)); });
+            reg("animus_fearful", "Animus: Fearful toward the player 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Attitudes::TowardDragonborn(a).fearful * 100.0f)); });
+            reg("animus_contemptuous", "Animus: Contemptuous toward the player 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Attitudes::TowardDragonborn(a).contemptuous * 100.0f)); });
             reg("animus_stress", "Animus: stress 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Stress(a) * 100.0f)); });
             reg("animus_arousal", "Animus: arousal 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Arousal(a) * 100.0f)); });
             reg("animus_intoxicated", "Animus: 1 if visibly intoxicated", [](RE::Actor* a) { return std::string(Engine::GetSingleton()->IsIntoxicated(a) ? "1" : "0"); });
@@ -463,6 +474,12 @@ namespace Animus::SkyrimNet
                 reg(name.c_str(), "Animus: effective facet 0-100", [i](RE::Actor* a) {
                     return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->EffectiveFacets(a)[i])));
                 });
+            }
+        }
+        Actions::Register();
+        if (PublicRegisterEventCallback) {
+            for (const char* type : { "dialogue", "dialogue_player_text", "dialogue_player_stt" }) {
+                PublicRegisterEventCallback(type, [](const char* json) { Signs::OnDialogue(json); });
             }
         }
         logger::info("SkyrimNet: connected (API v{}); Animus decorators registered.", version);

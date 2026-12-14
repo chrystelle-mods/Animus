@@ -84,8 +84,9 @@ namespace AnimusAPI
         kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAnimus3)
         kInterfaceVersion4 = 4,  // adds the NPC model: personality, mood, vectors, Id, arousal (IVAnimus4)
         kInterfaceVersion5 = 5,  // adds blackouts, frustration and face holding (IVAnimus5)
+        kInterfaceVersion6 = 6,  // adds PlayDrinkIdle (IVAnimus6)
 
-        kInterfaceVersionLatest = kInterfaceVersion5,
+        kInterfaceVersionLatest = kInterfaceVersion6,
     };
 
     // Animus's SKSE plugin name — the sender to filter on (mechanism B) and the DLL to look up (mechanism A).
@@ -267,7 +268,7 @@ namespace AnimusAPI
         virtual bool BlockBlackout(RE::Actor* a_actor, const char* a_modName, float a_seconds) = 0;
         virtual void ReleaseBlackout(RE::Actor* a_actor, const char* a_modName) = 0;
 
-        // 0-100: aroused, and a long time without release.
+        // NPCs, 0-100: aroused, and a long time without release. Always 0 for the player.
         [[nodiscard]] virtual float GetFrustration(RE::Actor* a_actor) = 0;
         // Your mod is driving this actor's facial expression: Animus leaves it alone for a_seconds. Call again
         // while you still need it.
@@ -280,6 +281,14 @@ namespace AnimusAPI
         // at the inn."). {name}, {he}, {him} and {his} stand for the target.
         virtual void AddIdEntryWithMemory(RE::Actor* a_actor, const char* a_kind, std::uint32_t a_targetFormID, float a_strength,
                                           const char* a_visibility, const char* a_memory) = 0;
+    };
+
+    // v6 — the drink idle. Main-thread only.
+    class IVAnimus6 : public IVAnimus5
+    {
+    public:
+        // Sheathe, play the drink-potion idle, then return to the default idle. Any actor. Plays the animation only.
+        virtual void PlayDrinkIdle(RE::Actor* a_actor) = 0;
     };
 }
 
@@ -360,6 +369,14 @@ namespace AnimusAPI
     {
         static IVAnimus5* cached =
             static_cast<IVAnimus5*>(RequestAPIRaw(kInterfaceVersion5));
+        return cached;
+    }
+
+    // Acquire the v6 interface (drink idle). Cached. nullptr = Animus absent OR older than v6.
+    [[nodiscard]] inline IVAnimus6* GetAPI6()
+    {
+        static IVAnimus6* cached =
+            static_cast<IVAnimus6*>(RequestAPIRaw(kInterfaceVersion6));
         return cached;
     }
 }

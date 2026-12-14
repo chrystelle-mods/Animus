@@ -42,6 +42,10 @@ set(sources
     src/UI.cpp
     src/PluginAPI.cpp
     src/Settings.cpp
+    src/DrinkIdle.cpp
+    src/SkoomaWhore.cpp
+    src/StatusHud.cpp
+    src/StressFear.cpp
     src/Psyche/Model.cpp
     src/Psyche/Personality.cpp
     src/Psyche/Definitions.cpp
@@ -54,8 +58,11 @@ set(sources
     src/Psyche/ExternalArousal.cpp
     src/Psyche/Legacy.cpp
     src/Psyche/Scenes.cpp
+    src/Psyche/Attitudes.cpp
     src/SkyrimNet/Bridge.cpp
     src/SkyrimNet/Memories.cpp
+    src/SkyrimNet/Signs.cpp
+    src/SkyrimNet/Actions.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED ${sources}

@@ -81,6 +81,7 @@ namespace
         { "High",   0x840 },
         { "Stoned", 0x841 },
         { "Wired",  0x842 },
+        { "Tripping", 0xEDE },
     };
 
     constexpr RE::FormID kIntoxicatedKeyword = 0x815;  // AnimusIntoxicated (marks which acute effects intoxicate)
@@ -207,6 +208,18 @@ namespace
             return nullptr;
         }
         return RE::TESForm::LookupByEditorID<T>(a_ref);  // best-effort (needs a runtime EditorID cache)
+    }
+
+    // A "Plugin.esp|0xID" ref whose plugin is in the load order (always true for an EditorID ref).
+    bool PluginLoaded(const std::string& a_ref)
+    {
+        const auto bar = a_ref.find('|');
+        if (bar == std::string::npos) {
+            return true;
+        }
+        auto* dh = RE::TESDataHandler::GetSingleton();
+        const std::string name = a_ref.substr(0, bar);
+        return dh && (dh->LookupLoadedModByName(name) || dh->LookupLoadedLightModByName(name));
     }
 
     bool LookupActorValue(const std::string& a_name, RE::ActorValue& a_out)
@@ -772,7 +785,11 @@ namespace Animus
         for (auto& [form, rc] : rawConsumables) {
             auto* alch = ResolveForm<RE::AlchemyItem>(form);
             if (!alch) {
-                logger::error("Config: consumable '{}' did not resolve to an AlchemyItem — skipping.", form);
+                if (!PluginLoaded(form)) {
+                    logger::info("Config: consumable '{}' skipped, its plugin isn't loaded.", form);
+                } else {
+                    logger::error("Config: consumable '{}' did not resolve to an AlchemyItem — skipping.", form);
+                }
                 continue;
             }
 

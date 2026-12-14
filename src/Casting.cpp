@@ -1,10 +1,28 @@
 #include "Casting.h"
 
 #include "Addiction.h"
+#include "Psyche/Definitions.h"
 #include "Psyche/Runtime.h"
+#include "SkyrimNet/Actions.h"
 
 namespace
 {
+    // An item without an ENIT addiction stamp still counts for the player when the NPC model knows it by keyword
+    // (KID tags: AnimusCannabis, AnimusPsilocybin, …) and that substance has an active player category.
+    void RelayKeywordUse(RE::TESForm* a_item, const RE::BGSKeywordForm* a_keywords)
+    {
+        const auto* sub = Animus::Psyche::Definitions::GetSingleton()->SubstanceForItem(a_item);
+        auto*       mgr = Animus::AddictionManager::GetSingleton();
+        if (!sub || !mgr->CategoryByName(sub->name)) {
+            return;
+        }
+        float potency = 1.0f;
+        if (a_keywords && a_keywords->HasKeywordString("AnimusWeak")) potency *= 0.5f;
+        if (a_keywords && a_keywords->HasKeywordString("AnimusStrong")) potency *= 1.5f;
+        mgr->RegisterUse(mgr->KeyForName(sub->name), potency, a_item);
+        logger::info("Consume(player): '{}' counts as {} ({:.2f})", a_item->GetName(), sub->name, potency);
+    }
+
     // Cast/consume trigger. The engine implements eat/drink as "casting" the ingestible on the player, so
     // BOTH consumption AND spell-casting arrive here as one TESSpellCastEvent whose `spell` is the cast
     // MagicItem's FormID (AlchemyItem for a potion/food, SpellItem for a spell). This catches REAL
@@ -30,8 +48,18 @@ namespace
             if (!caster) {
                 return RE::BSEventNotifyControl::kContinue;
             }
+            if (auto* ingr = RE::TESForm::LookupByID<RE::IngredientItem>(a_event->spell)) {
+                Animus::Psyche::Runtime::OnConsume(caster, ingr);
+                if (caster->IsPlayerRef()) {
+                    RelayKeywordUse(ingr, ingr);
+                }
+                return RE::BSEventNotifyControl::kContinue;
+            }
             if (!caster->IsPlayerRef()) {
                 if (auto* alch = RE::TESForm::LookupByID<RE::AlchemyItem>(a_event->spell)) {
+                    if (Animus::SkyrimNet::Actions::TakeExpectedUse(caster, alch)) {
+                        return RE::BSEventNotifyControl::kContinue;
+                    }
                     Animus::Psyche::Runtime::OnConsume(caster, alch);
                 }
                 return RE::BSEventNotifyControl::kContinue;
@@ -45,6 +73,8 @@ namespace
                     Animus::AddictionManager::GetSingleton()->RegisterUse(addict->GetFormID(), chance, alch);
                     logger::info("Consume(player): '{}' addictionItem=[{:08X}] chance={}", alch->GetName(),
                                  addict->GetFormID(), chance);
+                } else {
+                    RelayKeywordUse(alch, alch);
                 }
                 return RE::BSEventNotifyControl::kContinue;
             }

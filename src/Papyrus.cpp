@@ -4,6 +4,8 @@
 
 #include "Addiction.h"
 #include "Blackout.h"
+#include "DrinkIdle.h"
+#include "SkoomaWhore.h"
 
 #include <algorithm>
 #include <cctype>
@@ -152,6 +154,20 @@ namespace
         // Only the player can black out, so a block on anyone else always holds.
         return akActor && (!akActor->IsPlayerRef() || Animus::BlackoutManager::GetSingleton()->Block(asMod.c_str(), afSeconds));
     }
+    void API_PlayDrinkIdle(RE::StaticFunctionTag*, RE::Actor* akActor)
+    {
+        if (!akActor) {
+            return;
+        }
+        const auto h = akActor->GetHandle();
+        SKSE::GetTaskInterface()->AddTask([h] { Animus::DrinkIdle::Play(h.get().get()); });
+    }
+
+    void API_CompelSkoomaWhoreDrink(RE::StaticFunctionTag*)
+    {
+        SKSE::GetTaskInterface()->AddTask([] { Animus::SkoomaWhore::CompelDrink(); });
+    }
+
     void API_ReleaseBlackout(RE::StaticFunctionTag*, RE::Actor* akActor, RE::BSFixedString asMod)
     {
         if (akActor && akActor->IsPlayerRef()) {
@@ -184,6 +200,8 @@ bool Animus::Papyrus::Bind(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("IsBlackoutActive", "Animus", API_IsBlackoutActive);
     a_vm->RegisterFunction("BlockBlackout", "Animus", API_BlockBlackout);
     a_vm->RegisterFunction("ReleaseBlackout", "Animus", API_ReleaseBlackout);
+    a_vm->RegisterFunction("PlayDrinkIdle", "Animus", API_PlayDrinkIdle);
+    a_vm->RegisterFunction("CompelSkoomaWhoreDrink", "Animus", API_CompelSkoomaWhoreDrink);
 
     logger::info("Animus: registered public API (Addiction.*).");
     BindPsyche(a_vm);

@@ -7,6 +7,8 @@
 #include "Blackout.h"
 #include "Face.h"
 #include "Settings.h"
+#include "SkoomaWhore.h"
+#include "StressFear.h"
 #include "Psyche/Inspector.h"
 #include "SKSEMenuFramework.h"  // vendored: extern/SKSEMenuFramework (header-only, soft-links the DLL)
 
@@ -18,7 +20,21 @@ namespace
 {
     std::vector<std::string> g_categoryNames;  // fixed after kDataLoaded
 
-    void __stdcall RenderSettings()
+    // Only registered when Stress and Fear is installed.
+    void __stdcall RenderStressFear()
+    {
+        auto& w       = Animus::Settings::Widgets();
+        bool  changed = false;
+        changed |= ImGui::Checkbox("Show the stress icon", &w.stress);
+        changed |= ImGui::SliderFloat("Icon X", &w.x, 0.0f, 1280.0f, "%.0f");
+        changed |= ImGui::SliderFloat("Icon Y", &w.y, 0.0f, 720.0f, "%.0f");
+        ImGui::TextDisabled("Position of the icon's left edge on the 1280x720 HUD base. Adjustments show live.");
+        if (changed) {
+            Animus::Settings::Save();
+        }
+    }
+
+    void __stdcall RenderSubstances()
     {
         ImGui::SeparatorText("Categories");
         if (g_categoryNames.empty()) {
@@ -46,7 +62,6 @@ namespace
             changed |= ImGui::Checkbox("High", &faces.high);
             changed |= ImGui::Checkbox("Stoned", &faces.stoned);
             changed |= ImGui::Checkbox("Wired", &faces.wired);
-            changed |= ImGui::Checkbox("Sexually frustrated", &faces.frustrated);
         }
 
         if (changed) {
@@ -66,13 +81,9 @@ namespace
         const auto& outs = mgr->Outcomes();
 
         ImGui::TextWrapped(
-            "When the player blacks out, one outcome is chosen at random by weight. Set each scenario's "
-            "chance below (0-100).");
-        ImGui::Spacing();
-        ImGui::BulletText("If the total is UNDER 100, the rest is the default.");
-        ImGui::BulletText("If the total is OVER 100, the chances are scaled down to proportions "
-                          "(e.g. two at 100 = 50%% each).");
-        ImGui::BulletText("Default = fade to black, then wake ~6 game-hours later. No scenario needed.");
+            "When you black out, one outcome is picked at random. Each slider is that scenario's chance. Whatever is "
+            "left of 100%% goes to the default (fade to black, wake about 6 hours later). If the chances add up to "
+            "more than 100, they are scaled down to fit.");
         ImGui::Separator();
         ImGui::Spacing();
 
@@ -113,20 +124,17 @@ namespace
         ImGui::TextDisabled("Changes are saved with your game.");
     }
 
-    // Maintenance / panic cleanup. Runs on the framework's ImGui render thread, so the actual game-state
+    // Debug / panic cleanup. Runs on the framework's ImGui render thread, so the actual game-state
     // change is queued onto the MAIN thread via the SKSE task interface.
-    void __stdcall RenderMaintenance()
+    void __stdcall RenderDebug()
     {
-        ImGui::TextWrapped("If a buggy or auto-consume consumable (from another mod) left you with a stuck "
-                           "Animus effect, this clears it.");
-        ImGui::Spacing();
         if (ImGui::Button("Remove all Animus effects")) {
             if (auto* task = SKSE::GetTaskInterface()) {
                 task->AddTask([] { Animus::AddictionManager::GetSingleton()->CureAll(); });
             }
         }
         ImGui::Spacing();
-        ImGui::TextDisabled("Cures every category and strips all Animus-applied spells/effects off you.");
+        ImGui::TextDisabled("Cures every category and strips all Animus-applied spells/effects from you");
     }
 }
 
@@ -138,9 +146,21 @@ void Animus::UI::Register()
     }
     g_categoryNames = Animus::AddictionManager::GetSingleton()->ActiveCategoryNames();
     SKSEMenuFramework::SetSection("Animus");
-    SKSEMenuFramework::AddSectionItem("Settings", RenderSettings);
+    SKSEMenuFramework::AddSectionItem("Attitudes", Animus::Psyche::Inspector::RenderAttitudes);
+    SKSEMenuFramework::AddSectionItem("Sexuality", Animus::Psyche::Inspector::RenderSexuality);
+    SKSEMenuFramework::AddSectionItem("Substances", RenderSubstances);
     SKSEMenuFramework::AddSectionItem("Blackout Scenarios", RenderBlackoutScenarios);
-    SKSEMenuFramework::AddSectionItem("Maintenance", RenderMaintenance);
-    Animus::Psyche::Inspector::Register();
+    SKSEMenuFramework::AddSectionItem("World Events", Animus::Psyche::Inspector::RenderWorldEvents);
+    SKSEMenuFramework::AddSectionItem("Inspect", Animus::Psyche::Inspector::RenderInspect);
+    SKSEMenuFramework::AddSectionItem("Debug", RenderDebug);
+    if (Animus::SkoomaWhore::IsPatched()) {
+        SKSEMenuFramework::AddSectionItem("Skooma Whore", Animus::SkoomaWhore::RenderTab);
+    }
+    if (Animus::StressFear::Installed()) {
+        SKSEMenuFramework::AddSectionItem("Stress & Fear", RenderStressFear);
+    }
+    if (GetModuleHandleA("SkyrimNet")) {
+        SKSEMenuFramework::AddSectionItem("SkyrimNet", Animus::Psyche::Inspector::RenderSkyrimNet);
+    }
     logger::info("UI: registered the Animus menu pages (SKSE Menu Framework).");
 }

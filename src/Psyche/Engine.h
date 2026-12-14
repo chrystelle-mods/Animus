@@ -103,6 +103,10 @@ namespace Animus::Psyche
         std::unordered_map<RE::FormID, std::uint16_t> rescues;
     };
 
+    // Child races, including vampire children and added races named "child". They never have arousal, attraction or
+    // interest, and nobody has any toward them.
+    bool IsChildActor(RE::Actor* a_actor);
+
     // Everything Animus computes for an NPC. Thread-safe: SkyrimNet decorators call in from worker threads.
     class Engine
     {
@@ -160,7 +164,7 @@ namespace Animus::Psyche
         int  GetGenderPreference(RE::Actor* a_actor);
         bool HasGenderPreference(RE::Actor* a_actor);  // set by another mod rather than from personality
         float HoursSinceClimax(RE::Actor* a_actor);
-        float Frustration(RE::Actor* a_actor);  // 0…1: aroused, and a long time without release
+        float Frustration(RE::Actor* a_actor);  // NPCs, 0…1: aroused, and a long time without release (0 for the player)
         void SetArousalBlocked(RE::Actor* a_actor, bool a_on);
         bool IsArousalBlocked(RE::Actor* a_actor);
 

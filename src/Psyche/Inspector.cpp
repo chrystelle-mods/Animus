@@ -2,6 +2,7 @@
 
 #include <filesystem>  // SKSEMenuFramework.h's IsInstalled() uses std::filesystem
 
+#include "Psyche/Attitudes.h"
 #include "Psyche/Definitions.h"
 #include "Psyche/Engine.h"
 #include "Psyche/Personality.h"
@@ -36,7 +37,7 @@ namespace Animus::Psyche::Inspector
             std::vector<std::string> shifts, acute, id, world;
             float       stress = 0.0f, arousal = 0.0f, lastSleepAgo = -1.0f;
             std::vector<VectorRow> vectors;
-            std::string stateText, pullsText;
+            std::string stateText, pullsText, attitudes;
         };
 
         std::mutex           g_lock;
@@ -119,6 +120,7 @@ namespace Animus::Psyche::Inspector
             }
             s.stateText = SkyrimNet::StateText(a);
             s.pullsText = SkyrimNet::PullsText(a);
+            s.attitudes = Attitudes::Describe(a) + "\n" + Attitudes::Text(a);
             for (const auto& w : WorldLog::GetSingleton()->Recent(15)) {
                 s.world.push_back(std::format("#{} {:.0f}h ago: {}", w.id, now - w.time, w.text));
             }
@@ -151,7 +153,7 @@ namespace Animus::Psyche::Inspector
             for (auto& x : s.acute) out += "acute " + x + "\n";
             for (auto& x : s.id) out += "id " + x + "\n";
             for (auto& v : s.vectors) out += std::format("vector {} {:.0f} (baseline {:.0f}): {}\n", v.name, v.current, v.baseline, v.breakdown);
-            out += s.stateText + s.pullsText;
+            out += s.stateText + s.pullsText + s.attitudes;
             return out;
         }
 
@@ -167,7 +169,7 @@ namespace Animus::Psyche::Inspector
             CloseClipboard();
         }
 
-        void __stdcall RenderInspect()
+        void InspectPage()
         {
             RequestBuild();
             Snapshot s;
@@ -176,7 +178,7 @@ namespace Animus::Psyche::Inspector
                 s = g_snap;
             }
             if (!s.valid) {
-                ImGui::TextWrapped("Look at an NPC (crosshair) to inspect them, or pin one.");
+                ImGui::TextWrapped("Look at an NPC to inspect them");
                 return;
             }
             ImGui::SeparatorText(s.name.c_str());
@@ -228,6 +230,9 @@ namespace Animus::Psyche::Inspector
                     if (!v.breakdown.empty()) ImGui::TextWrapped("    %s", v.breakdown.c_str());
                 }
             }
+            if (ImGui::CollapsingHeader("Attitudes")) {
+                ImGui::TextWrapped("%s", s.attitudes.c_str());
+            }
             if (ImGui::CollapsingHeader("SkyrimNet")) {
                 ImGui::TextWrapped("%s", s.stateText.empty() ? "(nothing added)" : s.stateText.c_str());
                 ImGui::Separator();
@@ -235,7 +240,7 @@ namespace Animus::Psyche::Inspector
             }
         }
 
-        void __stdcall RenderWorldEvents()
+        void WorldEventsPage()
         {
             RequestBuild();
             Snapshot s;
@@ -243,36 +248,164 @@ namespace Animus::Psyche::Inspector
                 std::scoped_lock lk(g_lock);
                 s = g_snap;
             }
-            if (s.world.empty()) ImGui::TextDisabled("No world events in the log.");
+            if (s.world.empty()) ImGui::TextDisabled("No world events yet");
             for (auto& x : s.world) ImGui::BulletText("%s", x.c_str());
         }
 
-        void __stdcall RenderPeople()
+        void SexualityPage()
         {
             auto& cfg     = Settings::Psyche();
             bool  changed = false;
-            static const char* kLevels[] = { "Low", "Normal", "High" };
-            static const char* kNudges[] = { "Off", "Rare", "Normal", "Often" };
-            ImGui::SeparatorText("World");
-            changed |= ImGui::SliderInt("Same-sex attraction", &cfg.sameSexPercent, 0, 100, "%d%%");
+            changed |= ImGui::SliderInt("Same-sex only", &cfg.sameSexPercent, 0, 100, "%d%%");
             changed |= ImGui::SliderInt("Bisexual", &cfg.bisexualPercent, 0, 100, "%d%%");
-            changed |= ImGui::SliderFloat("World libido", &cfg.worldLibido, -50.0f, 50.0f, "%.0f");
-            changed |= ImGui::Combo("Faithfulness", &cfg.faithfulness, kLevels, 3);
             changed |= ImGui::Checkbox("Use SoS / TNG gender", &cfg.useBodyGender);
             ImGui::TextDisabled("Take each character's gender from Schlongs of Skyrim or TNG when installed.");
-            changed |= ImGui::Checkbox("World events", &cfg.worldEvents);
-            changed |= ImGui::Combo("World event strength", &cfg.worldEventStrength, kLevels, 3);
-            ImGui::SeparatorText("Player");
-            changed |= ImGui::Checkbox("Romance and approaches", &cfg.romance);
-            changed |= ImGui::Checkbox("Men can approach you", &cfg.approachMen);
-            changed |= ImGui::Checkbox("Women can approach you", &cfg.approachWomen);
-            changed |= ImGui::Checkbox("Potential spouses are interested regardless of attraction", &cfg.spousesInterested);
-            changed |= ImGui::Checkbox("NPCs react to your state", &cfg.reactToPlayerState);
-            changed |= ImGui::Checkbox("Craving messages", &cfg.cravingMessages);
-            ImGui::SeparatorText("SkyrimNet");
+            if (changed) {
+                Settings::Save();
+                PersonalityStore::GetSingleton()->Invalidate();
+            }
+        }
+
+        void SkyrimNetPage()
+        {
+            auto& cfg     = Settings::Psyche();
+            bool  changed = false;
+            static const char* kNudges[] = { "Off", "Rare", "Normal", "Often" };
             changed |= ImGui::Checkbox("Pulls in decision prompts", &cfg.snPulls);
             changed |= ImGui::Checkbox("Save lasting feelings as memories", &cfg.snMemories);
             changed |= ImGui::Combo("Nudges", &cfg.snNudges, kNudges, 4);
+            changed |= ImGui::Checkbox("NPCs choose to drink, smoke or take something", &cfg.snSubstanceActions);
+            if (cfg.snSubstanceActions) {
+                changed |= ImGui::Checkbox("They can buy from a merchant nearby", &cfg.snBuying);
+                changed |= ImGui::Checkbox("They can ask you for some (Magelight UI)", &cfg.snAskPlayer);
+                changed |= ImGui::Checkbox("Purchases are on the house", &cfg.snOnTheHouse);
+                changed |= ImGui::Checkbox("Keep their uses out of memories", &cfg.snShortLivedEvents);
+            }
+            if (changed) Settings::Save();
+        }
+    }
+
+    namespace
+    {
+        bool Value(const char* a_label, Settings::AttitudeValue& a_v, const char* const* a_flavors = nullptr, int a_count = 0,
+                   const char* a_valueLabel = "Intensity")
+        {
+            bool changed = ImGui::SliderFloat(std::format("{}##{}", a_valueLabel, a_label).c_str(), &a_v.value, -50.0f, 50.0f, "%.0f");
+            if (a_flavors) changed |= ImGui::Combo(std::format("Flavor##{}", a_label).c_str(), &a_v.flavor, a_flavors, a_count);
+            return changed;
+        }
+
+        bool Toward(const char* a_label, Settings::TowardYou& a_you, const Settings::AttitudeValue& a_general,
+                    const char* const* a_flavors = nullptr, int a_count = 0)
+        {
+            static const char* kModes[] = { "Same as everyone", "Custom" };
+            int  mode    = a_you.custom ? 1 : 0;
+            bool changed = false;
+            if (ImGui::Combo(std::format("Toward you##{}", a_label).c_str(), &mode, kModes, 2)) {
+                if (mode == 1 && !a_you.custom) a_you.own = a_general;
+                a_you.custom = mode == 1;
+                changed      = true;
+            }
+            if (a_you.custom) {
+                ImGui::Indent();
+                changed |= Value(std::format("{}you", a_label).c_str(), a_you.own, a_flavors, a_count);
+                ImGui::Unindent();
+            }
+            return changed;
+        }
+
+        void AttitudesPage()
+        {
+            auto& a       = Settings::Attitudes();
+            bool  changed = false;
+            static const char* kAmorous[]    = { "Subtle", "Romantic", "Playful", "Lewd" };
+            static const char* kAmorousYou[] = { "Subtle", "Romantic", "Playful", "Lewd", "Desires dragon blood" };
+            static const char* kLevels[]     = { "Low", "Normal", "High" };
+            static int         preset        = -1;
+            static int         pending       = 0;
+            constexpr int      kPresetCount  = static_cast<int>(std::size(Attitudes::kPresets));
+
+            if (preset < 0) {
+                preset = 0;
+                for (int i = 0; i < kPresetCount; ++i) {
+                    if (Attitudes::MatchesPreset(i)) { preset = i; break; }
+                }
+            }
+            int choice = preset;
+            if (ImGui::Combo("Preset", &choice, Attitudes::kPresets, kPresetCount) && choice != preset) {
+                if (Attitudes::MatchesPreset(preset)) {
+                    preset = choice;
+                    Attitudes::ApplyPreset(preset);
+                    changed = true;
+                } else {
+                    pending = choice;
+                    ImGui::OpenPopup("Replace your changes?");
+                }
+            }
+            if (ImGui::BeginPopupModal("Replace your changes?")) {
+                ImGui::Text("%s will overwrite the changes you made to the attitudes.", Attitudes::kPresets[pending]);
+                if (ImGui::Button("Apply preset")) {
+                    preset = pending;
+                    Attitudes::ApplyPreset(preset);
+                    changed = true;
+                    ImGui::CloseCurrentPopup();
+                }
+                ImGui::SameLine();
+                if (ImGui::Button("Cancel")) ImGui::CloseCurrentPopup();
+                ImGui::EndPopup();
+            }
+
+            ImGui::SeparatorText("Desire");
+            changed |= Value("amorous", a.amorous, kAmorous, 4);
+            static const char* kModes[] = { "Same as everyone", "Custom", "Off" };
+            int mode = a.amorousYouOff ? 2 : a.amorousYou.custom ? 1 : 0;
+            if (ImGui::Combo("Toward you##amorous", &mode, kModes, 3)) {
+                if (mode == 1 && !a.amorousYou.custom) a.amorousYou.own = a.amorous;
+                a.amorousYou.custom = mode == 1;
+                a.amorousYouOff     = mode == 2;
+                changed             = true;
+            }
+            if (a.amorousYou.custom) {
+                ImGui::Indent();
+                changed |= Value("amorousyou", a.amorousYou.own, kAmorousYou, 5);
+                if (a.amorousYou.own.flavor == 4) {
+                    ImGui::TextDisabled("After The Way of the Voice, from those who could bear or father your child. Others are Lewd.");
+                }
+                ImGui::Unindent();
+            }
+            if (!a.amorousYouOff) {
+                changed |= ImGui::Checkbox("Men can be amorous toward you", &a.menToYou);
+                changed |= ImGui::Checkbox("Women can be amorous toward you", &a.womenToYou);
+                changed |= ImGui::Checkbox("Potential spouses are amorous regardless of attraction", &a.spousesToYou);
+            }
+
+            ImGui::SeparatorText("Crudeness");
+            changed |= Value("crude", a.crude);
+            changed |= Toward("crude", a.crudeYou, a.crude);
+            ImGui::SeparatorText("Prudishness");
+            changed |= Value("prudish", a.prudish);
+            changed |= Toward("prudish", a.prudishYou, a.prudish);
+            ImGui::SeparatorText("Irritability");
+            changed |= Value("irritable", a.irritable);
+            changed |= Toward("irritable", a.irritableYou, a.irritable);
+            ImGui::SeparatorText("Suspicion of Outsiders");
+            changed |= Value("suspicious", a.suspicious);
+            changed |= Toward("suspicious", a.suspiciousYou, a.suspicious);
+            ImGui::SeparatorText("Judgement");
+            changed |= Value("judgemental", a.judgemental);
+            changed |= Toward("judgemental", a.judgementalYou, a.judgemental);
+            ImGui::SeparatorText("Nosiness");
+            changed |= Value("nosy", a.nosy);
+            changed |= Toward("nosy", a.nosyYou, a.nosy);
+            ImGui::SeparatorText("Faithfulness");
+            changed |= ImGui::Combo("Level##faithful", &a.faithful, kLevels, 3);
+
+            ImGui::SeparatorText("Toward the Dragonborn");
+            ImGui::TextWrapped("Your fame and your vices decide which of these each NPC holds; the sliders set how strongly.");
+            changed |= Value("reverent", a.reverent, nullptr, 0, "Reverence");
+            changed |= Value("fearful", a.fearful, nullptr, 0, "Fear");
+            changed |= Value("contemptuous", a.contemptuous, nullptr, 0, "Contempt");
+
             if (changed) {
                 Settings::Save();
                 PersonalityStore::GetSingleton()->Invalidate();
@@ -280,11 +413,9 @@ namespace Animus::Psyche::Inspector
         }
     }
 
-    void Register()
-    {
-        SKSEMenuFramework::SetSection("Animus");
-        SKSEMenuFramework::AddSectionItem("People", RenderPeople);
-        SKSEMenuFramework::AddSectionItem("Inspect", RenderInspect);
-        SKSEMenuFramework::AddSectionItem("World Events", RenderWorldEvents);
-    }
+    void __stdcall RenderAttitudes() { AttitudesPage(); }
+    void __stdcall RenderSexuality() { SexualityPage(); }
+    void __stdcall RenderSkyrimNet() { SkyrimNetPage(); }
+    void __stdcall RenderInspect() { InspectPage(); }
+    void __stdcall RenderWorldEvents() { WorldEventsPage(); }
 }

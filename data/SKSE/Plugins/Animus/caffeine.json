@@ -13,6 +13,11 @@
     "GrowableCoffee.esp|0x000805": { "category": "caffeine", "potency": 0.35 },
     "GrowableCoffee.esp|0x000818": { "category": "caffeine", "potency": 0.4 },
     "GrowableCoffee.esp|0x00081A": { "category": "caffeine", "potency": 0.4 },
-    "GrowableCoffee.esp|0x00081B": { "category": "caffeine", "potency": 0.4 }
+    "GrowableCoffee.esp|0x00081B": { "category": "caffeine", "potency": 0.4 },
+    "GrowableCoffee - Tamrielic lattes.esp|0x000800": { "category": "caffeine", "potency": 0.3 },
+    "GrowableCoffee - Tamrielic lattes.esp|0x000801": { "category": "caffeine", "potency": 0.3 },
+    "Eli_CoffeeMod.esl|0x00000A":                     { "category": "caffeine", "potency": 0.35 },
+    "Eli_CoffeeMod.esl|0x00000B":                     { "category": "caffeine", "potency": 0.3 },
+    "Eli_CoffeeMod.esl|0x00000C":                     { "category": "caffeine", "potency": 0.8 }
   }
 }

@@ -52,6 +52,11 @@ bool function IsBlackoutActive() global native                            ; from
 bool function BlockBlackout(Actor akActor, string asModName, float afSeconds = 60.0) global native
 function ReleaseBlackout(Actor akActor, string asModName) global native
 
+; Sheathe, play the drink-potion idle, then return to the default idle. Any actor. The item itself is up to you.
+function PlayDrinkIdle(Actor akActor) global native
+; Skooma Whore patch: the player drinks a carried SW drug (SLSW_DrugsWOcure) with the drink idle.
+function CompelSkoomaWhoreDrink() global native
+
 function ResetWithdrawalTimer(string asCategory) global native            ; "Cure Hangover": clear the withdrawal clock (level unchanged)
 
 ; --- ongoing rate modifiers (blunt, script-owned — think Actor.ModActorValue: you apply it, you remove it).
@@ -106,7 +111,7 @@ function WatchVector(string asVector, float afThreshold) global native
 
 ; --- arousal ---
 float function GetArousal(Actor akActor) global native
-float function GetFrustration(Actor akActor) global native                  ; 0-100: aroused, and a long time without release
+float function GetFrustration(Actor akActor) global native                  ; NPCs, 0-100: aroused, and a long time without release (0 for the player)
 function AddArousal(Actor akActor, float afAmount) global native
 function SetArousal(Actor akActor, float afValue) global native
 function RegisterClimax(Actor akActor) global native

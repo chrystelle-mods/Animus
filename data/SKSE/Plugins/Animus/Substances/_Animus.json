@@ -42,6 +42,20 @@
         "Inquisitiveness": 0.3
       }
     },
+    "psilocybin": {
+      "keyword": "AnimusPsilocybin",
+      "windowHours": 6.0,
+      "threshold": 1.0,
+      "offsets": {
+        "Prudence": -0.3,
+        "Inquisitiveness": 0.5,
+        "AestheticAppreciation": 0.5,
+        "Unconventionality": 0.4,
+        "Sentimentality": 0.3,
+        "Diligence": -0.4,
+        "Anxiety": { "base": 0.0, "terms": { "Anxiety": 0.5 } }
+      }
+    },
     "caffeine": {
       "windowHours": 4.0,
       "threshold": 1.5,
