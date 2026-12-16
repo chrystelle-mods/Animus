@@ -11,6 +11,7 @@
 {% set animus_pulls = animus_pulls(actorUUID) %}
 {% if length(animus_state) > 0 or length(animus_pulls) > 0 %}
 ## How {{ decnpc(actorUUID).name }} is right now
+(This passes: NEVER carry the mood or intoxication below into a memory or summary as who {{ decnpc(actorUUID).subjectivePronoun }} is.)
 {{ animus_state }}{{ animus_pulls }}
 {% endif %}
 {% elif render_mode == "dialogue_target" %}

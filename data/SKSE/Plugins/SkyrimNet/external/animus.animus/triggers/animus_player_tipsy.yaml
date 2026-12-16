@@ -1,0 +1,19 @@
+name: animus_player_tipsy
+description: The player is visibly a little intoxicated; someone nearby may remark on it (Animus).
+eventCriteria:
+  eventType: animus_event
+  schemaConditions:
+    - fieldPath: animus_type
+      operator: equals
+      value: player_intoxication
+    - fieldPath: level
+      operator: equals
+      value: 1
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: "{{ event_json.msg }}"
+enabled: true
+probability: 0.5
+cooldownSeconds: 300
+priority: 1

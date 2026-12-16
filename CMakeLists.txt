@@ -43,7 +43,9 @@ set(sources
     src/PluginAPI.cpp
     src/Settings.cpp
     src/DrinkIdle.cpp
+    src/RadiantProstitution.cpp
     src/SkoomaWhore.cpp
+    src/SkoomingSkyrim.cpp
     src/StatusHud.cpp
     src/StressFear.cpp
     src/Psyche/Model.cpp

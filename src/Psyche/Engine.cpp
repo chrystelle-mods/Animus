@@ -449,6 +449,26 @@ namespace Animus::Psyche
         return st ? LevelLocked(*st, a_substance, NowHours()) : 0.0f;
     }
 
+    void Engine::RecentUse(RE::Actor* a_actor, std::string_view a_substance, float& a_potency, std::uint32_t& a_days)
+    {
+        a_potency = 0.0f;
+        a_days    = 0;
+        const auto* sub = Definitions::GetSingleton()->FindSubstance(a_substance);
+        if (!sub) return;
+        std::scoped_lock lk(_lock);
+        auto*            st = Find(a_actor);
+        if (!st) return;
+        auto it = st->uses.find(sub->name);
+        if (it == st->uses.end()) return;
+        const float now     = NowHours();
+        float       lastDay = -1000.0f;
+        for (const auto& u : it->second) {
+            if (now - u.time > 24.0f * 7.0f) continue;
+            a_potency += u.potency;
+            if (u.time - lastDay > 12.0f) { ++a_days; lastDay = u.time; }
+        }
+    }
+
     bool Engine::IsIntoxicated(RE::Actor* a_actor)
     {
         std::scoped_lock lk(_lock);

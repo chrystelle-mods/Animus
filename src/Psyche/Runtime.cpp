@@ -10,6 +10,7 @@
 #include "Psyche/Personality.h"
 #include "Psyche/World.h"
 #include "Settings.h"
+#include "SkoomingSkyrim.h"
 #include "SkyrimNet/Bridge.h"
 #include "SkyrimNet/Memories.h"
 #include "SkyrimNet/Actions.h"
@@ -49,6 +50,7 @@ namespace Animus::Psyche::Runtime
         std::set<RE::FormID>                         g_intoxicated;
         std::set<RE::FormID>                         g_triggered;
         std::set<RE::FormID>                         g_seen;         // checked since the load: state found then isn't news
+        int                                          g_playerBand = 0;  // how intoxicated the player visibly is, 0-3
         std::unordered_map<RE::FormID, std::string>  g_moodEvent;    // the strong mood last reported
         std::unordered_map<RE::FormID, float>        g_moodTime;
         std::unordered_map<RE::FormID, float>        g_giftTime;
@@ -341,6 +343,7 @@ namespace Animus::Psyche::Runtime
             }
 
             UpdateLegacy(a_actor);
+            SkoomingSkyrim::SyncActor(a_actor);
 
             // Vector watches and SkyrimNet nudges.
             if (!player) {
@@ -399,6 +402,22 @@ namespace Animus::Psyche::Runtime
             } else if (!intox && g_intoxicated.contains(id)) {
                 g_intoxicated.erase(id);
                 if (Noticed()) SkyrimNet::StateChange(a_actor, std::format("{} has sobered up.", a_actor->GetName()));
+            }
+            if (player) {
+                // Each step up (a little, clearly, very) is news to those nearby; a step down only once clearly below it.
+                constexpr float kBands[] = { 0.0f, 0.15f, 0.4f, 0.7f };
+                float           lvl      = 0.0f;
+                for (const auto& s : Definitions::GetSingleton()->SubstanceNames()) {
+                    const auto* sub = Definitions::GetSingleton()->FindSubstance(s);
+                    if (sub && sub->inebriating) lvl = std::max(lvl, eng->SubstanceLevel(a_actor, s));
+                }
+                const int band = lvl >= kBands[3] ? 3 : lvl >= kBands[2] ? 2 : lvl >= kBands[1] ? 1 : 0;
+                if (band > g_playerBand) {
+                    g_playerBand = band;
+                    if (known) SkyrimNet::PlayerIntoxication(a_actor, band);
+                } else if (band < g_playerBand && lvl < kBands[g_playerBand] - 0.05f) {
+                    g_playerBand = band;
+                }
             }
             const bool trig = eng->IsTriggered(a_actor);
             if (trig && !g_triggered.contains(id)) {
@@ -763,6 +782,7 @@ namespace Animus::Psyche::Runtime
             SkyrimNet::Signs::Refresh();
             SkyrimNet::Actions::Refresh();
             SkyrimNet::Memories::Flush();
+            SkoomingSkyrim::Tick();
         }
     }
 
@@ -849,6 +869,7 @@ namespace Animus::Psyche::Runtime
         g_intoxicated.clear();
         g_triggered.clear();
         g_seen.clear();
+        g_playerBand = 0;
         g_moodEvent.clear();
         g_moodTime.clear();
         SkyrimNet::UpdateBusy({});

@@ -4,7 +4,9 @@
 #include "Settings.h"
 
 #include <algorithm>
+#include <cmath>
 #include <filesystem>
+#include <mutex>
 
 #include "SKSEMenuFramework.h"
 
@@ -124,5 +126,143 @@ namespace Animus::SkoomaWhore
                 task->AddTask([] { PushSettings(); });
             }
         }
+    }
+}
+
+namespace Animus::SkoomaWhore
+{
+    namespace
+    {
+        constexpr std::uint32_t kJobRecord  = 'PSDJ';
+        constexpr std::uint32_t kJobVersion = 1;
+
+        struct Job
+        {
+            RE::FormID  employer = 0;
+            std::string name;
+            int         cut     = 0;
+            int         clients = 0;
+            int         gold    = 0;
+        };
+
+        std::mutex g_jobLock;
+        Job        g_job;
+    }
+
+    void JobStarted(RE::Actor* a_employer, float a_cut)
+    {
+        if (!a_employer) {
+            return;
+        }
+        const char* n = a_employer->GetDisplayFullName();
+        std::scoped_lock l(g_jobLock);
+        g_job          = {};
+        g_job.employer = a_employer->GetFormID();
+        g_job.name     = n && n[0] ? n : "the den keeper";
+        g_job.cut      = std::clamp(static_cast<int>(std::lround(a_cut * 100.0f)), 0, 100);
+    }
+
+    void JobClient(int a_clients, int a_gold)
+    {
+        std::scoped_lock l(g_jobLock);
+        if (g_job.employer) {
+            g_job.clients = std::max(a_clients, 0);
+            g_job.gold    = std::max(a_gold, 0);
+        }
+    }
+
+    void JobEnded()
+    {
+        std::scoped_lock l(g_jobLock);
+        g_job = {};
+    }
+
+    std::string JobRole(RE::Actor* a_actor)
+    {
+        if (!a_actor) {
+            return {};
+        }
+        std::scoped_lock l(g_jobLock);
+        if (!g_job.employer) {
+            return {};
+        }
+        if (a_actor->IsPlayerRef()) {
+            return "worker";
+        }
+        return a_actor->GetFormID() == g_job.employer ? "keeper" : "";
+    }
+
+    std::string JobEmployer()
+    {
+        std::scoped_lock l(g_jobLock);
+        return g_job.name;
+    }
+
+    int JobCut()
+    {
+        std::scoped_lock l(g_jobLock);
+        return g_job.cut;
+    }
+
+    int JobClients()
+    {
+        std::scoped_lock l(g_jobLock);
+        return g_job.clients;
+    }
+
+    int JobGold()
+    {
+        std::scoped_lock l(g_jobLock);
+        return g_job.gold;
+    }
+
+    void Save(SKSE::SerializationInterface* a_intfc)
+    {
+        Job job;
+        {
+            std::scoped_lock l(g_jobLock);
+            job = g_job;
+        }
+        if (!job.employer || !a_intfc->OpenRecord(kJobRecord, kJobVersion)) {
+            return;
+        }
+        const auto len = static_cast<std::uint32_t>(job.name.size());
+        a_intfc->WriteRecordData(job.employer);
+        a_intfc->WriteRecordData(len);
+        a_intfc->WriteRecordData(job.name.data(), len);
+        a_intfc->WriteRecordData(job.cut);
+        a_intfc->WriteRecordData(job.clients);
+        a_intfc->WriteRecordData(job.gold);
+    }
+
+    bool LoadRecord(SKSE::SerializationInterface* a_intfc, std::uint32_t a_type, std::uint32_t a_version)
+    {
+        if (a_type != kJobRecord) {
+            return false;
+        }
+        if (a_version != kJobVersion) {
+            return true;
+        }
+        Job           job;
+        std::uint32_t len = 0;
+        if (!a_intfc->ReadRecordData(job.employer) || !a_intfc->ReadRecordData(len) || len > 1024) {
+            return true;
+        }
+        job.name.resize(len);
+        if ((len && !a_intfc->ReadRecordData(job.name.data(), len)) || !a_intfc->ReadRecordData(job.cut) ||
+            !a_intfc->ReadRecordData(job.clients) || !a_intfc->ReadRecordData(job.gold)) {
+            return true;
+        }
+        if (!a_intfc->ResolveFormID(job.employer, job.employer)) {
+            return true;
+        }
+        std::scoped_lock l(g_jobLock);
+        g_job = std::move(job);
+        return true;
+    }
+
+    void Revert()
+    {
+        JobEnded();
     }
 }

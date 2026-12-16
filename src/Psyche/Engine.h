@@ -119,6 +119,7 @@ namespace Animus::Psyche
         Mood    RestingMood(RE::Actor* a_actor);
         float   SubstanceLevel(RE::Actor* a_actor, std::string_view a_substance);  // 0…1
         bool    IsIntoxicated(RE::Actor* a_actor);
+        void    RecentUse(RE::Actor* a_actor, std::string_view a_substance, float& a_potency, std::uint32_t& a_days);  // past week
         float   Stress(RE::Actor* a_actor);    // 0…1
         bool    IsTriggered(RE::Actor* a_actor);
         float   Arousal(RE::Actor* a_actor);   // 0…1

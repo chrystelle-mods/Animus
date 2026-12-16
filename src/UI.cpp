@@ -7,6 +7,7 @@
 #include "Blackout.h"
 #include "Face.h"
 #include "Settings.h"
+#include "RadiantProstitution.h"
 #include "SkoomaWhore.h"
 #include "StressFear.h"
 #include "Psyche/Inspector.h"
@@ -153,6 +154,9 @@ void Animus::UI::Register()
     SKSEMenuFramework::AddSectionItem("World Events", Animus::Psyche::Inspector::RenderWorldEvents);
     SKSEMenuFramework::AddSectionItem("Inspect", Animus::Psyche::Inspector::RenderInspect);
     SKSEMenuFramework::AddSectionItem("Debug", RenderDebug);
+    if (Animus::RadiantProstitution::IsPatched()) {
+        SKSEMenuFramework::AddSectionItem("Radiant Prostitution", Animus::RadiantProstitution::RenderTab);
+    }
     if (Animus::SkoomaWhore::IsPatched()) {
         SKSEMenuFramework::AddSectionItem("Skooma Whore", Animus::SkoomaWhore::RenderTab);
     }

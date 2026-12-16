@@ -11,8 +11,14 @@ namespace Animus::SkyrimNet
 
     // Persistent event (enters event history and can become memories), audience = nearby.
     void StateChange(RE::Actor* a_actor, const std::string& a_line);
+    // kPostLoadGame / kNewGame: the animus_event type its trigger files match on.
+    void RegisterEventSchema();
+    // The player has become visibly more intoxicated (band 1 a little, 2 clearly, 3 very). Nearby NPCs can react.
+    void PlayerIntoxication(RE::Actor* a_player, int a_band);
     // Short-lived event for the game master to act on or ignore (tier 3).
     void Nudge(RE::Actor* a_actor, const std::string& a_key, const std::string& a_line, int a_ttlMs);
+    // A first-person memory for an actor (reference FormID), on a worker thread. type: EXPERIENCE, RELATIONSHIP, …
+    void AddMemory(RE::FormID a_owner, const std::string& a_text, float a_importance, const char* a_type, RE::FormID a_related = 0);
     // World knowledge scoped by a condition expression ("" = everyone).
     void WorldKnowledge(const std::string& a_text, const std::string& a_condition, const std::string& a_label);
     // Ask the model to score a generated bio's facets (runtime scoring, DESIGN §2.8). Throttled.

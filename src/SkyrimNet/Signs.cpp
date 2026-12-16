@@ -38,7 +38,8 @@ namespace Animus::SkyrimNet::Signs
 
         std::mutex                                     g_lock;
         std::map<std::string, std::vector<Tier>>       g_tiers;        // substance → tiers, ascending
-        std::map<std::string, float>                   g_playerLevels; // substance → 0-100
+        std::map<std::string, float>                   g_playerLevels; // substance → 0-100; faction key → the player's rank (-1 = not in it)
+        std::map<std::string, std::pair<std::string, RE::FormID>> g_factions;  // "faction:Plugin.esp|0xID" → (plugin, local id)
         std::map<std::tuple<RE::FormID, RE::FormID, std::string>, int> g_remembered;  // (observer, addict, substance) → tier index + 1
         std::atomic<std::uint32_t>                     g_load{ 0 };
 
@@ -76,6 +77,11 @@ namespace Animus::SkyrimNet::Signs
         // Caller holds g_lock.
         float LevelLocked(RE::Actor* a_actor, const std::string& a_substance)
         {
+            if (g_factions.contains(a_substance)) {
+                if (!a_actor->IsPlayerRef()) return -1.0f;  // faction signs describe the player only
+                const auto it = g_playerLevels.find(a_substance);
+                return it == g_playerLevels.end() ? -1.0f : it->second;
+            }
             if (a_actor->IsPlayerRef()) {
                 const auto it = g_playerLevels.find(a_substance);
                 return it == g_playerLevels.end() ? 0.0f : it->second;
@@ -137,6 +143,7 @@ namespace Animus::SkyrimNet::Signs
     {
         std::scoped_lock lk(g_lock);
         g_tiers.clear();
+        g_factions.clear();
         std::error_code       ec;
         std::vector<fs::path> files;
         for (const auto& f : fs::directory_iterator(kFolder, ec)) {
@@ -153,6 +160,15 @@ namespace Animus::SkyrimNet::Signs
                         tiers.push_back({ std::clamp(t.value("level", 0.0f), 0.0f, 100.0f), t.value("text", ""), t.value("memory", "") });
                     }
                     std::ranges::sort(tiers, {}, &Tier::level);
+                    if (substance.starts_with("faction:")) {
+                        // "faction:Plugin.esp|0x00BA68": level is the player's rank in that faction
+                        const auto spec = substance.substr(8);
+                        const auto bar  = spec.find('|');
+                        if (bar == std::string::npos) continue;
+                        g_factions[substance] = { spec.substr(0, bar), static_cast<RE::FormID>(std::stoul(spec.substr(bar + 1), nullptr, 16)) };
+                        g_tiers[substance]    = std::move(tiers);
+                        continue;
+                    }
                     g_tiers[Normalize(substance)] = std::move(tiers);
                 }
             } catch (const std::exception& e) {
@@ -169,8 +185,15 @@ namespace Animus::SkyrimNet::Signs
         {
             std::scoped_lock lk(g_lock);
             for (const auto& [substance, tiers] : g_tiers) {
+                if (g_factions.contains(substance)) continue;
                 const auto key = af->KeyForName(substance);
                 if (key) levels[substance] = af->GetLevel(key);
+            }
+            auto* dh     = RE::TESDataHandler::GetSingleton();
+            auto* player = RE::PlayerCharacter::GetSingleton();
+            for (const auto& [key, form] : g_factions) {
+                auto* faction   = dh ? dh->LookupForm<RE::TESFaction>(form.second, form.first) : nullptr;
+                levels[key]     = (faction && player && player->IsInFaction(faction)) ? static_cast<float>(player->GetFactionRank(faction, true)) : -1.0f;
             }
         }
         std::scoped_lock lk(g_lock);

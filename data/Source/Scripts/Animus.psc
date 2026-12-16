@@ -56,6 +56,21 @@ function ReleaseBlackout(Actor akActor, string asModName) global native
 function PlayDrinkIdle(Actor akActor) global native
 ; Skooma Whore patch: the player drinks a carried SW drug (SLSW_DrugsWOcure) with the drink idle.
 function CompelSkoomaWhoreDrink() global native
+; Skooma Whore patch: the player's den job, shown in SkyrimNet's prompts (animus_sw_job* decorators).
+; afCut is the share of each payment the player keeps (0-1); aiGold is the player's share held by the den keeper.
+function SkoomaWhoreJobStarted(Actor akEmployer, float afCut) global native
+function SkoomaWhoreJobClient(int aiClients, int aiGold) global native
+function SkoomaWhoreJobEnded() global native
+; Radiant Prostitution patch: pushes the settings of Animus's Radiant Prostitution page into RP (new game, every load).
+function RadiantProstitutionReady() global native
+function SkoomingSkyrimEvent(string asKind, Actor akActor) global native  ; report, guard_arrest, enforcer_search/_arrest/_confiscate/_bribe
+function SkoomingSkyrimSale(Actor akBuyer, Form akDrug) global native   ; Skooming Skyrim patch: the buyer takes the dose; addict ranks follow
+; Radiant Prostitution patch: its state for SkyrimNet's prompts (animus_rp_* decorators).
+; aiKind: 0 none, 1 serving at the inn, 2 free-roam, 3 home delivery, 4 military camp, 5 special job.
+function RPJob(Actor akMadame, int aiKind, string asQuest) global native
+function RPClient(Actor akClient) global native
+function RPDebt(Actor akLender) global native          ; None when the debt is settled
+function RPProgress() global native                    ; rank, clients and debt changed
 
 function ResetWithdrawalTimer(string asCategory) global native            ; "Cure Hangover": clear the withdrawal clock (level unchanged)
 

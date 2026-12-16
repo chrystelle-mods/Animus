@@ -1,7 +1,10 @@
 #pragma once
 
-// User settings (Data/SKSE/Plugins/Animus_Settings.json), kept outside the Animus/ config folder so the category
-// loader's *.json scan never reads it. Written from the menu page; the file wins over the save.
+#include <map>
+#include <string>
+
+// User settings (Data/SKSE/Plugins/Animus/Settings.json); the category loader's *.json scan skips it by name.
+// Written from the menu page; the file wins over the save.
 namespace Animus::Settings
 {
     void Load();
@@ -114,4 +117,8 @@ namespace Animus::Settings
         bool  comments           = false;
     };
     SkoomaWhoreSettings& SkoomaWhore();
+
+    // Radiant Prostitution page: values by RadiantProstitution's setting keys, in the units the page shows. A key not
+    // present takes that setting's default.
+    std::map<std::string, float>& RadiantProstitution();
 }

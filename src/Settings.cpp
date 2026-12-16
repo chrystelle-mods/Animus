@@ -11,7 +11,7 @@ namespace
 {
     namespace fs = std::filesystem;
 
-    const fs::path kPath = fs::path("Data") / "SKSE" / "Plugins" / "Animus_Settings.json";
+    const fs::path kPath = fs::path("Data") / "SKSE" / "Plugins" / "Animus" / "Settings.json";
 
     std::mutex                  g_lock;
     std::map<std::string, bool> g_categories;
@@ -20,6 +20,7 @@ namespace
     Animus::Settings::FaceSettings   g_faces;
     Animus::Settings::WidgetSettings g_widgets;
     Animus::Settings::SkoomaWhoreSettings g_skoomaWhore;
+    std::map<std::string, float>          g_radiantProstitution;
     Animus::Settings::AttitudeSettings    g_attitudes;
 
     struct AttitudeField
@@ -68,6 +69,7 @@ namespace Animus::Settings
         g_faces          = {};
         g_widgets        = {};
         g_skoomaWhore    = {};
+        g_radiantProstitution.clear();
         g_attitudes      = {};
 
         std::error_code ec;
@@ -109,6 +111,15 @@ namespace Animus::Settings
                 w.lightArchMage      = std::clamp(p->value("lightArchMage", w.lightArchMage), 0, 2);
                 w.scum               = p->value("scum", w.scum);
                 w.comments           = p->value("comments", w.comments);
+            }
+            if (auto p = j.find("radiantProstitution"); p != j.end() && p->is_object()) {
+                for (auto& [k, v] : p->items()) {
+                    if (v.is_number()) {
+                        g_radiantProstitution[k] = v.get<float>();
+                    } else if (v.is_boolean()) {
+                        g_radiantProstitution[k] = v.get<bool>() ? 1.0f : 0.0f;
+                    }
+                }
             }
             if (auto p = j.find("psyche"); p != j.end() && p->is_object()) {
                 auto& s = g_psyche;
@@ -173,6 +184,7 @@ namespace Animus::Settings
                 { "lightMagesFriend", w.lightMagesFriend }, { "lightArchMage", w.lightArchMage },
                 { "scum", w.scum }, { "comments", w.comments }
             };
+            j["radiantProstitution"] = g_radiantProstitution;
             const auto& s       = g_psyche;
             j["psyche"]         = {
                 { "sameSexPercent", s.sameSexPercent }, { "bisexualPercent", s.bisexualPercent },
@@ -198,6 +210,8 @@ namespace Animus::Settings
             j["attitudes"]  = std::move(att);
         }
         try {
+            std::error_code ec;
+            fs::create_directories(kPath.parent_path(), ec);
             std::ofstream out(kPath);
             out << j.dump(2);
             logger::info("Settings: saved {}.", kPath.string());
@@ -230,6 +244,7 @@ namespace Animus::Settings
     WidgetSettings& Widgets() { return g_widgets; }
 
     SkoomaWhoreSettings& SkoomaWhore() { return g_skoomaWhore; }
+    std::map<std::string, float>& RadiantProstitution() { return g_radiantProstitution; }
 
     AttitudeSettings& Attitudes() { return g_attitudes; }
 }

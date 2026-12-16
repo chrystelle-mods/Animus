@@ -6,6 +6,9 @@
 #include "Psyche/Personality.h"
 #include "Psyche/Runtime.h"
 #include "Settings.h"
+#include "RadiantProstitution.h"
+#include "SkoomaWhore.h"
+#include "SkoomingSkyrim.h"
 #include "SkyrimNet/PublicAPI.h"
 #include "SkyrimNet/Actions.h"
 #include "SkyrimNet/Signs.h"
@@ -17,6 +20,7 @@
 #include <chrono>
 #include <mutex>
 #include <set>
+#include <thread>
 
 namespace Animus::SkyrimNet
 {
@@ -349,6 +353,45 @@ namespace Animus::SkyrimNet
         PublicRegisterEvent("persistent_generic", a_line.c_str(), a_actor->GetFormID(), 0, nullptr, 0);
     }
 
+    void RegisterEventSchema()
+    {
+        if (!g_connected) return;
+        auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+        if (!vm) return;
+        const std::string fields =
+            R"([{"name":"animus_type","type":0,"required":true,"description":"What changed: player_intoxication"},)"
+            R"({"name":"level","type":1,"required":false,"description":"1 a little, 2 clearly, 3 very intoxicated"},)"
+            R"({"name":"substance","type":0,"required":false,"description":"alcohol, skooma and so on"},)"
+            R"({"name":"msg","type":0,"required":true,"description":"What can be seen, in a sentence"}])";
+        const std::string formats = R"({"recent_events":"{{msg}}","raw":"{{msg}}","compact":"{{msg}}","verbose":"{{msg}}"})";
+        RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> cb;
+        auto args = RE::MakeFunctionArguments(std::string("animus_event"), std::string("Animus"),
+                                              std::string("Changes in a character's state that others can see, from Animus"),
+                                              std::string(fields), std::string(formats), false, static_cast<std::int32_t>(0),
+                                              true, false);
+        vm->DispatchStaticCall("SkyrimNetApi", "RegisterEventSchema", args, cb);
+        delete args;
+    }
+
+    void PlayerIntoxication(RE::Actor* a_player, int a_band)
+    {
+        if (!g_connected || !PublicRegisterEvent || !a_player || !a_player->Is3DLoaded()) return;
+        auto*       eng  = Engine::GetSingleton();
+        std::string best = "alcohol";
+        float       lvl  = 0.0f;
+        for (const auto& s : Definitions::GetSingleton()->SubstanceNames()) {
+            const auto* sub = Definitions::GetSingleton()->FindSubstance(s);
+            if (!sub || !sub->inebriating) continue;
+            const float l = eng->SubstanceLevel(a_player, s);
+            if (l > lvl) { lvl = l; best = s; }
+        }
+        const auto phrases = IntoxicationPhrases(a_player);
+        if (phrases.empty()) return;
+        const nlohmann::json payload{ { "animus_type", "player_intoxication" }, { "level", a_band }, { "substance", best },
+                                      { "msg", std::format("{} is {}, and it shows.", Name(a_player), phrases.front()) } };
+        PublicRegisterEvent("animus_event", payload.dump().c_str(), a_player->GetFormID(), 0, nullptr, 0);
+    }
+
     void Nudge(RE::Actor* a_actor, const std::string& a_key, const std::string& a_line, int a_ttlMs)
     {
         if (!g_connected || !a_actor) return;
@@ -360,6 +403,18 @@ namespace Animus::SkyrimNet
                                               static_cast<RE::Actor*>(nullptr));
         vm->DispatchStaticCall("SkyrimNetApi", "RegisterShortLivedEvent", args, cb);
         delete args;
+    }
+
+    void AddMemory(RE::FormID a_owner, const std::string& a_text, float a_importance, const char* a_type, RE::FormID a_related)
+    {
+        if (!g_connected || !PublicAddMemory || !a_owner || a_text.empty()) return;
+        const std::string type    = a_type ? a_type : "EXPERIENCE";
+        const std::string related = a_related ? nlohmann::json::array({ a_related }).dump() : "";
+        std::thread([a_owner, a_text, a_importance, type, related] {
+            if (!PublicIsMemorySystemReady || !PublicIsMemorySystemReady()) return;
+            const nlohmann::json tags{ "animus", "skooma" };
+            PublicAddMemory(a_owner, a_text.c_str(), a_importance, type.c_str(), "", "", tags.dump().c_str(), related.c_str());
+        }).detach();
     }
 
     void WorldKnowledge(const std::string& a_text, const std::string& a_condition, const std::string& a_label)
@@ -461,6 +516,46 @@ namespace Animus::SkyrimNet
             reg("animus_pleasure", "Animus: mood pleasure 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).pleasure))); });
             reg("animus_activation", "Animus: mood activation 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).activation))); });
             reg("animus_dominance", "Animus: mood dominance 0-100", [](RE::Actor* a) { return std::to_string(std::lround(ToPublic(Engine::GetSingleton()->GetMood(a).dominance))); });
+            reg("animus_sw_job", "Animus (Skooma Whore): worker for the player, keeper for the den keeper, while the player works a den", [](RE::Actor* a) { return Animus::SkoomaWhore::JobRole(a); });
+            reg("animus_ss_profile", "Animus (Skooming Skyrim): this NPC's part in the player's skooma trade, as prose", [](RE::Actor* a) { return Animus::SkoomingSkyrim::ProfileText(a); });
+            reg("animus_ss_can_offer", "Animus (Skooming Skyrim): 1 when the player carries skooma and could offer it to this NPC", [](RE::Actor* a) { return Animus::SkoomingSkyrim::CanOffer(a); });
+            reg("animus_sw_job_employer", "Animus (Skooma Whore): the den keeper's name while the player works a den", [](RE::Actor*) { return Animus::SkoomaWhore::JobEmployer(); });
+            reg("animus_sw_job_cut", "Animus (Skooma Whore): percent of each payment the player keeps", [](RE::Actor*) { return std::to_string(Animus::SkoomaWhore::JobCut()); });
+            reg("animus_sw_job_clients", "Animus (Skooma Whore): clients served this shift", [](RE::Actor*) { return std::to_string(Animus::SkoomaWhore::JobClients()); });
+            {
+                namespace RP = Animus::RadiantProstitution;
+                reg("animus_rp_worker", "Animus (Radiant Prostitution): 1 for the player while working, ranked or in debt", [](RE::Actor* a) {
+                    if (!a || !a->IsPlayerRef() || !RP::IsPatched()) return std::string("0");
+                    const auto st = RP::GetState();
+                    return std::string(st.rank >= 0 || st.kind || st.lender ? "1" : "0");
+                });
+                reg("animus_rp_is_madame", "Animus (Radiant Prostitution): 1 for whoever gave the player the current job", [](RE::Actor* a) {
+                    const auto st = RP::GetState();
+                    return std::string(a && st.madame && a->GetFormID() == st.madame ? "1" : "0");
+                });
+                reg("animus_rp_is_client", "Animus (Radiant Prostitution): 1 for the player's current client", [](RE::Actor* a) {
+                    const auto st = RP::GetState();
+                    return std::string(a && st.client && a->GetFormID() == st.client ? "1" : "0");
+                });
+                reg("animus_rp_is_lender", "Animus (Radiant Prostitution): 1 for whoever the player owes", [](RE::Actor* a) {
+                    const auto st = RP::GetState();
+                    return std::string(a && st.lender && a->GetFormID() == st.lender ? "1" : "0");
+                });
+                reg("animus_rp_can_hire", "Animus (Radiant Prostitution): 1 when this NPC may hire the player now, by RP's own client rules", [](RE::Actor* a) {
+                    return std::string(RP::CanHire(a) ? "1" : "0");
+                });
+                reg("animus_rp_title", "Animus (Radiant Prostitution): the player's rank title, or empty", [](RE::Actor*) { return RP::GetState().title; });
+                reg("animus_rp_clients", "Animus (Radiant Prostitution): clients the player has had", [](RE::Actor*) { return std::to_string(RP::GetState().clients); });
+                reg("animus_rp_job", "Animus (Radiant Prostitution): the player's current job, or empty", [](RE::Actor*) { return RP::JobText(RP::GetState()); });
+                reg("animus_rp_madame", "Animus (Radiant Prostitution): who gave the player the current job", [](RE::Actor*) { return RP::GetState().madameName; });
+                reg("animus_rp_client", "Animus (Radiant Prostitution): the player's current client", [](RE::Actor*) { return RP::GetState().clientName; });
+                reg("animus_rp_lender", "Animus (Radiant Prostitution): who the player owes, or empty", [](RE::Actor*) { return RP::GetState().lenderName; });
+                reg("animus_rp_debt", "Animus (Radiant Prostitution): septims the player owes", [](RE::Actor*) { return std::to_string(RP::GetState().debt); });
+                reg("animus_rp_debt_limit", "Animus (Radiant Prostitution): the debt the lender agreed to", [](RE::Actor*) { return std::to_string(RP::GetState().debtLimit); });
+                reg("animus_rp_crime_limit", "Animus (Radiant Prostitution): the debt at which the lender sets the guards on the player", [](RE::Actor*) { return std::to_string(RP::GetState().crimeLimit); });
+                reg("animus_rp_interest", "Animus (Radiant Prostitution): daily interest, percent", [](RE::Actor*) { return std::to_string(RP::InterestRate()); });
+            }
+            reg("animus_sw_job_gold", "Animus (Skooma Whore): the player's share the den keeper holds", [](RE::Actor*) { return std::to_string(Animus::SkoomaWhore::JobGold()); });
             for (const auto& v : Definitions::GetSingleton()->VectorNames()) {
                 const std::string name = "animus_vector_" + v;
                 reg(name.c_str(), "Animus: vector 0-100", [v](RE::Actor* a) {

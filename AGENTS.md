@@ -101,4 +101,4 @@ All in `Data/SKSE/Plugins/Animus/`; files load alphabetically and a later entry 
 | `src/SkyrimNet/Bridge.cpp` | decorators and prose for SkyrimNet |
 | `src/Psyche/PapyrusPsyche.cpp`, `src/Papyrus.cpp` | the natives behind `Animus.psc` |
 | `src/Addiction.cpp` | the player's addiction curves |
-| `src/Settings.cpp` | `Animus_Settings.json` |
+| `src/Settings.cpp` | `Animus/Settings.json` |

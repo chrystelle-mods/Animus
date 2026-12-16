@@ -8,7 +8,9 @@
 #include "Hooks.h"
 #include "OStimScene.h"
 #include "Papyrus.h"
+#include "RadiantProstitution.h"
 #include "SkoomaWhore.h"
+#include "SkoomingSkyrim.h"
 #include "StatusHud.h"
 #include "PluginAPI.h"
 #include "Settings.h"
@@ -21,6 +23,7 @@
 #include "Psyche/Runtime.h"
 #include "Psyche/Scenes.h"
 #include "Psyche/World.h"
+#include "SkyrimNet/Bridge.h"
 #include "SkyrimNet/Memories.h"
 #include "SkyrimNet/Actions.h"
 #include "SkyrimNet/Signs.h"
@@ -61,6 +64,9 @@ namespace {
         Animus::Psyche::Legacy::Save(a_intfc);
         Animus::SkyrimNet::Signs::Save(a_intfc);
         Animus::SkyrimNet::Actions::Save(a_intfc);
+        Animus::SkoomaWhore::Save(a_intfc);
+        Animus::SkoomingSkyrim::Save(a_intfc);
+        Animus::RadiantProstitution::Save(a_intfc);
     }
     void LoadCallback(SKSE::SerializationInterface* a_intfc) {
         auto* af = Animus::AddictionManager::GetSingleton();
@@ -74,6 +80,9 @@ namespace {
             if (Animus::Psyche::Legacy::LoadRecord(a_intfc, type, version)) continue;
             if (Animus::SkyrimNet::Signs::LoadRecord(a_intfc, type, version)) continue;
             if (Animus::SkyrimNet::Actions::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::SkoomaWhore::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::SkoomingSkyrim::LoadRecord(a_intfc, type, version)) continue;
+            if (Animus::RadiantProstitution::LoadRecord(a_intfc, type, version)) continue;
             logger::warn("Animus: unexpected record {:08X}, skipping.", type);
         }
     }
@@ -87,6 +96,9 @@ namespace {
         Animus::SkyrimNet::Memories::Revert();
         Animus::SkyrimNet::Signs::Revert();
         Animus::SkyrimNet::Actions::Revert();
+        Animus::SkoomaWhore::Revert();
+        Animus::SkoomingSkyrim::Revert();
+        Animus::RadiantProstitution::Revert();
     }
 
     void MessageHandler(SKSE::MessagingInterface::Message* a_msg) {
@@ -106,6 +118,7 @@ namespace {
                 Animus::Face::Reset();
                 Animus::StatusHud::Reset();
                 Animus::SkoomaWhore::PushSettings();
+                Animus::SkyrimNet::RegisterEventSchema();
                 break;
             case SKSE::MessagingInterface::kDataLoaded:
                 Animus::Settings::Load();
@@ -118,6 +131,7 @@ namespace {
                 Animus::Psyche::PersonalityStore::GetSingleton()->Load();
                 Animus::Psyche::Attitudes::Load();
                 Animus::Psyche::Runtime::OnDataLoaded();
+                Animus::SkoomingSkyrim::Install();
                 logger::info("kDataLoaded reached — Animus is live.");
                 break;
             default:

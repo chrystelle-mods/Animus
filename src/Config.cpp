@@ -534,7 +534,8 @@ namespace Animus
         // 1) gather + sort files for deterministic last-loaded-wins.
         std::vector<fs::path> files;
         for (auto& entry : fs::directory_iterator(kConfigDir, ec)) {
-            if (entry.is_regular_file() && entry.path().extension() == ".json") {
+            if (entry.is_regular_file() && entry.path().extension() == ".json" &&
+                _stricmp(entry.path().filename().string().c_str(), "Settings.json") != 0) {
                 files.push_back(entry.path());
             }
         }

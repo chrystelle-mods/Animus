@@ -5,7 +5,9 @@
 #include "Addiction.h"
 #include "Blackout.h"
 #include "DrinkIdle.h"
+#include "RadiantProstitution.h"
 #include "SkoomaWhore.h"
+#include "SkoomingSkyrim.h"
 
 #include <algorithm>
 #include <cctype>
@@ -168,6 +170,57 @@ namespace
         SKSE::GetTaskInterface()->AddTask([] { Animus::SkoomaWhore::CompelDrink(); });
     }
 
+    void API_SkoomaWhoreJobStarted(RE::StaticFunctionTag*, RE::Actor* akEmployer, float afCut)
+    {
+        Animus::SkoomaWhore::JobStarted(akEmployer, afCut);
+    }
+    void API_SkoomaWhoreJobClient(RE::StaticFunctionTag*, std::int32_t aiClients, std::int32_t aiGold)
+    {
+        Animus::SkoomaWhore::JobClient(aiClients, aiGold);
+    }
+    void API_RPJob(RE::StaticFunctionTag*, RE::Actor* akMadame, std::int32_t aiKind, RE::BSFixedString asQuest)
+    {
+        Animus::RadiantProstitution::SetJob(akMadame, aiKind, asQuest.c_str());
+    }
+    void API_RPClient(RE::StaticFunctionTag*, RE::Actor* akClient)
+    {
+        Animus::RadiantProstitution::SetClient(akClient);
+    }
+    void API_RPDebt(RE::StaticFunctionTag*, RE::Actor* akLender)
+    {
+        Animus::RadiantProstitution::SetLender(akLender);
+        Animus::RadiantProstitution::RequestProgress();
+    }
+    void API_RPProgress(RE::StaticFunctionTag*)
+    {
+        Animus::RadiantProstitution::RequestProgress();
+    }
+    void API_RadiantProstitutionReady(RE::StaticFunctionTag*)
+    {
+        Animus::RadiantProstitution::RequestPush();
+    }
+    void API_SkoomaWhoreJobEnded(RE::StaticFunctionTag*)
+    {
+        Animus::SkoomaWhore::JobEnded();
+    }
+    void API_SkoomingSkyrimSale(RE::StaticFunctionTag*, RE::Actor* akBuyer, RE::TESForm* akDrug)
+    {
+        if (!akBuyer || !akDrug) {
+            return;
+        }
+        const auto h = akBuyer->GetHandle();
+        SKSE::GetTaskInterface()->AddTask([h, akDrug] { Animus::SkoomingSkyrim::Sale(h.get().get(), akDrug); });
+    }
+    void API_SkoomingSkyrimEvent(RE::StaticFunctionTag*, RE::BSFixedString asKind, RE::Actor* akActor)
+    {
+        if (!akActor) {
+            return;
+        }
+        const auto        h = akActor->GetHandle();
+        const std::string kind(asKind.c_str());
+        SKSE::GetTaskInterface()->AddTask([h, kind] { Animus::SkoomingSkyrim::Event(kind, h.get().get()); });
+    }
+
     void API_ReleaseBlackout(RE::StaticFunctionTag*, RE::Actor* akActor, RE::BSFixedString asMod)
     {
         if (akActor && akActor->IsPlayerRef()) {
@@ -202,6 +255,16 @@ bool Animus::Papyrus::Bind(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("ReleaseBlackout", "Animus", API_ReleaseBlackout);
     a_vm->RegisterFunction("PlayDrinkIdle", "Animus", API_PlayDrinkIdle);
     a_vm->RegisterFunction("CompelSkoomaWhoreDrink", "Animus", API_CompelSkoomaWhoreDrink);
+    a_vm->RegisterFunction("SkoomaWhoreJobStarted", "Animus", API_SkoomaWhoreJobStarted);
+    a_vm->RegisterFunction("SkoomaWhoreJobClient", "Animus", API_SkoomaWhoreJobClient);
+    a_vm->RegisterFunction("SkoomaWhoreJobEnded", "Animus", API_SkoomaWhoreJobEnded);
+    a_vm->RegisterFunction("RadiantProstitutionReady", "Animus", API_RadiantProstitutionReady);
+    a_vm->RegisterFunction("SkoomingSkyrimSale", "Animus", API_SkoomingSkyrimSale);
+    a_vm->RegisterFunction("SkoomingSkyrimEvent", "Animus", API_SkoomingSkyrimEvent);
+    a_vm->RegisterFunction("RPJob", "Animus", API_RPJob);
+    a_vm->RegisterFunction("RPClient", "Animus", API_RPClient);
+    a_vm->RegisterFunction("RPDebt", "Animus", API_RPDebt);
+    a_vm->RegisterFunction("RPProgress", "Animus", API_RPProgress);
 
     logger::info("Animus: registered public API (Addiction.*).");
     BindPsyche(a_vm);

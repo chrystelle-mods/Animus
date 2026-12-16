@@ -13,7 +13,9 @@ Rules:
 [ end system ]
 
 [ user ]
-{{ render_character_profile("full", actorUUID) }}
+{# "stable": the lasting profile only, without Animus's own mood, intoxication and attitudes, so a drunk or upset NPC
+   is not scored that way for life. #}
+{{ render_character_profile("stable", actorUUID) }}
 
 Rate this character's facets as JSON.
 [ end user ]
