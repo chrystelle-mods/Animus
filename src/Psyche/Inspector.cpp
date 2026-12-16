@@ -85,6 +85,14 @@ namespace Animus::Psyche::Inspector
             s.eff     = eng->EffectiveFacets(a);
             s.mood    = eng->GetMood(a);
             s.resting = eng->GetMood(a, true);
+            {
+                BackgroundMood background;
+                const auto     b = eng->GetMood(a);
+                const Mood     d{ s.mood.pleasure - b.pleasure, s.mood.activation - b.activation, s.mood.dominance - b.dominance };
+                if (std::abs(d.pleasure) + std::abs(d.activation) + std::abs(d.dominance) > 0.01f) {
+                    s.shifts.push_back(std::format("From conversation: P {} A {} D {}", Signed(d.pleasure * 100), Signed(d.activation * 100), Signed(d.dominance * 100)));
+                }
+            }
             for (const auto& sh : eng->ActiveShifts(a)) {
                 s.shifts.push_back(std::format("{:.1f}h ago: P {} A {} D {}", now - sh.time, Signed(sh.p * 100), Signed(sh.a * 100), Signed(sh.d * 100)));
             }
@@ -118,8 +126,11 @@ namespace Animus::Psyche::Inspector
                 }
                 s.vectors.push_back(std::move(row));
             }
-            s.stateText = SkyrimNet::StateText(a);
-            s.pullsText = SkyrimNet::PullsText(a);
+            {
+                BackgroundMood background;
+                s.stateText = SkyrimNet::StateText(a);
+                s.pullsText = SkyrimNet::PullsText(a);
+            }
             s.attitudes = Attitudes::Describe(a) + "\n" + Attitudes::Text(a);
             for (const auto& w : WorldLog::GetSingleton()->Recent(15)) {
                 s.world.push_back(std::format("#{} {:.0f}h ago: {}", w.id, now - w.time, w.text));
@@ -280,6 +291,15 @@ namespace Animus::Psyche::Inspector
                 changed |= ImGui::Checkbox("They can ask you for some (Magelight UI)", &cfg.snAskPlayer);
                 changed |= ImGui::Checkbox("Purchases are on the house", &cfg.snOnTheHouse);
                 changed |= ImGui::Checkbox("Keep their uses out of memories", &cfg.snShortLivedEvents);
+            }
+            if (SkyrimNet::CanPrompt()) {
+                ImGui::SeparatorText("Dialogue Choices");
+                changed |= ImGui::Checkbox("Choose your lines in the dialogue menu", &cfg.snChoices);
+                if (cfg.snChoices) {
+                    changed |= ImGui::Checkbox("Show \"Let's talk...\" on NPCs", &cfg.snChoicesTalk);
+                    changed |= ImGui::SliderInt("Number of choices", &cfg.snChoicesCount, 2, 5);
+                    changed |= ImGui::Checkbox("Include \"(Say something else)\" to type your own", &cfg.snChoicesTyping);
+                }
             }
             if (changed) Settings::Save();
         }

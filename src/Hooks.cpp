@@ -1,6 +1,7 @@
 #include "Hooks.h"
 
 #include "Addiction.h"
+#include "Choices.h"
 #include "DrinkIdle.h"
 #include "Face.h"
 #include "Psyche/Runtime.h"
@@ -23,6 +24,7 @@ namespace
             Animus::Face::Tick(delta);
             Animus::DrinkIdle::Tick();
             Animus::StatusHud::Tick();
+            Animus::Choices::Tick();
             func();
         }
         static inline REL::Relocation<decltype(thunk)> func;

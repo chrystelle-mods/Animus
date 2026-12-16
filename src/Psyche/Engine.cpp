@@ -22,6 +22,8 @@ namespace Animus::Psyche
 
         // Half-lives per mood dimension, in game hours (DESIGN §2.3).
         constexpr std::array<float, 3> kMoodHalfLife{ 72.0f, 6.0f, 168.0f };  // pleasure, activation, dominance
+        constexpr float kTalkHalfLife = 4.0f;
+        constexpr float kTalkStrength = 0.5f;  // how far a mood label pulls toward its target
 
         // Id entries drift back over long half-lives (addiction keeps a floor).
         float IdDrift(const IdEntry& e, float a_now)
@@ -414,6 +416,15 @@ namespace Animus::Psyche
         m.pleasure   = cap(m.pleasure, sum[0] + idShift[0]);
         m.activation = cap(m.activation, sum[1] + idShift[1] + 0.5f * CombatLocked(*a_st, a_now) + 0.4f * stress);
         m.dominance  = cap(m.dominance, sum[2] + idShift[2] - 0.3f * stress);
+        // SkyrimNet's label counts only for what the rest of the mood doesn't already explain.
+        if (!BackgroundMood::Active()) {
+            const float fade = kTalkStrength * HalfLife(a_now - a_st->talkTime, kTalkHalfLife);
+            for (const auto d : { MoodDim::Pleasure, MoodDim::Activation, MoodDim::Dominance }) {
+                const float target = a_st->talkMood.Get(d);
+                const float gap    = target - m.Get(d);
+                if (target * gap > 0.0f) m.Ref(d) = Clamp1(m.Get(d) + fade * gap);
+            }
+        }
         return m;
     }
 
@@ -887,6 +898,28 @@ namespace Animus::Psyche
         Touch(a_actor).shifts.push_back({ a_time > 0.0f ? a_time : NowHours(), a_p, a_a, a_d });
     }
 
+    void Engine::SetTalkMood(RE::Actor* a_actor, const Mood& a_target)
+    {
+        if (!a_actor || a_actor->IsPlayerRef()) return;
+        std::scoped_lock lk(_lock);
+        auto&            st = Touch(a_actor);
+        st.talkMood = a_target;
+        st.talkTime = NowHours();
+        st.talkLive = true;
+    }
+
+    void Engine::EndTalkMood(RE::Actor* a_actor)
+    {
+        std::scoped_lock lk(_lock);
+        if (auto* st = Find(a_actor)) st->talkLive = false;
+    }
+
+    void Engine::RenewTalkMood(RE::Actor* a_actor)
+    {
+        std::scoped_lock lk(_lock);
+        if (auto* st = Find(a_actor); st && st->talkLive) st->talkTime = NowHours();
+    }
+
     void Engine::AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why)
     {
         if (a_why == "victim" && IsChildActor(a_actor)) return;
@@ -1250,6 +1283,7 @@ namespace Animus::Psyche
         }
         if (now - st.stressTime < 24.0f * 7.0f || !st.stressResolved) return false;
         if (now - st.combatTime < 1.0f) return false;
+        if (now - st.talkTime < 24.0f) return false;
         if (st.arousal >= 0.0f && now - st.arousalTime < 6.0f) return false;
         if (st.arousalBlocked || !st.arousalEffects.empty()) return false;
         if (st.arousalLocked || st.arousalGain != 1.0f || st.libidoOverride >= 0.0f || st.exhibitionistOverride >= 0 ||
@@ -1432,6 +1466,8 @@ namespace Animus::Psyche
                 s->WriteRecordData(e.value); s->WriteRecordData(e.func); s->WriteRecordData(e.param);
                 s->WriteRecordData(e.limit); s->WriteRecordData(e.start);
             }
+            s->WriteRecordData(st.talkMood.pleasure); s->WriteRecordData(st.talkMood.activation);
+            s->WriteRecordData(st.talkMood.dominance); s->WriteRecordData(st.talkTime);
         }
     }
 
@@ -1440,7 +1476,7 @@ namespace Animus::Psyche
         if (a_type != kStateRecord) return false;
         std::scoped_lock lk(_lock);
         _states.clear();
-        if (a_version != kVersion) return true;
+        if (a_version != kVersion && a_version != 3) return true;
         std::uint32_t count = 0;
         s->ReadRecordData(count);
         for (std::uint32_t i = 0; i < count; ++i) {
@@ -1521,6 +1557,10 @@ namespace Animus::Psyche
                 s->ReadRecordData(e.value); s->ReadRecordData(e.func); s->ReadRecordData(e.param);
                 s->ReadRecordData(e.limit); s->ReadRecordData(e.start);
                 st.arousalEffects[name] = e;
+            }
+            if (a_version >= 4) {
+                s->ReadRecordData(st.talkMood.pleasure); s->ReadRecordData(st.talkMood.activation);
+                s->ReadRecordData(st.talkMood.dominance); s->ReadRecordData(st.talkTime);
             }
             st.stressResolved = resolved != 0;
             st.arousalLocked  = locked != 0;

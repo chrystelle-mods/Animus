@@ -43,7 +43,8 @@ namespace Animus::Psyche::Runtime
         float                                        g_maintainAccum = 0.0f;
         std::size_t                                  g_cursor = 0;
         std::vector<std::pair<std::string, float>>   g_watches;
-        std::map<std::pair<RE::FormID, std::string>, float> g_lastVector;  // watches + nudges
+        std::map<std::pair<RE::FormID, std::string>, float> g_lastVector;  // watches
+        std::map<std::pair<RE::FormID, std::string>, float> g_lastNudge;
         std::map<std::pair<RE::FormID, std::string>, float> g_nudgeTime;
         std::map<std::pair<RE::FormID, RE::FormID>, std::int8_t> g_lastRank;  // condition factions
         std::unordered_map<RE::FormID, float>        g_firstPlayerRank;
@@ -336,8 +337,9 @@ namespace Animus::Psyche::Runtime
                 SetRank(a_actor, Faction(kIntoxicationFaction), intox * 100.0f);
                 if (ExternalArousal::Present() && !IsChildActor(a_actor)) {
                     // Animus's own causes, added into the arousal mod's total.
-                    const auto  m = eng->GetMood(a_actor);
-                    const float c = 15.0f * intox - 15.0f * std::max(0.0f, -m.pleasure) - 10.0f * std::max(0.0f, -m.dominance) - 20.0f * eng->Stress(a_actor);
+                    BackgroundMood background;  // SkyrimNet reads the total
+                    const auto     m = eng->GetMood(a_actor);
+                    const float    c = 15.0f * intox - 15.0f * std::max(0.0f, -m.pleasure) - 10.0f * std::max(0.0f, -m.dominance) - 20.0f * eng->Stress(a_actor);
                     ExternalArousal::Refresh(a_actor, c);
                 }
             }
@@ -358,14 +360,20 @@ namespace Animus::Psyche::Runtime
                 std::sort(names.begin(), names.end());
                 names.erase(std::unique(names.begin(), names.end()), names.end());
                 for (const auto& v : names) {
-                    const float value = eng->Vector(a_actor, v, IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr);
+                    auto* const target = IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr;
+                    const float value  = eng->Vector(a_actor, v, target);
                     auto&       last  = g_lastVector[{ a_actor->GetFormID(), v }];
                     for (auto& [wv, th] : g_watches) {
                         if (Normalize(wv) == v && last < th && value >= th) {
                             SendModEvent("Animus_OnVectorCrossed", v, value, a_actor);
                         }
                     }
-                    if (nudge && !IsSocialVector(v) && last < 85.0f && value >= 85.0f) {
+                    last = value;
+                    if (!nudge || IsSocialVector(v)) continue;
+                    BackgroundMood background;
+                    const float    pull     = eng->Vector(a_actor, v, target);
+                    auto&          lastPull = g_lastNudge[{ a_actor->GetFormID(), v }];
+                    if (lastPull < 85.0f && pull >= 85.0f) {
                         static constexpr std::array<float, 4> kCooldown{ 0.0f, 4.0f, 2.0f, 1.0f };
                         auto& t = g_nudgeTime[{ a_actor->GetFormID(), v }];
                         if (a_now - t >= kCooldown[std::clamp(cfg.snNudges, 0, 3)]) {
@@ -382,7 +390,7 @@ namespace Animus::Psyche::Runtime
                             SkyrimNet::Nudge(a_actor, std::format("animus_{}_{:08X}", v, a_actor->GetFormID()), line, 120000);
                         }
                     }
-                    last = value;
+                    lastPull = pull;
                 }
             }
 
@@ -427,6 +435,7 @@ namespace Animus::Psyche::Runtime
                 g_triggered.erase(id);
             }
             if (!player && eng->HasState(a_actor) && !a_actor->IsInCombat()) {
+                BackgroundMood    background;
                 const auto        m    = eng->GetMood(a_actor);
                 const std::string mood = StrongMood(m, 1.0f);
                 auto&             last = g_moodEvent[id];
@@ -864,6 +873,7 @@ namespace Animus::Psyche::Runtime
         g_firstPlayerRank.clear();
         g_watches.clear();
         g_lastVector.clear();
+        g_lastNudge.clear();
         g_nudgeTime.clear();
         g_lastRank.clear();
         g_intoxicated.clear();

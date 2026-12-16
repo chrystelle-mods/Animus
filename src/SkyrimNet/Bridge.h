@@ -8,6 +8,7 @@ namespace Animus::SkyrimNet
 {
     bool Connect();     // kDataLoaded: resolve SkyrimNet's API and register decorators
     bool IsConnected();
+    bool CanPrompt();   // SkyrimNet is there and new enough to answer custom prompts
 
     // Persistent event (enters event history and can become memories), audience = nearby.
     void StateChange(RE::Actor* a_actor, const std::string& a_line);

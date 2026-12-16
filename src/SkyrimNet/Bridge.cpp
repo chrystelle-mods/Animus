@@ -153,6 +153,7 @@ namespace Animus::SkyrimNet
     }
 
     bool IsConnected() { return g_connected; }
+    bool CanPrompt() { return g_connected && PublicSendCustomPromptToLLM; }
 
     std::string StateText(RE::Actor* a_actor)
     {
@@ -484,6 +485,71 @@ namespace Animus::SkyrimNet
         if (!queued) g_pending = 0;
     }
 
+    namespace
+    {
+        // Where each of SkyrimNet's mood labels points: pleasure, activation, dominance. 0 = the label says nothing about it.
+        constexpr std::array<std::pair<std::string_view, Mood>, 14> kMoodLabels{ {
+            { "HAPPY", { 0.5f, 0.2f, 0.2f } },
+            { "SAD", { -0.5f, -0.2f, -0.3f } },
+            { "ANGRY", { -0.4f, 0.6f, 0.3f } },
+            { "AFRAID", { -0.4f, 0.6f, -0.6f } },
+            { "SURPRISED", { 0.0f, 0.5f, 0.0f } },
+            { "DISGUSTED", { -0.4f, 0.2f, 0.2f } },
+            { "CONFUSED", { -0.1f, 0.2f, -0.2f } },
+            { "CURIOUS", { 0.2f, 0.2f, 0.0f } },
+            { "PROUD", { 0.4f, 0.2f, 0.5f } },
+            { "ASHAMED", { -0.4f, 0.1f, -0.5f } },
+            { "SARCASTIC", { -0.1f, 0.1f, 0.2f } },
+            { "FLIRTATIOUS", { 0.4f, 0.3f, 0.2f } },
+            { "ASSERTIVE", { 0.0f, 0.2f, 0.5f } },
+            { "GENTLE", { 0.3f, -0.3f, 0.1f } },
+        } };
+
+        void OnMoodLabel(RE::Actor* a_actor, const std::string& a_payload)
+        {
+            std::string label = a_payload;
+            if (const auto j = nlohmann::json::parse(a_payload, nullptr, false); j.is_object()) {
+                const auto it = j.find("mood");
+                label = it != j.end() && it->is_string() ? it->get<std::string>() : std::string{};
+            }
+            std::ranges::transform(label, label.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+            auto* eng = Engine::GetSingleton();
+            if (label == "NEUTRAL") {
+                eng->EndTalkMood(a_actor);
+                return;
+            }
+            const auto it = std::ranges::find(kMoodLabels, std::string_view(label), &std::pair<std::string_view, Mood>::first);
+            if (it == kMoodLabels.end()) {
+                logger::warn("SkyrimNet: mood not understood: '{}'.", a_payload);
+                eng->EndTalkMood(a_actor);
+                return;
+            }
+            eng->SetTalkMood(a_actor, it->second);
+            logger::info("SkyrimNet: {} is {}.", a_actor->GetName(), label);
+        }
+
+        // SkyrimNet reports a mood only when its label changes, about a second after the line is written.
+        class MoodSink : public RE::BSTEventSink<SKSE::ModCallbackEvent>
+        {
+        public:
+            static MoodSink* Get() { static MoodSink s; return &s; }
+            RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* a_event, RE::BSTEventSource<SKSE::ModCallbackEvent>*) override
+            {
+                if (!a_event || !a_event->sender) return RE::BSEventNotifyControl::kContinue;
+                const std::string_view name    = a_event->eventName.c_str();
+                const bool             changed = name == "SkyrimNet_MoodChanged";
+                if (!changed && name != "SkyrimNet_SpeechComplete") return RE::BSEventNotifyControl::kContinue;
+                SKSE::GetTaskInterface()->AddTask([id = a_event->sender->GetFormID(), changed, payload = std::string(a_event->strArg.c_str())] {
+                    auto* actor = RE::TESForm::LookupByID<RE::Actor>(id);
+                    if (!actor || actor->IsPlayerRef()) return;
+                    if (changed) OnMoodLabel(actor, payload);
+                    else Engine::GetSingleton()->RenewTalkMood(actor);
+                });
+                return RE::BSEventNotifyControl::kContinue;
+            }
+        };
+    }
+
     bool Connect()
     {
         if (!FindFunctions() || !PublicGetVersion) {
@@ -499,7 +565,10 @@ namespace Animus::SkyrimNet
         if (PublicRegisterDecorator) {
             auto reg = [](const char* name, const char* desc, std::function<std::string(RE::Actor*)> fn) {
                 if (PublicHasDecorator && PublicHasDecorator(name)) return;
-                PublicRegisterDecorator(name, desc, std::move(fn));
+                PublicRegisterDecorator(name, desc, [fn = std::move(fn)](RE::Actor* a) {
+                    BackgroundMood background;
+                    return fn(a);
+                });
             };
             reg("animus_state_text", "Animus: this NPC's mood, Id and intoxication as prose", [](RE::Actor* a) { return StateText(a); });
             reg("animus_visible_text", "Animus: what others can see or know about this character", [](RE::Actor* a) { return VisibleText(a); });
@@ -572,6 +641,7 @@ namespace Animus::SkyrimNet
             }
         }
         Actions::Register();
+        if (auto* src = SKSE::GetModCallbackEventSource()) src->AddEventSink(MoodSink::Get());
         if (PublicRegisterEventCallback) {
             for (const char* type : { "dialogue", "dialogue_player_text", "dialogue_player_stt" }) {
                 PublicRegisterEventCallback(type, [](const char* json) { Signs::OnDialogue(json); });

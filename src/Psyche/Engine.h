@@ -58,6 +58,21 @@ namespace Animus::Psyche
         IdEntry    entry;
     };
 
+    // While one is alive on this thread, mood is read without the part SkyrimNet reported. Everything told to SkyrimNet is
+    // read this way, so its own mood label never comes back to it.
+    class BackgroundMood
+    {
+    public:
+        BackgroundMood() { ++_depth; }
+        ~BackgroundMood() { --_depth; }
+        BackgroundMood(const BackgroundMood&)            = delete;
+        BackgroundMood& operator=(const BackgroundMood&) = delete;
+        static bool Active() { return _depth > 0; }
+
+    private:
+        static inline thread_local int _depth = 0;
+    };
+
     // A named, timed contribution to arousal, 0…100 units (SLO Aroused NG's dynamic effects).
     struct ArousalEffect
     {
@@ -92,6 +107,9 @@ namespace Animus::Psyche
         RE::FormID lastAttacker = 0;
         std::uint32_t worldCursor = 0;
         bool  seeded           = false;
+        Mood  talkMood{};                  // where SkyrimNet's latest mood label points; 0 = says nothing
+        float talkTime         = -1000.0f;
+        bool  talkLive         = false;    // still the label SkyrimNet holds, so more talk renews it
         // Legacy arousal interface overrides (DESIGN §4.2)
         float arousalGain      = 1.0f;
         float libidoOverride   = -1.0f;
@@ -140,6 +158,9 @@ namespace Animus::Psyche
         void NotifyUse(RE::Actor* a_actor, std::string_view a_substance, float a_amount);
         void ClearUses(RE::Actor* a_actor, std::string_view a_substance);   // slept it off
         void AddShift(RE::Actor* a_actor, float a_p, float a_a, float a_d, float a_time = -1.0f);
+        void SetTalkMood(RE::Actor* a_actor, const Mood& a_target);  // replaces the last one
+        void EndTalkMood(RE::Actor* a_actor);                        // SkyrimNet is back to neutral: let it fade
+        void RenewTalkMood(RE::Actor* a_actor);                      // they spoke again and the label still stands
         void AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why = {});   // amount 0…1
         void AddCombatStress(RE::Actor* a_actor, float a_amount);
         void AddIdEntry(RE::Actor* a_actor, const IdEntry& a_entry);
@@ -190,7 +211,7 @@ namespace Animus::Psyche
         void Revert();
 
         static constexpr std::uint32_t kStateRecord = 'PSST';
-        static constexpr std::uint32_t kVersion     = 3;
+        static constexpr std::uint32_t kVersion     = 4;
 
     private:
         ActorState&       Touch(RE::Actor* a_actor);            // lock held

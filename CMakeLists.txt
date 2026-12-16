@@ -39,6 +39,7 @@ set(sources
     src/Display.cpp
     src/Config.cpp
     src/Casting.cpp
+    src/Choices.cpp
     src/UI.cpp
     src/PluginAPI.cpp
     src/Settings.cpp

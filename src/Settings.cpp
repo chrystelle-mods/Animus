@@ -134,6 +134,10 @@ namespace Animus::Settings
                 s.snAskPlayer        = p->value("snAskPlayer", s.snAskPlayer);
                 s.snOnTheHouse       = p->value("snOnTheHouse", s.snOnTheHouse);
                 s.snShortLivedEvents = p->value("snShortLivedEvents", s.snShortLivedEvents);
+                s.snChoices          = p->value("snChoices", s.snChoices);
+                s.snChoicesTalk      = p->value("snChoicesTalk", s.snChoicesTalk);
+                s.snChoicesTyping    = p->value("snChoicesTyping", s.snChoicesTyping);
+                s.snChoicesCount     = std::clamp(p->value("snChoicesCount", s.snChoicesCount), 2, 5);
             }
             if (auto p = j.find("attitudes"); p != j.end() && p->is_object()) {
                 auto& a = g_attitudes;
@@ -191,7 +195,9 @@ namespace Animus::Settings
                 { "useBodyGender", s.useBodyGender },
                 { "snPulls", s.snPulls }, { "snMemories", s.snMemories },
                 { "snNudges", s.snNudges }, { "snSubstanceActions", s.snSubstanceActions }, { "snBuying", s.snBuying }, { "snAskPlayer", s.snAskPlayer },
-                { "snOnTheHouse", s.snOnTheHouse }, { "snShortLivedEvents", s.snShortLivedEvents }
+                { "snOnTheHouse", s.snOnTheHouse }, { "snShortLivedEvents", s.snShortLivedEvents },
+                { "snChoices", s.snChoices }, { "snChoicesTalk", s.snChoicesTalk }, { "snChoicesTyping", s.snChoicesTyping },
+                { "snChoicesCount", s.snChoicesCount }
             };
             auto&          a = g_attitudes;
             nlohmann::json att;

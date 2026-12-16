@@ -3,6 +3,7 @@
 #include "Addiction.h"
 #include "Blackout.h"
 #include "Casting.h"
+#include "Choices.h"
 #include "Config.h"
 #include "Face.h"
 #include "Hooks.h"
@@ -119,6 +120,7 @@ namespace {
                 Animus::StatusHud::Reset();
                 Animus::SkoomaWhore::PushSettings();
                 Animus::SkyrimNet::RegisterEventSchema();
+                Animus::Choices::Reset();
                 break;
             case SKSE::MessagingInterface::kDataLoaded:
                 Animus::Settings::Load();
@@ -132,6 +134,7 @@ namespace {
                 Animus::Psyche::Attitudes::Load();
                 Animus::Psyche::Runtime::OnDataLoaded();
                 Animus::SkoomingSkyrim::Install();
+                Animus::Choices::Install();
                 logger::info("kDataLoaded reached — Animus is live.");
                 break;
             default:

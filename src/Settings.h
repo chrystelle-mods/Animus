@@ -53,6 +53,10 @@ namespace Animus::Settings
         bool  snAskPlayer         = true;  // ...and ask the player for it (Magelight UI)
         bool  snOnTheHouse        = false; // purchases cost them nothing
         bool  snShortLivedEvents  = false; // their uses stay in the scene, not in event history and memories
+        bool  snChoices           = true;  // the player picks AI-written lines in the dialogue menu
+        bool  snChoicesTalk       = true;  // "Let's talk..." on NPCs
+        bool  snChoicesTyping     = true;  // "(Say something else)" in the menu
+        int   snChoicesCount      = 3;     // 2-5
     };
     PsycheSettings& Psyche();
 

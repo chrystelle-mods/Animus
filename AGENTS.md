@@ -61,7 +61,7 @@ scaled by the player's settings. An unknown, sober player is held in none of the
 
 ## SkyrimNet
 
-Prompt submodules in `data/SKSE/Plugins/SkyrimNet/external/animus.animus/`: `0450_animus_state` (mood, Id,
+Prompt submodules in `data/SKSE/Plugins/SkyrimNet/external/chrystelle.animus/`: `0450_animus_state` (mood, Id,
 intoxication, pulls) and `0460_animus_attitudes` (how the NPC talks). Decorators for your own prompts and action
 gates: `animus_state_text`, `animus_visible_text`, `animus_pulls`, `animus_inline`, `animus_attitudes_text`,
 `animus_vector_<name>`, `animus_facet_<facet>`, `animus_stress`, `animus_arousal`, `animus_intoxicated`,
