@@ -11,6 +11,8 @@
 #include "SkoomingSkyrim.h"
 #include "SkyrimNet/PublicAPI.h"
 #include "SkyrimNet/Actions.h"
+#include "SkyrimNet/Conversations.h"
+#include "SkyrimNet/Memories.h"
 #include "SkyrimNet/Signs.h"
 
 #include <nlohmann/json.hpp>
@@ -98,45 +100,55 @@ namespace Animus::SkyrimNet
             return out;
         }
 
-        // How the NPC is inclined toward the player and toward one other person nearby they have feelings about.
-        std::vector<std::string> SocialPhrases(RE::Actor* a_actor)
+        std::string Feeling(float a_v, const std::string& a_whom)
         {
-            auto*                   eng    = Engine::GetSingleton();
-            auto*                   player = RE::PlayerCharacter::GetSingleton();
-            std::vector<RE::Actor*> people;
-            if (player) people.push_back(player);
-            for (const auto& e : eng->IdEntries(a_actor)) {
-                auto* other = e.target ? RE::TESForm::LookupByID<RE::Actor>(e.target) : nullptr;
-                if (other && other != player && other != a_actor && other->Is3DLoaded() && !other->IsDead()) {
-                    people.push_back(other);
-                    break;
-                }
+            return a_v <= -0.7f ? "hates " + a_whom + " and wants nothing to do with them"
+                 : a_v <= -0.3f ? "dislikes " + a_whom + " and is unwilling to do them any favors"
+                 : a_v <= -0.1f ? "is wary of " + a_whom
+                 : a_v < 0.1f   ? "has mixed feelings about " + a_whom
+                 : a_v < 0.3f   ? "likes " + a_whom
+                 : a_v < 0.7f   ? "is fond of " + a_whom
+                                : "is devoted to " + a_whom + " and would go out of their way to help them";
+        }
+
+        std::string Ago(float a_hours)
+        {
+            const int days = static_cast<int>(a_hours / 24.0f);
+            if (days < 1) return "in the last day";
+            if (days < 2) return "yesterday";
+            if (days < 14) return std::format("{} days ago", days);
+            if (days < 60) return std::format("{} weeks ago", days / 7);
+            return std::format("{} months ago", days / 30);
+        }
+
+        // The player, then people nearby the NPC has a reason about, then the strongest feelings about anyone else.
+        std::vector<PersonView> Relevant(RE::Actor* a_actor)
+        {
+            std::vector<PersonView> here, away;
+            PersonView              you;
+            you.person = 0x14;
+            for (auto& v : Engine::GetSingleton()->People(a_actor)) {
+                if (v.person == 0x14) you = std::move(v);
+                else if (v.unseen < 0.25f && std::abs(v.value) >= 0.1f && here.size() < 3) here.push_back(std::move(v));
+                else if (v.unseen >= 0.25f && std::abs(v.value) >= 0.6f && away.size() < 2) away.push_back(std::move(v));
             }
-            std::vector<std::string> out;
-            for (auto* p : people) {
-                const std::string who   = p->GetDisplayFullName();
-                const float       seek  = eng->Vector(a_actor, "seekout", p);
-                const float       avoid = eng->Vector(a_actor, "avoid", p);
-                const float       help  = eng->Vector(a_actor, "help", p);
-                if (who.empty()) continue;
-                if (avoid >= 75.0f && avoid >= seek) out.push_back(std::format("wants to keep away from {}", who));
-                else if (seek >= 75.0f) out.push_back(std::format("wants to spend time with {}", who));
-                if (help <= 25.0f) out.push_back(std::format("is unwilling to do {} any favors", who));
-                else if (help >= 85.0f) out.push_back(std::format("would go out of {} way to help {}", a_actor->GetActorBase() && a_actor->GetActorBase()->IsFemale() ? "her" : "his", who));
-            }
+            if (you.reasons.empty()) you.value = Engine::GetSingleton()->Disposition(a_actor, RE::PlayerCharacter::GetSingleton());
+            you.unseen = 0.0f;
+            std::vector<PersonView> out;
+            if (std::abs(you.value) >= 0.1f || !you.reasons.empty()) out.push_back(std::move(you));
+            std::ranges::move(here, std::back_inserter(out));
+            std::ranges::move(away, std::back_inserter(out));
             return out;
         }
 
-        // "" for a vector without wording of its own.
-        std::string UrgePhrase(const std::string& a_vector)
+        // Private: only in the character's own view.
+        std::string ArousalText(RE::Actor* a_actor)
         {
-            if (a_vector == "drink") return "a drink";
-            if (a_vector == "gamble") return "a wager";
-            if (a_vector == "aggression") return "a fight";
-            if (a_vector == "flee") return "to get away";
-            if (a_vector == "approach") return "to flirt with someone";
-            if (a_vector == "arousal") return "intimacy";
-            return {};
+            const float a = Engine::GetSingleton()->Arousal(a_actor);
+            if (a < 0.6f) return {};
+            return std::format("- {} {}.\n", Name(a_actor), a >= 0.9f    ? "can hardly think of anything but sex"
+                                                           : a >= 0.75f ? "is aroused and finds it hard to hide"
+                                                                        : "is a little distracted by desire");
         }
 
         std::string Join(const std::vector<std::string>& a_parts, std::string_view a_separator)
@@ -192,6 +204,7 @@ namespace Animus::SkyrimNet
 
         const float stress = eng->Stress(a_actor);
         if (stress >= 0.3f) out += std::format("- {} is still shaken by what happened.\n", who);
+        out += ArousalText(a_actor);
 
         for (const auto& e : eng->IdEntries(a_actor)) {
             const float spike = e.triggerSize * std::exp(-0.693f * (now - e.lastTriggered) / 2.0f);
@@ -274,32 +287,33 @@ namespace Animus::SkyrimNet
             default: break;
             }
         }
+        for (const auto& v : eng->People(a_actor)) {
+            if (std::abs(v.value) < 0.3f) break;
+            const auto known = [&](const auto& r) { return r.first.visibility == Visibility::Public && r.second * v.value > 0.0f && std::abs(r.second) >= 0.2f; };
+            if (std::ranges::none_of(v.reasons, known)) continue;
+            out += std::format("- {} is known to {} {}.\n", who, v.value < 0.0f ? "hold a grudge against" : "be devoted to", NameOf(v.person));
+        }
         return out;
     }
 
-    std::string PullsText(RE::Actor* a_actor)
+    std::string DispositionText(RE::Actor* a_actor)
     {
-        if (!a_actor || a_actor->IsPlayerRef() || !Settings::Psyche().snPulls) return {};
-        auto*       eng = Engine::GetSingleton();
+        if (!a_actor || a_actor->IsPlayerRef()) return {};
         const auto  who = Name(a_actor);
+        const float now = NowHours();
         std::string out;
-        for (const auto& name : Definitions::GetSingleton()->VectorNames()) {
-            if (IsSocialVector(name)) continue;
-            const float v = eng->Vector(a_actor, name);
-            if (v < 70.0f) continue;
-            const char* strength = v >= 95.0f ? "can barely resist" : v >= 85.0f ? "feels a strong pull" : "feels a pull";
-            std::string what;
-            if (name == "drink") what = "toward a drink";
-            else if (name == "gamble") what = "toward a wager";
-            else if (name == "aggression") what = "toward a fight";
-            else if (name == "flee") what = "to get away";
-            else if (name == "approach") what = "to flirt with someone";
-            else if (name == "arousal") what = "toward intimacy";
-            else what = "toward " + name;
-            if (v >= 95.0f) out += std::format("- {} {} the urge {}.\n", who, strength, what);
-            else out += std::format("- {} {} {} right now.\n", who, strength, what);
+        for (const auto& v : Relevant(a_actor)) {
+            std::string why;
+            int         told = 0;
+            for (const auto& [r, weight] : v.reasons) {  // strongest first
+                if (v.unseen >= 0.25f || told == 2 || std::abs(weight) < 0.05f) break;
+                const auto sentence = Memories::Why(r, v.ref ? v.ref : v.person);
+                if (sentence.empty()) continue;
+                why += std::format("{}\"{}\" ({})", told++ ? "; " : " What stays with them: ", sentence, Ago(now - r.time));
+            }
+            if (std::abs(v.value) < 0.1f && why.empty()) continue;
+            out += std::format("- {} {}.{}\n", who, Feeling(v.value, NameOf(v.person)), why);
         }
-        for (const auto& phrase : SocialPhrases(a_actor)) out += std::format("- {} {}.\n", who, phrase);
         return out;
     }
 
@@ -318,18 +332,10 @@ namespace Animus::SkyrimNet
 
         std::vector<std::string> parts;
         if (!state.empty()) parts.push_back(Join(state, ", "));
-        if (Settings::Psyche().snPulls) {
-            std::vector<std::pair<float, std::string>> urges;
-            for (const auto& name : Definitions::GetSingleton()->VectorNames()) {
-                const auto phrase = UrgePhrase(name);
-                if (phrase.empty()) continue;
-                if (const float v = eng->Vector(a_actor, name); v >= 70.0f) urges.emplace_back(v, phrase);
-            }
-            std::ranges::sort(urges, std::greater{}, &std::pair<float, std::string>::first);
-            for (std::size_t i = 0; i < urges.size() && i < 2; ++i) {
-                parts.push_back((urges[i].first >= 85.0f ? "badly wants " : "wants ") + urges[i].second);
-            }
-            for (auto& phrase : SocialPhrases(a_actor)) parts.push_back(std::move(phrase));
+        std::string craved;
+        if (eng->Craving(a_actor, craved) >= 0.6f) parts.push_back("craves " + craved);
+        for (const auto& v : Relevant(a_actor)) {
+            if (v.unseen < 0.25f && std::abs(v.value) >= 0.3f) parts.push_back((v.value < 0.0f ? "dislikes " : "is fond of ") + NameOf(v.person));
         }
         return parts.empty() ? std::string{} : "Right now: " + Join(parts, "; ") + ".";
     }
@@ -572,9 +578,10 @@ namespace Animus::SkyrimNet
             };
             reg("animus_state_text", "Animus: this NPC's mood, Id and intoxication as prose", [](RE::Actor* a) { return StateText(a); });
             reg("animus_visible_text", "Animus: what others can see or know about this character", [](RE::Actor* a) { return VisibleText(a); });
-            reg("animus_pulls", "Animus: high vectors as worded tendencies", [](RE::Actor* a) { return PullsText(a); });
             reg("animus_carried_substances", "Animus: drinks and other substances this character carries", [](RE::Actor* a) { return Actions::Carried(a); });
-            reg("animus_inline", "Animus: state and strongest urges in one line", [](RE::Actor* a) { return InlineText(a); });
+            reg("animus_inline", "Animus: state, cravings and feelings about people nearby in one line", [](RE::Actor* a) { return InlineText(a); });
+            reg("animus_disposition_text", "Animus: how this NPC feels about the player and people nearby, and why", [](RE::Actor* a) { return DispositionText(a); });
+            reg("animus_disposition", "Animus: how this NPC feels about the player, -100 to 100", [](RE::Actor* a) { return std::to_string(std::lround(Engine::GetSingleton()->Disposition(a, RE::PlayerCharacter::GetSingleton()) * 100.0f)); });
             reg("animus_attitudes_text", "Animus: how this NPC talks, from the world attitudes", [](RE::Actor* a) { return Attitudes::Text(a); });
             reg("animus_reverent", "Animus: Reverent toward the player 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Attitudes::TowardDragonborn(a).reverent * 100.0f)); });
             reg("animus_fearful", "Animus: Fearful toward the player 0-100", [](RE::Actor* a) { return std::to_string(std::lround(Attitudes::TowardDragonborn(a).fearful * 100.0f)); });
@@ -625,13 +632,6 @@ namespace Animus::SkyrimNet
                 reg("animus_rp_interest", "Animus (Radiant Prostitution): daily interest, percent", [](RE::Actor*) { return std::to_string(RP::InterestRate()); });
             }
             reg("animus_sw_job_gold", "Animus (Skooma Whore): the player's share the den keeper holds", [](RE::Actor*) { return std::to_string(Animus::SkoomaWhore::JobGold()); });
-            for (const auto& v : Definitions::GetSingleton()->VectorNames()) {
-                const std::string name = "animus_vector_" + v;
-                reg(name.c_str(), "Animus: vector 0-100", [v](RE::Actor* a) {
-                    auto* target = IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr;
-                    return std::to_string(std::lround(Engine::GetSingleton()->Vector(a, v, target)));
-                });
-            }
             for (std::size_t i = 0; i < kFacetCount; ++i) {
                 const std::string facet(kFacetNames[i]);
                 const std::string name = "animus_facet_" + Normalize(facet);
@@ -645,6 +645,9 @@ namespace Animus::SkyrimNet
         if (PublicRegisterEventCallback) {
             for (const char* type : { "dialogue", "dialogue_player_text", "dialogue_player_stt" }) {
                 PublicRegisterEventCallback(type, [](const char* json) { Signs::OnDialogue(json); });
+            }
+            for (const char* type : { "dialogue", "dialogue_npc", "dialogue_player", "dialogue_player_text", "dialogue_player_stt" }) {
+                PublicRegisterEventCallback(type, [](const char* json) { Conversations::OnLine(json); });
             }
         }
         logger::info("SkyrimNet: connected (API v{}); Animus decorators registered.", version);

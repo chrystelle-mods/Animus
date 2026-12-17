@@ -103,6 +103,24 @@ namespace Animus::Psyche::Scenes
         g_lastClimax.clear();
     }
 
+    // What a scene leaves between the people in it.
+    void Remember(const std::vector<RE::FormID>& a_actors, const std::function<bool(RE::FormID)>& a_isVictim)
+    {
+        const bool forced = std::ranges::any_of(a_actors, a_isVictim);
+        for (const auto id : a_actors) {
+            auto* a = RE::TESForm::LookupByID<RE::Actor>(id);
+            if (!a || a->IsPlayerRef() || IsChildActor(a) || (forced && !a_isVictim(id))) continue;
+            for (const auto other : a_actors) {
+                auto* b = RE::TESForm::LookupByID<RE::Actor>(other);
+                if (!b || other == id || IsChildActor(b) || (forced && a_isVictim(other))) continue;
+                Reason r;
+                r.weight = forced ? -0.9f : 0.1f;
+                r.cause  = forced ? "victim" : "scene";
+                Engine::GetSingleton()->AddDisposition(a, other, std::move(r));
+            }
+        }
+    }
+
     void Report(const std::string& a_source, std::int32_t a_thread, Kind a_kind,
                 const std::vector<RE::Actor*>& a_actors, const std::vector<RE::Actor*>& a_victims)
     {
@@ -161,6 +179,7 @@ namespace Animus::Psyche::Scenes
                 eng->AddShift(a, 0.2f, -0.2f, 0.0f);
             }
         }
+        Remember(s.actors, [&](RE::FormID id) { return s.victims.contains(id); });
         logger::info("Scenes: {} ended.", key);
         g_scenes.erase(g_scenes.begin() + static_cast<std::ptrdiff_t>(idx));
         for (auto k = g_keys.begin(); k != g_keys.end();) {
@@ -192,6 +211,9 @@ namespace Animus::Psyche::Scenes
             }
             ids += std::format("{}{:08X}", ids.empty() ? "" : ",", a->GetFormID());
         }
+        std::vector<RE::FormID> forms;
+        for (auto* a : actors) forms.push_back(a->GetFormID());
+        Remember(forms, [&](RE::FormID id) { return a_victim && id == a_victim->GetFormID(); });
         logger::info("Scenes: offscreen sex between {}; victim {:08X}.", ids, a_victim ? a_victim->GetFormID() : 0);
         SendModEvent("Animus_OnOffscreenSex", ids, 0.0f, a_victim);
     }

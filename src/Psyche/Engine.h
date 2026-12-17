@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Psyche/Disposition.h"
 #include "Psyche/Model.h"
 #include "Psyche/Personality.h"
 
@@ -29,8 +30,6 @@ namespace Animus::Psyche
         float p = 0.0f, a = 0.0f, d = 0.0f;
     };
 
-    enum class MemoryState : std::uint8_t { None, Waiting, Sending };
-
     struct IdEntry
     {
         IdKind      kind          = IdKind::Addiction;
@@ -50,6 +49,17 @@ namespace Animus::Psyche
         std::int32_t memoryId      = 0;
         MemoryState  memory        = MemoryState::None;
         std::uint8_t memoryTries   = 0;    // failed sends this session
+    };
+
+    // One person an NPC has feelings about, for reading.
+    struct PersonView
+    {
+        RE::FormID person = 0;     // the base record for a unique NPC, the reference for anyone else, 0x14 for the player
+        RE::FormID ref    = 0;     // the actor, when known
+        float      value  = 0.0f;  // -1...1, the starting point included
+        float      unseen = 0.0f;  // game hours since they were near each other
+        float      rest   = 0.0f;
+        std::vector<std::pair<Reason, float>> reasons;  // with what each weighs now, strongest first
     };
 
     struct PendingMemory
@@ -118,7 +128,7 @@ namespace Animus::Psyche
         std::unordered_map<std::string, ArousalEffect> arousalEffects;
         std::int8_t exhibitionistOverride = -1;
         std::int8_t genderPreference      = -1;  // −1 none, 0 male, 1 female, 2 both
-        std::unordered_map<RE::FormID, std::uint16_t> rescues;
+        std::unordered_map<RE::FormID, PersonState> people;  // by PersonKey
     };
 
     // Child races, including vampire children and added races named "child". They never have arousal, attraction or
@@ -144,13 +154,18 @@ namespace Animus::Psyche
         float   Libido(RE::Actor* a_actor);    // 0…1 after the world adjustment
         float   Attraction(RE::Actor* a_actor, RE::Actor* a_target, bool a_romantic = false);
         float   Interest(RE::Actor* a_actor, RE::Actor* a_target);
-        float   Vector(RE::Actor* a_actor, std::string_view a_vector, RE::Actor* a_target = nullptr,
-                       bool a_baseline = false, std::vector<std::pair<std::string, float>>* a_breakdown = nullptr);
+        float   RestingArousal(RE::Actor* a_actor);  // what it drifts back to: libido and the time since a climax
+        float   Craving(RE::Actor* a_actor, std::string& a_substance);  // strongest addiction they aren't already feeding, 0…1.5
         std::vector<IdEntry> IdEntries(RE::Actor* a_actor);
         std::vector<Shift>   ActiveShifts(RE::Actor* a_actor);
         bool    MaleAnatomy(RE::Actor* a_actor);
         float   RelationshipRank(RE::Actor* a_actor, RE::Actor* a_other);  // −4…4
         bool    HasState(RE::Actor* a_actor);
+        float   Disposition(RE::Actor* a_actor, RE::Actor* a_other, bool a_regard = true);  // -1...1; a_regard: fame and vice count
+        std::vector<PersonView> People(RE::Actor* a_actor);  // everyone they have a reason about, strongest feeling first
+        bool    HasFeeling(RE::Actor* a_actor, IdKind a_kind, RE::FormID a_target);  // an Id entry, or a grudge / bond by disposition
+        static RE::FormID PersonKey(RE::Actor* a_actor);
+        static RE::FormID PersonKey(RE::FormID a_form);  // 0 when it isn't a person
         float   LastSleep(RE::Actor* a_actor);
         void    ProbeCombat(RE::Actor* a_actor, float& a_lowHealthTime, RE::FormID& a_lastAttacker);
 
@@ -163,7 +178,10 @@ namespace Animus::Psyche
         void RenewTalkMood(RE::Actor* a_actor);                      // they spoke again and the label still stands
         void AddStress(RE::Actor* a_actor, float a_amount, RE::FormID a_cue, std::string_view a_why = {});   // amount 0…1
         void AddCombatStress(RE::Actor* a_actor, float a_amount);
-        void AddIdEntry(RE::Actor* a_actor, const IdEntry& a_entry);
+        void AddIdEntry(RE::Actor* a_actor, const IdEntry& a_entry);  // a grudge or bond about a person becomes a reason
+        void AddDisposition(RE::Actor* a_actor, RE::FormID a_target, Reason a_reason);
+        void Report(std::string_view a_type, RE::Actor* a_subject, RE::Actor* a_cause, float a_strength);  // another mod's event
+        void Meet(RE::Actor* a_actor, RE::Actor* a_other);  // they are near each other
         void TriggerCue(RE::Actor* a_actor, RE::FormID a_cue, float a_size = 1.0f);
         void TriggerEntry(RE::Actor* a_actor, std::size_t a_index, float a_size);
         void AddArousal(RE::Actor* a_actor, float a_amount);  // 0…1 scale, legacy gain applied
@@ -211,7 +229,7 @@ namespace Animus::Psyche
         void Revert();
 
         static constexpr std::uint32_t kStateRecord = 'PSST';
-        static constexpr std::uint32_t kVersion     = 4;
+        static constexpr std::uint32_t kVersion     = 5;
 
     private:
         ActorState&       Touch(RE::Actor* a_actor);            // lock held
@@ -223,10 +241,16 @@ namespace Animus::Psyche
         float             IdActivation(const IdEntry& a_e, const ActorState& a_st, float a_now, RE::Actor* a_target) const;
         Mood              MoodLocked(RE::Actor* a_actor, ActorState* a_st, const Personality& a_p, bool a_baseline, float a_now);
         Facets            EffectiveLocked(RE::Actor* a_actor, ActorState* a_st, const Personality& a_p, bool a_baseline, float a_now) const;
+        float             RestingArousalLocked(ActorState* a_st, const Personality& a_p, float a_now) const;
         float             ArousalLocked(RE::Actor* a_actor, ActorState* a_st, const Personality& a_p, float a_now) const;
         float             LibidoLocked(ActorState* a_st, const Personality& a_p) const;
         static float      EffectAt(const ArousalEffect& a_e, float a_now);
         float             EffectsLocked(const ActorState* a_st, float a_now) const;
+        float             RelationshipRank(RE::TESNPC* a_base, RE::TESNPC* a_other) const;
+        float             StartingDisposition(RE::Actor* a_actor, RE::FormID a_person, bool a_regard);
+        static void       AddReasonTo(ActorState& a_st, const Facets& a_facets, RE::FormID a_person, RE::FormID a_ref, Reason a_reason);
+        float             BondsLocked(const ActorState& a_st, const Facets& a_facets, float a_now) const;
+        static void       ForgetPeople(ActorState& a_st, const Facets& a_facets, float a_now);
         bool              AtBaseline(const ActorState& a_st, float a_now) const;
 
         std::recursive_mutex                          _lock;

@@ -20,13 +20,6 @@ namespace Animus::Psyche::Inspector
 {
     namespace
     {
-        struct VectorRow
-        {
-            std::string name;
-            float       current = 50.0f, baseline = 50.0f;
-            std::string breakdown;
-        };
-
         struct Snapshot
         {
             bool        valid = false;
@@ -34,10 +27,9 @@ namespace Animus::Psyche::Inspector
             std::string name, source, sexuality;
             Facets      base{}, eff{};
             Mood        mood{}, resting{};
-            std::vector<std::string> shifts, acute, id, world;
-            float       stress = 0.0f, arousal = 0.0f, lastSleepAgo = -1.0f;
-            std::vector<VectorRow> vectors;
-            std::string stateText, pullsText, attitudes;
+            std::vector<std::string> shifts, acute, id, people, world;
+            float       stress = 0.0f, arousal = 0.0f, restingArousal = 0.0f, lastSleepAgo = -1.0f;
+            std::string stateText, attitudes;
         };
 
         std::mutex           g_lock;
@@ -104,6 +96,7 @@ namespace Animus::Psyche::Inspector
             }
             s.stress  = eng->Stress(a);
             s.arousal = eng->Arousal(a);
+            s.restingArousal = eng->RestingArousal(a);
             for (const auto& e : eng->IdEntries(a)) {
                 auto* t = e.target ? RE::TESForm::LookupByID(e.target) : nullptr;
                 const float spike = e.triggerSize * std::exp(-0.693f * (now - e.lastTriggered) / 2.0f);
@@ -112,24 +105,22 @@ namespace Animus::Psyche::Inspector
                                            kVisibilityNames[static_cast<std::size_t>(e.visibility)],
                                            spike > 0.2f ? "triggered" : "dormant", e.seeded ? " (backstory)" : ""));
             }
-            auto* player = RE::PlayerCharacter::GetSingleton();
-            for (const auto& v : Definitions::GetSingleton()->VectorNames()) {
-                VectorRow row;
-                row.name = v;
-                std::vector<std::pair<std::string, float>> parts;
-                const auto* def    = Definitions::GetSingleton()->FindVector(v);
-                RE::Actor*  target = def && def->target && player != a ? player : nullptr;
-                row.current  = eng->Vector(a, v, target, false, &parts);
-                row.baseline = eng->Vector(a, v, target, true);
-                for (std::size_t i = 0; i < parts.size() && i < 5; ++i) {
-                    row.breakdown += (i ? ", " : "") + std::format("{} {:+.2f}", parts[i].first, parts[i].second);
+            for (const auto& v : eng->People(a)) {
+                auto* t = RE::TESForm::LookupByID(v.person);
+                auto* r3 = t ? t->As<RE::Actor>() : nullptr;
+                const std::string who = v.person == 0x14 ? "You" : r3 ? r3->GetDisplayFullName() : t ? t->GetName() : "?";
+                s.people.push_back(std::format("{}: {} ({})", who, Signed(v.value * 100), DispositionBand(v.value)));
+                for (const auto& [r, w] : v.reasons) {
+                    const std::string why   = !r.note.empty() ? r.note : !r.cause.empty() ? r.cause : r.seeded ? "backstory" : "no reason given";
+                    const std::string was   = r.seeded ? "" : std::format(" (was {}, {:.0f} days ago)", Signed(r.weight * 100), (now - r.time) / 24.0f);
+                    const std::string times = r.count > 1 ? std::format(" x{}", r.count) : "";
+                    s.people.push_back(std::format("    {}{}: {}{}", Signed(w * 100), was, why, times));
                 }
-                s.vectors.push_back(std::move(row));
+                if (v.rest != 0.0f) s.people.push_back(std::format("    {}: things they no longer recall", Signed(v.rest * 100)));
             }
             {
                 BackgroundMood background;
-                s.stateText = SkyrimNet::StateText(a);
-                s.pullsText = SkyrimNet::PullsText(a);
+                s.stateText = SkyrimNet::StateText(a) + SkyrimNet::DispositionText(a);
             }
             s.attitudes = Attitudes::Describe(a) + "\n" + Attitudes::Text(a);
             for (const auto& w : WorldLog::GetSingleton()->Recent(15)) {
@@ -163,8 +154,8 @@ namespace Animus::Psyche::Inspector
                                s.stress * 100, s.arousal * 100);
             for (auto& x : s.acute) out += "acute " + x + "\n";
             for (auto& x : s.id) out += "id " + x + "\n";
-            for (auto& v : s.vectors) out += std::format("vector {} {:.0f} (baseline {:.0f}): {}\n", v.name, v.current, v.baseline, v.breakdown);
-            out += s.stateText + s.pullsText + s.attitudes;
+            for (auto& x : s.people) out += "disposition " + x + "\n";
+            out += s.stateText + s.attitudes;
             return out;
         }
 
@@ -223,7 +214,8 @@ namespace Animus::Psyche::Inspector
                 ImGui::Text("Pleasure %.0f (rest %.0f)", ToPublic(s.mood.pleasure), ToPublic(s.resting.pleasure));
                 ImGui::Text("Activation %.0f (rest %.0f)", ToPublic(s.mood.activation), ToPublic(s.resting.activation));
                 ImGui::Text("Dominance %.0f (rest %.0f)", ToPublic(s.mood.dominance), ToPublic(s.resting.dominance));
-                ImGui::Text("Stress %.0f, arousal %.0f", s.stress * 100, s.arousal * 100);
+                ImGui::Text("Stress %.0f", s.stress * 100);
+                ImGui::Text("Arousal %.0f (rest %.0f)", s.arousal * 100, s.restingArousal * 100);
                 if (s.lastSleepAgo >= 0.0f) ImGui::Text("Last slept %.1f game hours ago", s.lastSleepAgo);
                 for (auto& x : s.shifts) ImGui::BulletText("%s", x.c_str());
             }
@@ -235,19 +227,15 @@ namespace Animus::Psyche::Inspector
                 if (s.id.empty()) ImGui::TextDisabled("None.");
                 for (auto& x : s.id) ImGui::BulletText("%s", x.c_str());
             }
-            if (ImGui::CollapsingHeader("Vectors (targeted ones toward the player)")) {
-                for (auto& v : s.vectors) {
-                    ImGui::Text("%s: %.0f (baseline %.0f)", v.name.c_str(), v.current, v.baseline);
-                    if (!v.breakdown.empty()) ImGui::TextWrapped("    %s", v.breakdown.c_str());
-                }
+            if (ImGui::CollapsingHeader("Disposition")) {
+                if (s.people.empty()) ImGui::TextDisabled("No feelings about anyone in particular.");
+                for (auto& x : s.people) ImGui::TextWrapped("%s", x.c_str());
             }
             if (ImGui::CollapsingHeader("Attitudes")) {
                 ImGui::TextWrapped("%s", s.attitudes.c_str());
             }
             if (ImGui::CollapsingHeader("SkyrimNet")) {
                 ImGui::TextWrapped("%s", s.stateText.empty() ? "(nothing added)" : s.stateText.c_str());
-                ImGui::Separator();
-                ImGui::TextWrapped("%s", s.pullsText.empty() ? "(no pulls)" : s.pullsText.c_str());
             }
         }
 
@@ -282,9 +270,10 @@ namespace Animus::Psyche::Inspector
             auto& cfg     = Settings::Psyche();
             bool  changed = false;
             static const char* kNudges[] = { "Off", "Rare", "Normal", "Often" };
-            changed |= ImGui::Checkbox("Pulls in decision prompts", &cfg.snPulls);
             changed |= ImGui::Checkbox("Save lasting feelings as memories", &cfg.snMemories);
-            changed |= ImGui::Combo("Nudges", &cfg.snNudges, kNudges, 4);
+            changed |= ImGui::Checkbox("NPCs remember how they were treated in conversation", &cfg.snConversations);
+            if (cfg.snConversations) ImGui::TextDisabled("Uses one short AI request per NPC after each conversation.");
+            changed |= ImGui::Combo("Hints about cravings", &cfg.snNudges, kNudges, 4);
             changed |= ImGui::Checkbox("NPCs choose to drink, smoke or take something", &cfg.snSubstanceActions);
             if (cfg.snSubstanceActions) {
                 changed |= ImGui::Checkbox("They can buy from a merchant nearby", &cfg.snBuying);

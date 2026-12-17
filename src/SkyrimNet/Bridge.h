@@ -26,9 +26,9 @@ namespace Animus::SkyrimNet
     void RequestScoring(RE::Actor* a_actor);
 
     // Prose renderers (also used by the inspector).
-    std::string StateText(RE::Actor* a_actor);    // the NPC's own prompt: mood, Id, intoxication, moved facets
+    std::string StateText(RE::Actor* a_actor);    // the NPC's own prompt: mood, arousal, Id, intoxication, moved facets
+    std::string DispositionText(RE::Actor* a_actor);  // the NPC's own prompt: feelings about the player and people nearby, with reasons
     std::string VisibleText(RE::Actor* a_actor);  // what others can see or know
-    std::string PullsText(RE::Actor* a_actor);    // high vectors as worded tendencies (tier 2)
     std::string InlineText(RE::Actor* a_actor);   // all of it in one line, for lists of people
 
     // Who can't be given anything to do right now, and why ("is currently …"). Main thread.

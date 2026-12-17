@@ -148,6 +148,15 @@ namespace Animus::Psyche
                 const auto p   = PersonalityStore::GetSingleton()->Get(a_actor);
                 const float now = NowHours();
                 for (const auto& seed : p.seeds) {
+                    const bool feeling = seed.kind == IdKind::Grudge || seed.kind == IdKind::Bond;
+                    if (const auto person = feeling ? PersonKey(seed.target) : 0) {
+                        Reason r;
+                        r.weight     = seed.kind == IdKind::Bond ? seed.strength : -seed.strength;
+                        r.visibility = seed.visibility;
+                        r.seeded     = true;
+                        st.people[person].reasons.push_back(std::move(r));
+                        continue;
+                    }
                     const bool have = std::any_of(st.id.begin(), st.id.end(), [&](const IdEntry& x) {
                         return x.kind == seed.kind && x.target == seed.target && Normalize(x.substance) == Normalize(seed.substance);
                     });
@@ -167,6 +176,23 @@ namespace Animus::Psyche
         }
         ApplyWorld(a_actor, st);
         return st;
+    }
+
+    float Engine::Craving(RE::Actor* a_actor, std::string& a_substance)
+    {
+        std::scoped_lock lk(_lock);
+        auto*            st   = Find(a_actor);
+        float            best = 0.0f;
+        if (!st) return best;
+        const float now = NowHours();
+        for (const auto& e : st->id) {
+            if (e.kind != IdKind::Addiction || LevelLocked(*st, e.substance, now) >= 0.15f) continue;
+            if (const float v = IdActivation(e, *st, now, nullptr); v > best) {
+                best        = v;
+                a_substance = e.substance;
+            }
+        }
+        return best;
     }
 
     bool Engine::HasState(RE::Actor* a_actor)
@@ -215,6 +241,13 @@ namespace Animus::Psyche
                     auto* rel  = base ? RE::BGSRelationship::GetRelationship(base, victim) : nullptr;
                     if (!rel && base) rel = RE::BGSRelationship::GetRelationship(victim, base);
                     const float rank = rel ? RankOf(rel) : -99.0f;
+                    if (rank >= 1.0f && e.causeKnown && e.cause) {
+                        Reason r;
+                        r.weight = rank >= 4.0f ? -1.0f : rank >= 3.0f ? -0.8f : rank >= 2.0f ? -0.6f : -0.4f;
+                        r.visibility = Visibility::Public; r.created = e.time;
+                        r.cause = "killed"; r.other = e.subject;
+                        if (const auto person = PersonKey(e.cause)) AddReasonTo(a_st, p.facets, person, e.cause, std::move(r));
+                    }
                     if (rank >= 3.0f) {
                         a_st.shifts.push_back({ e.time, -0.6f * sent * scale, 0.2f * scale, -0.2f * scale });
                         IdEntry g;
@@ -222,13 +255,6 @@ namespace Animus::Psyche
                         g.visibility = Visibility::Close; g.created = e.time;
                         g.cause = "death"; g.memory = MemoryState::Waiting;
                         a_st.id.push_back(g);
-                        if (e.causeKnown && e.cause) {
-                            IdEntry gr;
-                            gr.kind = IdKind::Grudge; gr.target = e.cause; gr.strength = 0.7f;
-                            gr.visibility = Visibility::Public; gr.created = e.time;
-                            gr.cause = "killed"; gr.other = e.subject; gr.memory = MemoryState::Waiting;
-                            a_st.id.push_back(gr);
-                        }
                     } else if (rank >= 1.0f) {
                         a_st.shifts.push_back({ e.time, -0.4f * sent * scale, 0.1f * scale, 0.0f });
                     } else if (rank > -50.0f && rank >= 0.0f) {
@@ -379,6 +405,7 @@ namespace Animus::Psyche
             default: break;
             }
         }
+        idShift[0] += 0.1f * BondsLocked(*a_st, b, a_now);
         if (a_baseline) {
             m.pleasure   = Clamp1(m.pleasure + std::tanh(idShift[0]));
             m.activation = Clamp1(m.activation + std::tanh(idShift[1]));
@@ -573,8 +600,11 @@ namespace Animus::Psyche
 
     float Engine::RelationshipRank(RE::Actor* a_actor, RE::Actor* a_other)
     {
-        auto* a = a_actor ? a_actor->GetActorBase() : nullptr;
-        auto* b = a_other ? a_other->GetActorBase() : nullptr;
+        return RelationshipRank(a_actor ? a_actor->GetActorBase() : nullptr, a_other ? a_other->GetActorBase() : nullptr);
+    }
+
+    float Engine::RelationshipRank(RE::TESNPC* a, RE::TESNPC* b) const
+    {
         if (!a || !b) return 0.0f;
         auto* rel = RE::BGSRelationship::GetRelationship(a, b);
         if (!rel) rel = RE::BGSRelationship::GetRelationship(b, a);
@@ -633,20 +663,32 @@ namespace Animus::Psyche
         return LibidoLocked(Find(a_actor), p);
     }
 
+    float Engine::RestingArousalLocked(ActorState* a_st, const Personality& a_p, float a_now) const
+    {
+        const float lib       = LibidoLocked(a_st, a_p);
+        const float sinceDays = a_st ? (a_now - a_st->lastClimax) / 24.0f : 3.0f;
+        return Clamp01(0.5f * lib + lib * std::min(0.3f, std::max(0.0f, sinceDays) * 0.05f));
+    }
+
+    float Engine::RestingArousal(RE::Actor* a_actor)
+    {
+        if (!a_actor || IsChildActor(a_actor)) return 0.0f;
+        const auto       p = PersonalityStore::GetSingleton()->Get(a_actor);
+        std::scoped_lock lk(_lock);
+        return RestingArousalLocked(Find(a_actor), p, NowHours());
+    }
+
     float Engine::ArousalLocked(RE::Actor* a_actor, ActorState* a_st, const Personality& a_p, float a_now) const
     {
         if (IsChildActor(a_actor)) return 0.0f;
-        const float lib       = LibidoLocked(a_st, a_p);
-        const float sinceDays = a_st ? (a_now - a_st->lastClimax) / 24.0f : 3.0f;
-        float       baseline  = 0.5f * lib + lib * std::min(0.3f, std::max(0.0f, sinceDays) * 0.05f);
+        const float baseline = RestingArousalLocked(a_st, a_p, a_now);
         if (!a_st || a_st->arousal < 0.0f) {
-            return Clamp01(baseline);
+            return baseline;
         }
         if (a_st->arousalLocked) {
             return Clamp01(a_st->arousal);
         }
         const float k = HalfLife(a_now - a_st->arousalTime, 1.0f);
-        (void)a_actor;
         return Clamp01(baseline + (a_st->arousal - baseline) * k);
     }
 
@@ -672,8 +714,9 @@ namespace Animus::Psyche
         if (a_target->IsPlayerRef() && !Attitudes::AllowedTowardPlayer(a_actor)) return 0.0f;
         const float att  = Attraction(a_actor, a_target, true);
         if (att <= 0.0f) return 0.0f;
-        const float rank = RelationshipRank(a_actor, a_target);
-        float       bond = 0.0f, grudge = 0.0f;
+        // Without fame and vice: those are worked out partly from interest.
+        const float feeling = Disposition(a_actor, a_target, false);
+        float       bond = 0.0f, grudge = 0.0f;  // about their faction or race
         {
             std::scoped_lock lk(_lock);
             if (auto* st = Find(a_actor)) {
@@ -687,158 +730,8 @@ namespace Animus::Psyche
         const float arousal = Arousal(a_actor);
         const float drink   = SubstanceLevel(a_actor, "alcohol");
         const Mood  m       = GetMood(a_actor);
-        const float v = 0.3f + 0.25f * std::max(0.0f, rank) / 4.0f + 0.25f * bond + 0.2f * arousal + 0.1f * drink + 0.1f * m.pleasure - 0.5f * grudge;
+        const float v = 0.3f + 0.5f * feeling + 0.25f * bond + 0.2f * arousal + 0.1f * drink + 0.1f * m.pleasure - 0.5f * grudge;
         return Clamp01(att * v * (a_target->IsPlayerRef() ? Attitudes::InterestTowardPlayerRatio() : 1.0f));
-    }
-
-    // ------------------------------------------------------------------ vectors
-
-    float Engine::Vector(RE::Actor* a_actor, std::string_view a_vector, RE::Actor* a_target, bool a_baseline,
-                         std::vector<std::pair<std::string, float>>* a_breakdown)
-    {
-        const auto* def = Definitions::GetSingleton()->FindVector(a_vector);
-        if (!def || !a_actor) {
-            return 50.0f;
-        }
-        if (const auto v = Normalize(a_vector); (v == "arousal" || v == "approach") && (IsChildActor(a_actor) || IsChildActor(a_target))) {
-            return 0.0f;
-        }
-        if (!def->target) {
-            a_target = nullptr;
-        }
-        const auto  p     = PersonalityStore::GetSingleton()->Get(a_actor);
-        const float now   = NowHours();
-        Facets      eff;
-        Mood        mood;
-        ActorState  snap;
-        float       stress = 0.0f, combat = 0.0f, arousal = 0.0f;
-        std::unordered_map<std::string, float> levels;
-        {
-            std::scoped_lock lk(_lock);
-            auto*            st = Find(a_actor);
-            if (st) ApplyWorld(a_actor, *st);
-            eff  = EffectiveLocked(a_actor, st, p, a_baseline, now);
-            mood = MoodLocked(a_actor, st, p, a_baseline, now);
-            if (st) {
-                snap = *st;
-                if (!a_baseline) {
-                    stress = StressLocked(a_actor, *st, p.facets, now);
-                    combat = CombatLocked(*st, now);
-                    for (const auto& [name, u] : st->uses) levels[name] = LevelLocked(*st, name, now);
-                }
-            }
-            arousal = ArousalLocked(a_actor, st, p, now);
-        }
-        auto& patience = eff[static_cast<std::size_t>(Facet::Patience)];
-        patience = Attitudes::Patience(a_actor, patience, a_target && a_target->IsPlayerRef());
-
-        auto input = [&](const std::string& key) -> float {
-            const auto dot = key.find('.');
-            const std::string head = Normalize(dot == std::string::npos ? key : key.substr(0, dot));
-            const std::string tail = dot == std::string::npos ? std::string() : key.substr(dot + 1);
-            if (head == "bias") return 1.0f;
-            if (head == "facet") { auto f = ParseFacet(tail); return f ? eff[static_cast<std::size_t>(*f)] : 0.0f; }
-            if (head == "factor") { auto i = ParseFactor(tail); return i ? FactorOf(eff, *i) : 0.0f; }
-            if (head == "mood") { auto d = ParseMood(tail); return d ? mood.Get(*d) : 0.0f; }
-            if (head == "acute") { auto it = levels.find(Normalize(tail)); return it == levels.end() ? 0.0f : it->second; }
-            if (head == "player") {
-                // The Dragonborn attitudes while the player is close, for untargeted vectors (flee).
-                auto* pc = RE::PlayerCharacter::GetSingleton();
-                if (!pc || pc == a_actor || pc->GetPosition().GetDistance(a_actor->GetPosition()) > 1500.0f) return 0.0f;
-                const auto r = Attitudes::TowardDragonborn(a_actor);
-                const auto t = Normalize(tail);
-                return t == "reverent" ? r.reverent : t == "fearful" ? r.fearful : t == "contemptuous" ? r.contemptuous : 0.0f;
-            }
-            if (head == "stress") return stress;
-            if (head == "combat") return combat;
-            if (head == "arousal") return arousal;
-            if (head == "sex") {
-                const auto t = Normalize(tail);
-                if (t == "libido") return Libido(a_actor);
-                if (t == "exhibitionist") return p.sex.exhibitionist ? 1.0f : 0.0f;
-                if (t == "voyeur") return p.sex.voyeur ? 1.0f : 0.0f;
-                if (t == "dominant") return p.sex.dominant ? 1.0f : 0.0f;
-                if (t == "submissive") return p.sex.submissive ? 1.0f : 0.0f;
-                if (t == "monogamous") return p.sex.monogamous ? 1.0f : 0.0f;
-                return 0.0f;
-            }
-            if (head == "id") {
-                const auto colon = tail.find(':');
-                auto kind = ParseIdKind(colon == std::string::npos ? tail : tail.substr(0, colon));
-                const std::string sub = colon == std::string::npos ? std::string() : Normalize(tail.substr(colon + 1));
-                if (!kind) return 0.0f;
-                float sum = 0.0f;
-                for (const auto& e : snap.id) {
-                    if (e.kind != *kind) continue;
-                    if (!sub.empty() && Normalize(e.substance) != sub) continue;
-                    sum += IdActivation(e, snap, now, a_target);
-                }
-                return a_baseline ? std::min(sum, 0.5f) : sum;
-            }
-            if (head == "target") {
-                if (!a_target) return 0.0f;
-                const auto t = Normalize(tail);
-                if (t == "relationship") return RelationshipRank(a_actor, a_target) / 4.0f;
-                if (t == "interest") return Interest(a_actor, a_target);
-                if (t == "attraction") return Attraction(a_actor, a_target);
-                if (t == "player") return a_target->IsPlayerRef() ? 1.0f : 0.0f;
-                if (t == "drunk") return SubstanceLevel(a_target, "alcohol");
-                if (t == "intoxicated") return IsIntoxicated(a_target) ? 1.0f : 0.0f;
-                if (t == "naked") return IsNaked(a_target) ? 1.0f : 0.0f;
-                if (t == "revealing") return (IsNaked(a_target) || WearsRevealing(a_target)) ? 1.0f : 0.0f;
-                if (t == "hurt") return 1.0f - HealthRatio(a_target);
-                if (t == "armed") return a_target->IsWeaponDrawn() ? 1.0f : 0.0f;
-                if (t == "aroused") return Arousal(a_target);
-                if (t == "outsider") return Attitudes::Outsider(a_actor, a_target);
-                if (t == "reverent" || t == "fearful" || t == "contemptuous") {
-                    if (!a_target->IsPlayerRef()) return 0.0f;
-                    const auto r = Attitudes::TowardDragonborn(a_actor);
-                    return t == "reverent" ? r.reverent : t == "fearful" ? r.fearful : r.contemptuous;
-                }
-                if (t == "trauma") {
-                    float sum = 0.0f;
-                    for (const auto& e : snap.id) {
-                        if (e.kind == IdKind::Trauma && e.target && TargetMatches(e.target, a_target)) {
-                            sum += e.strength * IdDrift(e, now) + e.triggerSize * HalfLife(now - e.lastTriggered, 2.0f);
-                        }
-                    }
-                    return sum;
-                }
-                if (t == "grudge" || t == "bond") {
-                    const auto k = t == "grudge" ? IdKind::Grudge : IdKind::Bond;
-                    float sum = 0.0f;
-                    for (const auto& e : snap.id) if (e.kind == k) sum += IdActivation(e, snap, now, a_target);
-                    return sum;
-                }
-                return 0.0f;
-            }
-            return 0.0f;
-        };
-
-        float raw = 0.0f;
-        for (const auto& [key, w] : def->inputs) {
-            const float c = w * input(key);
-            raw += c;
-            if (a_breakdown && std::abs(c) > 0.0001f) {
-                a_breakdown->emplace_back(key, c);
-            }
-        }
-        float value = 50.0f + 50.0f * std::tanh(raw);
-        if (def->gate == "attraction") {
-            float gate = 0.0f;
-            if (a_target) {
-                gate = Attraction(a_actor, a_target);
-                if (a_target->IsPlayerRef() && !Attitudes::AllowedTowardPlayer(a_actor)) gate = 0.0f;
-            } else {
-                gate = std::max(p.sex.attractMen, p.sex.attractWomen);
-            }
-            value *= gate;
-            if (a_breakdown) a_breakdown->emplace_back("gate.attraction", gate);
-        }
-        if (a_breakdown) {
-            std::sort(a_breakdown->begin(), a_breakdown->end(), [](auto& x, auto& y) { return std::abs(x.second) > std::abs(y.second); });
-        }
-        return std::clamp(value, 0.0f, 100.0f);
     }
 
     // ------------------------------------------------------------------ writes
@@ -952,7 +845,7 @@ namespace Animus::Psyche
             const float risk = a_amount * (1.0f + 0.5f * F(f, Facet::Fearfulness) + 0.5f * F(f, Facet::Anxiety) -
                                            0.3f * F(f, Facet::SocialSelfEsteem) - 0.3f * F(f, Facet::SocialBoldness)) *
                                    (1.0f + 0.3f * static_cast<float>(prior)) -
-                               std::min(0.3f, support);
+                               std::min(0.3f, support + 0.1f * BondsLocked(st, p.facets, now));
             if (risk > 0.85f) {
                 IdEntry e;
                 e.kind = IdKind::Trauma; e.target = st.stressCue; e.strength = std::clamp(0.3f + 1.5f * (risk - 0.85f), 0.3f, 0.8f);
@@ -983,6 +876,19 @@ namespace Animus::Psyche
     void Engine::AddIdEntry(RE::Actor* a_actor, const IdEntry& a_entry)
     {
         if (!a_actor) return;
+        if ((a_entry.kind == IdKind::Grudge || a_entry.kind == IdKind::Bond) && PersonKey(a_entry.target)) {
+            Reason r;
+            r.weight     = a_entry.kind == IdKind::Bond ? a_entry.strength : -a_entry.strength;
+            r.cause      = a_entry.cause;
+            r.note       = a_entry.note;
+            r.other      = a_entry.other;
+            r.visibility = a_entry.visibility;
+            r.created    = a_entry.created;
+            r.lasting    = true;
+            AddDisposition(a_actor, a_entry.target, std::move(r));
+            SendModEvent("Animus_OnIdCreated", std::string(kIdKindNames[static_cast<std::size_t>(a_entry.kind)]), a_entry.strength * 100.0f, a_actor);
+            return;
+        }
         {
             std::scoped_lock lk(_lock);
             auto&            st = Touch(a_actor);
@@ -1168,54 +1074,24 @@ namespace Animus::Psyche
     void Engine::NoteRescue(RE::Actor* a_rescued, RE::Actor* a_rescuer)
     {
         if (!a_rescued || !a_rescuer || a_rescued->IsPlayerRef()) return;
-        float strength = 0.0f;
-        {
-            std::scoped_lock lk(_lock);
-            auto&            st = Touch(a_rescued);
-            auto&            n  = st.rescues[a_rescuer->GetFormID()];
-            strength = 0.5f / static_cast<float>(1 + n);
-            n = static_cast<std::uint16_t>(std::min<int>(n + 1, 1000));
-            st.shifts.push_back({ NowHours(), 0.3f * strength * 2.0f, -0.2f, 0.2f });
-        }
-        IdEntry e;
-        e.kind = IdKind::Bond; e.target = a_rescuer->GetFormID(); e.strength = strength;
-        e.visibility = Visibility::Public; e.cause = "rescued";
-        {
-            std::scoped_lock lk(_lock);
-            auto&            st = Touch(a_rescued);
-            auto it = std::find_if(st.id.begin(), st.id.end(), [&](const IdEntry& x) { return x.kind == IdKind::Bond && x.target == e.target; });
-            if (it != st.id.end()) {
-                it->strength = Clamp01(it->strength + strength);
-                it->seeded   = false;
-                if (it->cause != "rescuedagain" && it->note.empty()) {
-                    it->cause  = it->cause.empty() ? "rescued" : "rescuedagain";
-                    it->memory = MemoryState::Waiting;
-                }
-                return;
-            }
-        }
-        AddIdEntry(a_rescued, e);
+        AddShift(a_rescued, 0.3f, -0.2f, 0.2f);
+        Reason r;
+        r.weight = 0.5f; r.cause = "rescued"; r.visibility = Visibility::Public; r.lasting = true;
+        AddDisposition(a_rescued, a_rescuer->GetFormID(), std::move(r));
+        SendModEvent("Animus_OnIdCreated", "bond", 50.0f, a_rescued);
     }
 
     void Engine::BondToGrudge(RE::Actor* a_actor, RE::FormID a_target, std::string_view a_why)
     {
         if (!a_actor || !a_target) return;
-        float strength = 0.5f;
-        {
-            std::scoped_lock lk(_lock);
-            auto&            st = Touch(a_actor);
-            for (auto it = st.id.begin(); it != st.id.end(); ++it) {
-                if (it->kind == IdKind::Bond && it->target == a_target) {
-                    strength = std::max(strength, it->strength);
-                    st.id.erase(it);
-                    break;
-                }
-            }
-        }
-        IdEntry g;
-        g.kind = IdKind::Grudge; g.target = a_target; g.strength = strength; g.visibility = Visibility::Public;
-        g.cause = a_why;
-        AddIdEntry(a_actor, g);
+        auto* target = RE::TESForm::LookupByID<RE::Actor>(a_target);
+        // The worse, the closer they were.
+        Reason r;
+        r.weight     = -std::min(1.0f, 0.5f + std::max(0.0f, target ? Disposition(a_actor, target) : 0.0f));
+        r.cause      = a_why;
+        r.visibility = Visibility::Public;
+        r.lasting    = true;
+        AddDisposition(a_actor, a_target, std::move(r));
     }
 
     // ------------------------------------------------------------------ legacy overrides
@@ -1287,7 +1163,10 @@ namespace Animus::Psyche
         if (st.arousal >= 0.0f && now - st.arousalTime < 6.0f) return false;
         if (st.arousalBlocked || !st.arousalEffects.empty()) return false;
         if (st.arousalLocked || st.arousalGain != 1.0f || st.libidoOverride >= 0.0f || st.exhibitionistOverride >= 0 ||
-            st.genderPreference >= 0 || !st.rescues.empty()) return false;
+            st.genderPreference >= 0) return false;
+        for (const auto& [key, p] : st.people) {
+            if (p.rest.weight != 0.0f || !std::ranges::all_of(p.reasons, &Reason::seeded)) return false;
+        }
         if (now - st.lastClimax < 24.0f * 7.0f) return false;
         return true;
     }
@@ -1304,6 +1183,7 @@ namespace Animus::Psyche
                 for (auto& [name, uses] : st.uses) {
                     std::erase_if(uses, [now](const Use& u) { return now - u.time > 24.0f * 7.0f; });
                 }
+                if (!st.people.empty()) ForgetPeople(st, actor ? PersonalityStore::GetSingleton()->Get(actor).facets : Facets{}, now);
                 std::erase_if(st.shifts, [now](const Shift& s) { return now - s.time > 24.0f * 30.0f; });
                 if (actor && actor->Is3DLoaded()) {
                     auto* as = actor->AsActorState();
@@ -1350,6 +1230,22 @@ namespace Animus::Psyche
                 e.memory = MemoryState::Sending;
                 out.push_back({ id, e });
             }
+            for (auto& [key, p] : st.people) {
+                for (auto& r : p.reasons) {
+                    if (r.memory != MemoryState::Waiting || r.memoryTries >= kMaxTries) continue;
+                    r.memory = MemoryState::Sending;
+                    IdEntry e;
+                    e.kind     = r.weight < 0.0f ? IdKind::Grudge : IdKind::Bond;
+                    e.target   = p.ref ? p.ref : key;
+                    e.strength = std::abs(r.weight);
+                    e.created  = r.created;
+                    e.cause    = r.cause == "rescued" && r.count > 1 ? "rescuedagain" : r.cause;
+                    e.note     = r.note;
+                    e.other    = r.other;
+                    e.memoryId = r.memoryId;
+                    out.push_back({ id, e });
+                }
+            }
         }
         return out;
     }
@@ -1359,6 +1255,19 @@ namespace Animus::Psyche
         std::scoped_lock lk(_lock);
         const auto       st = _states.find(a_sent.actor);
         if (st == _states.end()) return;
+        const bool feeling = a_sent.entry.kind == IdKind::Grudge || a_sent.entry.kind == IdKind::Bond;
+        if (const auto person = feeling ? PersonKey(a_sent.entry.target) : 0) {
+            const auto p = st->second.people.find(person);
+            if (p == st->second.people.end()) return;
+            for (auto& r : p->second.reasons) {
+                if (r.seeded || r.created != a_sent.entry.created || r.note != a_sent.entry.note || (r.weight < 0.0f) != (a_sent.entry.kind == IdKind::Grudge)) continue;
+                if (a_ok) r.memoryId = a_memoryId;
+                else ++r.memoryTries;
+                if (r.memory == MemoryState::Sending) r.memory = a_ok ? MemoryState::None : MemoryState::Waiting;
+                return;
+            }
+            return;
+        }
         for (auto& e : st->second.id) {
             if (e.kind != a_sent.entry.kind || e.target != a_sent.entry.target || e.created != a_sent.entry.created) continue;
             if (a_ok) e.memoryId = a_memoryId;
@@ -1457,8 +1366,6 @@ namespace Animus::Psyche
             s->WriteRecordData(static_cast<std::uint8_t>(st.arousalLocked));
             s->WriteRecordData(st.exhibitionistOverride);
             s->WriteRecordData(st.genderPreference);
-            s->WriteRecordData(static_cast<std::uint32_t>(st.rescues.size()));
-            for (const auto& [who, n] : st.rescues) { s->WriteRecordData(who); s->WriteRecordData(n); }
             s->WriteRecordData(static_cast<std::uint8_t>(st.arousalBlocked));
             s->WriteRecordData(static_cast<std::uint32_t>(st.arousalEffects.size()));
             for (const auto& [name, e] : st.arousalEffects) {
@@ -1468,6 +1375,25 @@ namespace Animus::Psyche
             }
             s->WriteRecordData(st.talkMood.pleasure); s->WriteRecordData(st.talkMood.activation);
             s->WriteRecordData(st.talkMood.dominance); s->WriteRecordData(st.talkTime);
+            s->WriteRecordData(static_cast<std::uint32_t>(st.people.size()));
+            for (const auto& [who, p] : st.people) {
+                s->WriteRecordData(who);
+                s->WriteRecordData(p.ref);
+                s->WriteRecordData(p.rest.weight);
+                s->WriteRecordData(p.rest.time);
+                s->WriteRecordData(static_cast<std::uint32_t>(std::ranges::count_if(p.reasons, [](const Reason& r) { return !r.seeded; })));
+                for (const auto& r : p.reasons) {
+                    if (r.seeded) continue;
+                    s->WriteRecordData(r.weight); s->WriteRecordData(r.created); s->WriteRecordData(r.time); s->WriteRecordData(r.count);
+                    WriteString(s, r.cause);
+                    WriteString(s, r.note);
+                    s->WriteRecordData(r.other);
+                    s->WriteRecordData(static_cast<std::uint8_t>(r.visibility));
+                    s->WriteRecordData(static_cast<std::uint8_t>(r.lasting));
+                    s->WriteRecordData(r.memoryId);
+                    s->WriteRecordData(static_cast<std::uint8_t>(r.memory != MemoryState::None));
+                }
+            }
         }
     }
 
@@ -1476,7 +1402,7 @@ namespace Animus::Psyche
         if (a_type != kStateRecord) return false;
         std::scoped_lock lk(_lock);
         _states.clear();
-        if (a_version != kVersion && a_version != 3) return true;
+        if (a_version < 3 || a_version > kVersion) return true;
         std::uint32_t count = 0;
         s->ReadRecordData(count);
         for (std::uint32_t i = 0; i < count; ++i) {
@@ -1519,6 +1445,22 @@ namespace Animus::Psyche
                 e.kind = static_cast<IdKind>(kind);
                 e.visibility = static_cast<Visibility>(vis);
                 e.target = Resolve(s, e.target);
+                const bool feeling = e.kind == IdKind::Grudge || e.kind == IdKind::Bond;
+                if (const auto person = feeling ? PersonKey(e.target) : 0) {
+                    Reason r;  // from before grudges and bonds became reasons
+                    r.weight = e.kind == IdKind::Bond ? e.strength : -e.strength;
+                    r.created = r.time = e.created;
+                    r.count      = e.cause == "rescuedagain" ? 2 : 1;
+                    r.cause      = e.cause == "rescuedagain" ? "rescued" : e.cause;
+                    r.note       = e.note;
+                    r.other      = e.other;
+                    r.visibility = e.visibility;
+                    r.lasting    = true;
+                    r.memoryId   = e.memoryId;
+                    r.memory     = e.memory;
+                    st.people[person].reasons.push_back(std::move(r));
+                    continue;
+                }
                 st.id.push_back(e);
             }
             std::uint8_t resolved = 1, locked = 0;
@@ -1539,12 +1481,10 @@ namespace Animus::Psyche
             s->ReadRecordData(locked);
             s->ReadRecordData(st.exhibitionistOverride);
             s->ReadRecordData(st.genderPreference);
-            std::uint32_t nResc = 0;
-            s->ReadRecordData(nResc);
-            for (std::uint32_t k = 0; k < nResc; ++k) {
-                RE::FormID who = 0; std::uint16_t n = 0;
-                s->ReadRecordData(who); s->ReadRecordData(n);
-                if (auto r = Resolve(s, who)) st.rescues[r] = n;
+            if (a_version < 5) {
+                std::uint32_t nResc = 0;  // rescues used to be counted apart
+                s->ReadRecordData(nResc);
+                for (std::uint32_t k = 0; k < nResc; ++k) { RE::FormID who = 0; std::uint16_t n = 0; s->ReadRecordData(who); s->ReadRecordData(n); }
             }
             std::uint8_t blocked = 0;
             s->ReadRecordData(blocked);
@@ -1561,6 +1501,39 @@ namespace Animus::Psyche
             if (a_version >= 4) {
                 s->ReadRecordData(st.talkMood.pleasure); s->ReadRecordData(st.talkMood.activation);
                 s->ReadRecordData(st.talkMood.dominance); s->ReadRecordData(st.talkTime);
+            }
+            if (a_version >= 5) {
+                std::uint32_t nPeople = 0;
+                s->ReadRecordData(nPeople);
+                for (std::uint32_t k = 0; k < nPeople; ++k) {
+                    RE::FormID    who = 0;
+                    PersonState   p;
+                    std::uint32_t n = 0;
+                    s->ReadRecordData(who);
+                    s->ReadRecordData(p.ref);
+                    s->ReadRecordData(p.rest.weight);
+                    s->ReadRecordData(p.rest.time);
+                    s->ReadRecordData(n);
+                    for (std::uint32_t j = 0; j < n; ++j) {
+                        Reason       r;
+                        std::uint8_t vis = 0, lasting = 0, waiting = 0;
+                        s->ReadRecordData(r.weight); s->ReadRecordData(r.created); s->ReadRecordData(r.time); s->ReadRecordData(r.count);
+                        r.cause = ReadString(s);
+                        r.note  = ReadString(s);
+                        s->ReadRecordData(r.other);
+                        s->ReadRecordData(vis);
+                        s->ReadRecordData(lasting);
+                        s->ReadRecordData(r.memoryId);
+                        s->ReadRecordData(waiting);
+                        r.other      = Resolve(s, r.other);
+                        r.visibility = static_cast<Visibility>(vis);
+                        r.lasting    = lasting != 0;
+                        r.memory     = waiting ? MemoryState::Waiting : MemoryState::None;
+                        p.reasons.push_back(std::move(r));
+                    }
+                    p.ref = Resolve(s, p.ref);
+                    if (const auto found = Resolve(s, who); found && (!p.reasons.empty() || p.rest.weight != 0.0f)) st.people[found] = std::move(p);
+                }
             }
             st.stressResolved = resolved != 0;
             st.arousalLocked  = locked != 0;

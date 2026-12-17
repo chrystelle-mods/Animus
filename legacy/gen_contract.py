@@ -28,7 +28,7 @@ NOTES = {
     "UpdateActorExposureRate": "Animus gain += SLA delta / 2.0",
     "GetGenderPreference": "forConfig returns 3 unless set through SetGenderPreference (tracked in StorageUtil)",
     "IsActorArousalBlocked": "always false",
-    "GetArousalBaseline": "Animus.GetVector(actor, \"arousal\", None, baseline = true)",
+    "GetArousalBaseline": "Animus.GetRestingArousal(actor)",
     "RegisterSceneStart": "no-op: Animus listens to OStim and SexLab scenes itself",
     "RemoveScene": "no-op: Animus listens to OStim and SexLab scenes itself",
     "AddKeywordToForm": "PO3_SKSEFunctions.AddKeywordToForm",

@@ -82,11 +82,12 @@ namespace AnimusAPI
         kInterfaceVersion1 = 1,
         kInterfaceVersion2 = 2,  // adds IsAcuteEffectActive (IVAnimus2)
         kInterfaceVersion3 = 3,  // adds GetAcutePercent (IVAnimus3)
-        kInterfaceVersion4 = 4,  // adds the NPC model: personality, mood, vectors, Id, arousal (IVAnimus4)
+        kInterfaceVersion4 = 4,  // adds the NPC model: personality, mood, Id, arousal (IVAnimus4)
         kInterfaceVersion5 = 5,  // adds blackouts, frustration and face holding (IVAnimus5)
         kInterfaceVersion6 = 6,  // adds PlayDrinkIdle (IVAnimus6)
+        kInterfaceVersion7 = 7,  // adds disposition (IVAnimus7)
 
-        kInterfaceVersionLatest = kInterfaceVersion6,
+        kInterfaceVersionLatest = kInterfaceVersion7,
     };
 
     // Animus's SKSE plugin name — the sender to filter on (mechanism B) and the DLL to look up (mechanism A).
@@ -235,7 +236,7 @@ namespace AnimusAPI
         // All 25 facets at once, in the DESIGN §2.1 order (Sincerity … Altruism).
         virtual void GetFacets(RE::Actor* a_actor, float a_out[25], bool a_baseline) = 0;
         [[nodiscard]] virtual float GetMood(RE::Actor* a_actor, const char* a_dimension) = 0;
-        [[nodiscard]] virtual float GetVector(RE::Actor* a_actor, const char* a_vector, RE::Actor* a_target, bool a_baseline) = 0;
+        virtual float Reserved1(RE::Actor*, const char*, RE::Actor*, bool) = 0;  // removed; keeps the order below. Always 50.
         [[nodiscard]] virtual float GetAttraction(RE::Actor* a_actor, RE::Actor* a_target) = 0;
         [[nodiscard]] virtual float GetInterest(RE::Actor* a_actor, RE::Actor* a_target) = 0;
         [[nodiscard]] virtual float GetArousal(RE::Actor* a_actor) = 0;
@@ -289,6 +290,19 @@ namespace AnimusAPI
     public:
         // Sheathe, play the drink-potion idle, then return to the default idle. Any actor. Plays the animation only.
         virtual void PlayDrinkIdle(RE::Actor* a_actor) = 0;
+    };
+
+    // v7 - disposition: how an NPC feels about a person, remembered with the reasons. Main-thread only.
+    class IVAnimus7 : public IVAnimus6
+    {
+    public:
+        // -100 (hates them) to 100 (devoted); 0 is neutral. The player has no feelings of their own: always 0.
+        [[nodiscard]] virtual float GetDisposition(RE::Actor* a_actor, RE::Actor* a_target) = 0;
+        // Something they will remember about a person (an actor or NPC record). a_weight: -100 to 100; under 15 is forgotten
+        // in weeks, over 40 never quite. a_sentence: why, in the actor's own words, up to 200 characters; {name}, {he}, {him}
+        // and {his} stand for the target. The same sentence again strengthens it. a_visibility: private, close or public.
+        virtual void AddDisposition(RE::Actor* a_actor, std::uint32_t a_targetFormID, float a_weight, const char* a_sentence,
+                                    const char* a_visibility) = 0;
     };
 }
 
@@ -377,6 +391,14 @@ namespace AnimusAPI
     {
         static IVAnimus6* cached =
             static_cast<IVAnimus6*>(RequestAPIRaw(kInterfaceVersion6));
+        return cached;
+    }
+
+    // Acquire the v7 interface (disposition). Cached. nullptr = Animus absent OR older than v7.
+    [[nodiscard]] inline IVAnimus7* GetAPI7()
+    {
+        static IVAnimus7* cached =
+            static_cast<IVAnimus7*>(RequestAPIRaw(kInterfaceVersion7));
         return cached;
     }
 }

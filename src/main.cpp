@@ -25,6 +25,7 @@
 #include "Psyche/Scenes.h"
 #include "Psyche/World.h"
 #include "SkyrimNet/Bridge.h"
+#include "SkyrimNet/Conversations.h"
 #include "SkyrimNet/Memories.h"
 #include "SkyrimNet/Actions.h"
 #include "SkyrimNet/Signs.h"
@@ -95,6 +96,7 @@ namespace {
         Animus::Psyche::Scenes::Revert();
         Animus::Psyche::Legacy::Revert();
         Animus::SkyrimNet::Memories::Revert();
+        Animus::SkyrimNet::Conversations::Revert();
         Animus::SkyrimNet::Signs::Revert();
         Animus::SkyrimNet::Actions::Revert();
         Animus::SkoomaWhore::Revert();

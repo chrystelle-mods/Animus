@@ -53,6 +53,7 @@ set(sources
     src/Psyche/Personality.cpp
     src/Psyche/Definitions.cpp
     src/Psyche/Engine.cpp
+    src/Psyche/EngineDisposition.cpp
     src/Psyche/World.cpp
     src/Psyche/Bus.cpp
     src/Psyche/Runtime.cpp
@@ -64,6 +65,7 @@ set(sources
     src/Psyche/Attitudes.cpp
     src/SkyrimNet/Bridge.cpp
     src/SkyrimNet/Memories.cpp
+    src/SkyrimNet/Conversations.cpp
     src/SkyrimNet/Signs.cpp
     src/SkyrimNet/Actions.cpp
 )

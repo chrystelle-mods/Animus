@@ -67,7 +67,7 @@ float function GetArousalBaseline(Actor akActor) global
     if !akActor
         return 0.0
     endif
-    return Animus.GetVector(akActor, "arousal", None, true)
+    return Animus.GetRestingArousal(akActor)
 endfunction
 
 float function GetExposure(Actor akActor) global

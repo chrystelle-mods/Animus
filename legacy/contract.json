@@ -551,9 +551,9 @@
     {
      "signature": "float function GetArousalBaseline(actor akActor) global",
      "maps_to": [
-      "Animus.GetVector"
+      "Animus.GetRestingArousal"
      ],
-     "note": "native in OSL Aroused, plain Papyrus global here; Animus.GetVector(actor, \"arousal\", None, baseline = true)",
+     "note": "native in OSL Aroused, plain Papyrus global here; Animus.GetRestingArousal(actor)",
      "param_renames": [
       "actor->akActor"
      ]

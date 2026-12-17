@@ -44,6 +44,24 @@
     ],
     "trauma.unknown": [
       "Something happened to me that I haven't gotten over."
+    ],
+    "grudge.insulted": [
+      "{name} insulted me, and I haven't forgotten it."
+    ],
+    "grudge.stole": [
+      "{name} stole from me."
+    ],
+    "grudge.victim": [
+      "{name} hurt me in a way I don't talk about."
+    ],
+    "bond.gift": [
+      "{name} has given me gifts."
+    ],
+    "bond.helped": [
+      "{name} helped me when {he} didn't have to."
+    ],
+    "bond.scene": [
+      "{name} and I have been intimate."
     ]
   }
 }

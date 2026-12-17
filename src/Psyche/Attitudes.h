@@ -21,6 +21,7 @@ namespace Animus::Psyche::Attitudes
 
     // Numbers used by the engine and runtime
     float Patience(RE::Actor* a_actor, float a_patience, bool a_towardPlayer);  // Irritable applied
+    float Offence(bool a_towardPlayer);                                          // Irritable: how much worse a slight lands
     float Outsider(RE::Actor* a_actor, RE::Actor* a_target);                     // Suspicious of outsiders, 0…3
     float NudityArousalScale(RE::Actor* a_actor);                                // Prudish toward you
     bool  Scandalised(RE::Actor* a_actor, bool a_towardPlayer);

@@ -65,7 +65,8 @@ namespace Animus::SkyrimNet::Memories
             }
         }
 
-        std::string Sentence(const IdEntry& a_entry)
+        // a_fixed: always the same variant, and nothing rather than a general one.
+        std::string Sentence(const IdEntry& a_entry, bool a_fixed = false)
         {
             const auto        who  = Describe(a_entry.target);
             const std::string kind(kIdKindNames[static_cast<std::size_t>(a_entry.kind)]);
@@ -74,6 +75,7 @@ namespace Animus::SkyrimNet::Memories
                 const std::string              end = who.name.empty() ? ".unknown" : "";
                 const std::vector<std::string>* variants = nullptr;
                 for (const auto& key : { kind + "." + a_entry.cause + end, kind + end }) {
+                    if (a_fixed && key == kind + end) break;
                     if (const auto it = g_sentences.find(key); it != g_sentences.end() && !it->second.empty()) {
                         variants = &it->second;
                         break;
@@ -81,7 +83,7 @@ namespace Animus::SkyrimNet::Memories
                 }
                 if (!variants) return {};
                 static std::mt19937 rng{ std::random_device{}() };
-                text = (*variants)[std::uniform_int_distribution<std::size_t>(0, variants->size() - 1)(rng)];
+                text = a_fixed ? variants->front() : (*variants)[std::uniform_int_distribution<std::size_t>(0, variants->size() - 1)(rng)];
             }
             const auto other = Describe(a_entry.other);
             Replace(text, "{name}", who.name.empty() ? "someone" : who.name);
@@ -177,4 +179,15 @@ namespace Animus::SkyrimNet::Memories
     }
 
     void Revert() { ++g_load; }
+
+    std::string Why(const Reason& a_reason, RE::FormID a_person)
+    {
+        IdEntry e;
+        e.kind   = a_reason.weight < 0.0f ? IdKind::Grudge : IdKind::Bond;
+        e.target = a_person;
+        e.cause  = a_reason.cause == "rescued" && a_reason.count > 1 ? "rescuedagain" : a_reason.cause;
+        e.note   = a_reason.note;
+        e.other  = a_reason.other;
+        return Sentence(e, true);
+    }
 }

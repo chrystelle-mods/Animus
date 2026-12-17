@@ -25,7 +25,6 @@ namespace Animus::SkyrimNet::Actions
         constexpr std::uint32_t kRecord        = 'PSAC';
         constexpr std::uint32_t kVersion       = 2;
         constexpr float         kUseCooldown   = 2.0f / 24.0f;  // game days
-        constexpr float         kPullThreshold = 70.0f;         // where a drink pull starts showing in prompts
         constexpr float         kGiverReach    = 1000.0f;
         constexpr float         kMerchantReach = 1500.0f;
         constexpr const char*   kCategory      = "animus_substances";
@@ -507,13 +506,13 @@ namespace Animus::SkyrimNet::Actions
 
         bool OfferEligible(RE::Actor* a_actor) { return BasicEligible(a_actor) && CarriesAny(a_actor); }
 
-        // Someone with a pull, an addiction, or something on hand can take it.
+        // Someone shaken, miserable, addicted, or with something on hand can take it.
         bool Eligible(RE::Actor* a_actor)
         {
             if (!BasicEligible(a_actor)) return false;
             if (CarriesAny(a_actor)) return true;
             auto* eng = Engine::GetSingleton();
-            if (eng->Vector(a_actor, "drink") >= kPullThreshold) return true;
+            if (eng->Stress(a_actor) >= 0.3f || eng->GetMood(a_actor).pleasure <= -0.4f) return true;
             for (const auto& e : eng->IdEntries(a_actor)) {
                 if (e.kind == IdKind::Addiction && e.strength > 0.3f) return true;
             }

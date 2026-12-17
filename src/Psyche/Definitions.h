@@ -29,35 +29,19 @@ namespace Animus::Psyche
         std::vector<Offset> offsets;
     };
 
-    // A vector: inputs and weights; raw = Σ w·input, value = 50 + 50·tanh(raw) (DESIGN §2.7).
-    struct VectorDef
-    {
-        std::string                                name;
-        bool                                       target = false;
-        std::string                                gate;   // "attraction": × attraction to the target
-        std::vector<std::pair<std::string, float>> inputs; // prefixed keys: facet., factor., mood., acute., id., sex., target., arousal, bias
-    };
-
-    // Urges about a particular person; with no target given, they are read toward the player.
-    inline bool IsSocialVector(std::string_view a_name) { return a_name == "seekout" || a_name == "avoid" || a_name == "help"; }
-
     class Definitions
     {
     public:
         static Definitions* GetSingleton();
 
-        void Load();  // kDataLoaded: Substances/ and Vectors/ (later files win; a vector is replaced whole)
+        void Load();  // kDataLoaded: Substances/ (later files win)
 
         const Substance* FindSubstance(std::string_view a_name) const;
         const Substance* SubstanceForItem(RE::TESForm* a_item) const;  // by keyword
         std::vector<std::string> SubstanceNames() const;
 
-        const VectorDef* FindVector(std::string_view a_name) const;
-        std::vector<std::string> VectorNames() const;
-
     private:
         mutable std::mutex                          _lock;
         std::unordered_map<std::string, Substance>  _substances;  // normalized name
-        std::unordered_map<std::string, VectorDef>  _vectors;     // normalized name
     };
 }

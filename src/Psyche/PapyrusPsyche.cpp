@@ -34,10 +34,6 @@ namespace
         if (!a || !d) return 50.0f;
         return ToPublic(E()->GetMood(a).Get(*d));
     }
-    float GetVector(Tag*, RE::Actor* a, Fixed vector, RE::Actor* target, bool baseline)
-    {
-        return a ? E()->Vector(a, vector.c_str(), target, baseline) : 50.0f;
-    }
     float GetSexualityTrait(Tag*, RE::Actor* a, Fixed trait)
     {
         if (!a) return 0.0f;
@@ -66,10 +62,7 @@ namespace
     {
         auto k = ParseIdKind(kind.c_str());
         if (!a || !k) return false;
-        for (const auto& e : E()->IdEntries(a)) {
-            if (e.kind == *k && (!target || e.target == target->GetFormID())) return true;
-        }
-        return false;
+        return E()->HasFeeling(a, *k, target ? target->GetFormID() : 0);
     }
     std::int32_t GetIdEntryCount(Tag*, RE::Actor* a) { return a ? static_cast<std::int32_t>(E()->IdEntries(a).size()) : 0; }
     Fixed GetIdKind(Tag*, RE::Actor* a, std::int32_t i)
@@ -93,21 +86,7 @@ namespace
 
     void ReportGameEvent(Tag*, Fixed type, RE::Actor* subject, RE::Actor* cause, RE::TESForm*, float strength)
     {
-        if (!subject) return;
-        const auto t = Normalize(type.c_str());
-        const float s = std::clamp(strength, 0.0f, 3.0f);
-        if (t == "attack") E()->NoteAttacked(subject, cause);
-        else if (t == "insult" || t == "humiliation") E()->AddShift(subject, -0.2f * s, 0.3f * s, -0.3f * s);
-        else if (t == "gift") E()->AddShift(subject, 0.3f * s, 0.0f, 0.1f * s);
-        else if (t == "help" || t == "healed") E()->AddShift(subject, 0.2f * s, -0.1f * s, 0.1f * s);
-        else if (t == "trade") E()->AddShift(subject, 0.1f * s, 0.0f, 0.0f);
-        else if (t == "theft" || t == "robbed") E()->AddShift(subject, -0.2f * s, 0.2f * s, -0.2f * s);
-        else if (t == "rescue") E()->NoteRescue(subject, cause);
-        else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID(), "betrayed");
-        else if (t == "scene" || t == "consensualscene") E()->AddShift(subject, 0.3f * s, -0.3f * s, 0.0f);
-        else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0, "victim");
-        else if (t == "pregnant" || t == "pregnancy") E()->AddShift(subject, 0.1f * s, 0.1f * s, 0.0f);
-        else logger::warn("Psyche: ReportEvent: unknown type '{}'.", type.c_str());
+        E()->Report(type.c_str(), subject, cause, strength);
     }
 
     void AddIdEntry(Tag*, RE::Actor* a, Fixed kind, RE::TESForm* target, float strength, Fixed visibility, Fixed memory)
@@ -121,6 +100,16 @@ namespace
         e.strength   = std::clamp(strength, 0.0f, 100.0f) / 100.0f;
         e.visibility = ParseVisibility(visibility.c_str()).value_or(Visibility::Private);
         E()->AddIdEntry(a, e);
+    }
+    float GetDisposition(Tag*, RE::Actor* a, RE::Actor* target) { return E()->Disposition(a, target) * 100.0f; }
+    void AddDisposition(Tag*, RE::Actor* a, RE::Actor* target, float weight, Fixed sentence, Fixed visibility)
+    {
+        if (!target) return;
+        Reason r;
+        r.weight     = std::clamp(weight, -100.0f, 100.0f) / 100.0f;
+        r.note       = Shorten(sentence.c_str());
+        r.visibility = ParseVisibility(visibility.c_str()).value_or(Visibility::Private);
+        E()->AddDisposition(a, target->GetFormID(), std::move(r));
     }
     void AddAddictionEntry(Tag*, RE::Actor* a, Fixed substance, float strength, Fixed visibility)
     {
@@ -142,10 +131,10 @@ namespace
         E()->AddStress(a, std::clamp(amount, 0.0f, 100.0f) / 100.0f, cue ? cue->GetFormID() : 0);
     }
     void TriggerCue(Tag*, RE::Actor* a, RE::TESForm* cue) { if (cue) E()->TriggerCue(a, cue->GetFormID(), 1.0f); }
-    void WatchVector(Tag*, Fixed vector, float threshold) { Runtime::WatchVector(vector.c_str(), threshold); }
 
     // --- arousal (also used by the legacy interface scripts) ---
     float GetArousal(Tag*, RE::Actor* a) { return a ? E()->Arousal(a) * 100.0f : 0.0f; }
+    float GetRestingArousal(Tag*, RE::Actor* a) { return E()->RestingArousal(a) * 100.0f; }
     void  AddArousal(Tag*, RE::Actor* a, float amount) { E()->AddArousal(a, amount / 100.0f); }
     void  SetArousal(Tag*, RE::Actor* a, float value) { E()->SetArousal(a, value / 100.0f); }
     void  RegisterClimax(Tag*, RE::Actor* a) { E()->RegisterClimax(a); }
@@ -185,7 +174,6 @@ bool Animus::Papyrus::BindPsyche(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("GetFacet", C, GetFacet);
     a_vm->RegisterFunction("GetFactor", C, GetFactor);
     a_vm->RegisterFunction("GetMood", C, GetMood);
-    a_vm->RegisterFunction("GetVector", C, GetVector);
     a_vm->RegisterFunction("GetSexualityTrait", C, GetSexualityTrait);
     a_vm->RegisterFunction("GetAttraction", C, GetAttraction);
     a_vm->RegisterFunction("GetInterest", C, GetInterest);
@@ -201,12 +189,14 @@ bool Animus::Papyrus::BindPsyche(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("NotifyActorUse", C, NotifyActorUse);
     a_vm->RegisterFunction("ReportEvent", C, ReportGameEvent);
     a_vm->RegisterFunction("AddIdEntry", C, AddIdEntry);
+    a_vm->RegisterFunction("GetDisposition", C, GetDisposition);
+    a_vm->RegisterFunction("AddDisposition", C, AddDisposition);
     a_vm->RegisterFunction("AddAddictionEntry", C, AddAddictionEntry);
     a_vm->RegisterFunction("NudgeMood", C, NudgeMood);
     a_vm->RegisterFunction("AddStress", C, AddStress);
     a_vm->RegisterFunction("TriggerCue", C, TriggerCue);
-    a_vm->RegisterFunction("WatchVector", C, WatchVector);
     a_vm->RegisterFunction("GetArousal", C, GetArousal);
+    a_vm->RegisterFunction("GetRestingArousal", C, GetRestingArousal);
     a_vm->RegisterFunction("GetFrustration", C, GetFrustration);
     a_vm->RegisterFunction("AddArousal", C, AddArousal);
     a_vm->RegisterFunction("SetArousal", C, SetArousal);

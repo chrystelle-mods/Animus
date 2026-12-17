@@ -56,7 +56,6 @@ namespace Animus::Psyche
     {
         std::scoped_lock lk(_lock);
         _substances.clear();
-        _vectors.clear();
 
         for (const auto& path : JsonFiles(kRoot / "Substances")) {
             try {
@@ -105,34 +104,7 @@ namespace Animus::Psyche
             }
         }
 
-        for (const auto& path : JsonFiles(kRoot / "Vectors")) {
-            try {
-                std::ifstream in(path);
-                const auto    j = nlohmann::json::parse(in);
-                auto          vecs = j.find("vectors");
-                if (vecs == j.end() || !vecs->is_object()) {
-                    continue;
-                }
-                for (auto& [name, e] : vecs->items()) {
-                    if (!e.is_object()) continue;
-                    VectorDef v;
-                    v.name   = Normalize(name);
-                    v.target = e.value("target", false);
-                    v.gate   = Normalize(e.value("gate", ""));
-                    if (auto in2 = e.find("inputs"); in2 != e.end() && in2->is_object()) {
-                        for (auto& [key, w] : in2->items()) {
-                            if (w.is_number()) {
-                                v.inputs.emplace_back(key, w.get<float>());
-                            }
-                        }
-                    }
-                    _vectors[v.name] = std::move(v);  // a redefinition replaces the whole vector
-                }
-            } catch (const std::exception& ex) {
-                logger::error("Definitions: failed to read {}: {}", path.string(), ex.what());
-            }
-        }
-        logger::info("Definitions: {} substance(s), {} vector(s).", _substances.size(), _vectors.size());
+        logger::info("Definitions: {} substance(s).", _substances.size());
     }
 
     const Substance* Definitions::FindSubstance(std::string_view a_name) const
@@ -164,22 +136,6 @@ namespace Animus::Psyche
         std::scoped_lock         lk(_lock);
         std::vector<std::string> out;
         for (auto& [n, s] : _substances) out.push_back(n);
-        std::sort(out.begin(), out.end());
-        return out;
-    }
-
-    const VectorDef* Definitions::FindVector(std::string_view a_name) const
-    {
-        std::scoped_lock lk(_lock);
-        auto it = _vectors.find(Normalize(a_name));
-        return it == _vectors.end() ? nullptr : &it->second;
-    }
-
-    std::vector<std::string> Definitions::VectorNames() const
-    {
-        std::scoped_lock         lk(_lock);
-        std::vector<std::string> out;
-        for (auto& [n, v] : _vectors) out.push_back(n);
         std::sort(out.begin(), out.end());
         return out;
     }

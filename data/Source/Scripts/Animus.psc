@@ -85,9 +85,9 @@ function ClearModifier(string asCategory, string asKind) global native          
 float function GetModifier(string asCategory, string asKind) global native             ; current effective aggregate (keyword + script)
 
 ; ==========================================================================================================
-; NPC model (personality, mood, acute state, Id, vectors). Every actor-keyed value is 0-100: 50 = average
-; (facets, factors, vectors) or neutral (mood). Names are case-insensitive: "SocialBoldness", "drink", "grief".
-; Mod events (sender = the actor): Animus_OnVectorCrossed (vector, value), Animus_OnIdTriggered (kind),
+; NPC model (personality, mood, acute state, Id, arousal). Every actor-keyed value is 0-100: 50 = average
+; (facets, factors) or neutral (mood). Names are case-insensitive: "SocialBoldness", "alcohol", "grief".
+; Mod events (sender = the actor): Animus_OnIdTriggered (kind),
 ; Animus_OnIdCreated (kind), Animus_OnStress (amount), Animus_OnUse (substance), Animus_OnAcuteStart (substance).
 ; Animus_OnOffscreenSex: NotifyOffscreenSex was called. sender = the victim, or None. string = everyone's FormID in
 ; hex, comma separated. To report a scene, call the function instead of sending this.
@@ -97,7 +97,6 @@ float function GetModifier(string asCategory, string asKind) global native      
 float function GetFacet(Actor akActor, string asFacet, bool abBaseline = false) global native
 float function GetFactor(Actor akActor, string asFactor, bool abBaseline = false) global native   ; "H","E","X","A","C","O"
 float function GetMood(Actor akActor, string asDimension) global native                           ; "pleasure","activation","dominance"
-float function GetVector(Actor akActor, string asVector, Actor akTarget = None, bool abBaseline = false) global native
 float function GetSexualityTrait(Actor akActor, string asTrait) global native                     ; "libido","men","women","monogamous",...
 float function GetAttraction(Actor akActor, Actor akTarget) global native
 float function GetInterest(Actor akActor, Actor akTarget) global native
@@ -119,13 +118,22 @@ function ReportEvent(string asType, Actor akSubject, Actor akCause = None, Form 
 ; {name}, {he}, {him} and {his} stand for the target. Empty = one of Animus's.
 function AddIdEntry(Actor akActor, string asKind, Form akTarget, float afStrength, string asVisibility = "private", string asMemory = "") global native
 function AddAddictionEntry(Actor akActor, string asSubstance, float afStrength, string asVisibility = "private") global native
+; How an NPC feels about a person, remembered with the reasons: -100 (hates them) to 100 (devoted), 0 neutral. The player
+; has no feelings of their own (always 0). Grudges and bonds about a person (AddIdEntry) count here too, so GetIdEntryCount
+; leaves those out.
+; afWeight: under 15 is forgotten in weeks, over 40 never quite. asSentence: why, in the NPC's own words, up to 200
+; characters, with {name}, {he}, {him} and {his} for the target. The same sentence again strengthens it.
+; Animus_OnDispositionChanged (string: hates, dislikes, wary, neutral, likes, fond, devoted; number: the value) is sent
+; when a new reason moves them from one to another.
+float function GetDisposition(Actor akActor, Actor akTarget) global native
+function AddDisposition(Actor akActor, Actor akTarget, float afWeight, string asSentence = "", string asVisibility = "private") global native
 function NudgeMood(Actor akActor, float afPleasure, float afActivation, float afDominance) global native   ; -100..100 shifts
 function AddStress(Actor akActor, float afAmount, Form akCue = None) global native                      ; 0-100; Animus decides if it becomes trauma
 function TriggerCue(Actor akActor, Form akCue) global native
-function WatchVector(string asVector, float afThreshold) global native
 
 ; --- arousal ---
 float function GetArousal(Actor akActor) global native
+float function GetRestingArousal(Actor akActor) global native               ; what arousal drifts back to: libido and the time since a climax
 float function GetFrustration(Actor akActor) global native                  ; NPCs, 0-100: aroused, and a long time without release (0 for the player)
 function AddArousal(Actor akActor, float afAmount) global native
 function SetArousal(Actor akActor, float afValue) global native

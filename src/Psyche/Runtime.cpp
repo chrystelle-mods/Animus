@@ -14,6 +14,7 @@
 #include "SkyrimNet/Bridge.h"
 #include "SkyrimNet/Memories.h"
 #include "SkyrimNet/Actions.h"
+#include "SkyrimNet/Conversations.h"
 #include "SkyrimNet/Signs.h"
 
 #include <nlohmann/json.hpp>
@@ -28,9 +29,9 @@ namespace Animus::Psyche::Runtime
     namespace
     {
         constexpr const char* kPlugin = "Animus.esm";
-        constexpr std::array<std::pair<const char*, RE::FormID>, 6> kVectorFactions{ {
-            { "drink", 0xEC8 }, { "gamble", 0xEC9 }, { "aggression", 0xECA },
-            { "flee", 0xECB }, { "approach", 0xECC }, { "arousal", 0xECD } } };
+        constexpr RE::FormID                kArousalFaction = 0xECD;
+        constexpr RE::FormID                kDispositionFaction = 0xEF6;
+        constexpr RE::FormID                kBrawl = 0x047AE6;  // DGIntimidateQuest
         constexpr std::array<RE::FormID, 3> kMoodFactions{ 0xECE, 0xECF, 0xED0 };
         constexpr RE::FormID                kStressFaction = 0xED1;
         constexpr RE::FormID                kIntoxicationFaction = 0xED7;
@@ -42,10 +43,7 @@ namespace Animus::Psyche::Runtime
         float                                        g_accum = 0.0f;
         float                                        g_maintainAccum = 0.0f;
         std::size_t                                  g_cursor = 0;
-        std::vector<std::pair<std::string, float>>   g_watches;
-        std::map<std::pair<RE::FormID, std::string>, float> g_lastVector;  // watches
-        std::map<std::pair<RE::FormID, std::string>, float> g_lastNudge;
-        std::map<std::pair<RE::FormID, std::string>, float> g_nudgeTime;
+        std::unordered_map<RE::FormID, float>        g_hintTime;  // last craving hint
         std::map<std::pair<RE::FormID, RE::FormID>, std::int8_t> g_lastRank;  // condition factions
         std::unordered_map<RE::FormID, float>        g_firstPlayerRank;
         std::set<RE::FormID>                         g_intoxicated;
@@ -146,7 +144,7 @@ namespace Animus::Psyche::Runtime
             SetMembership(a_actor, 0x08FE8C, alcohol > 0.3f);                                    // SLAX_AlcoholAddictFaction
             SetMembership(a_actor, 0x08F895, skooma > 0.3f);                                     // SLAX_SkoomaAddictFaction
             SetMembership(a_actor, 0x08F8C3, skooma > 0.3f && eng->SubstanceLevel(a_actor, "skooma") < 0.05f);  // SLAX_SkoomaWithdrawalFaction
-            SetMembership(a_actor, 0x08F90B, gambling > 0.3f || eng->Vector(a_actor, "gamble", nullptr, true) >= 75.0f);  // SLAX_GamblerFaction
+            SetMembership(a_actor, 0x08F90B, gambling > 0.3f || (F(Facet::Prudence) <= -0.4f && F(Facet::GreedAvoidance) <= -0.2f));  // SLAX_GamblerFaction
             SetMembership(a_actor, 0x08F906, FactorOf(f, 0) >= 0.4f);                            // SLAX_HonorableFaction
             SetMembership(a_actor, 0x08F907, FactorOf(f, 3) <= -0.4f);                           // SLAX_AggressiveFaction
             SetMembership(a_actor, 0x08F90A, F(Facet::Prudence) <= -0.3f && F(Facet::Unconventionality) >= 0.3f);  // SLAX_HedonistFaction
@@ -314,9 +312,8 @@ namespace Animus::Psyche::Runtime
 
             // Condition factions (CK / OAR), NPCs only.
             if (!player) {
-                for (auto [name, id] : kVectorFactions) {
-                    SetRank(a_actor, Faction(id), eng->Vector(a_actor, name));
-                }
+                SetRank(a_actor, Faction(kArousalFaction), eng->Arousal(a_actor) * 100.0f);
+                SetRank(a_actor, Faction(kDispositionFaction), 50.0f + 50.0f * eng->Disposition(a_actor, RE::PlayerCharacter::GetSingleton()));
                 const auto m = eng->GetMood(a_actor);
                 SetRank(a_actor, Faction(kMoodFactions[0]), ToPublic(m.pleasure));
                 SetRank(a_actor, Faction(kMoodFactions[1]), ToPublic(m.activation));
@@ -347,50 +344,19 @@ namespace Animus::Psyche::Runtime
             UpdateLegacy(a_actor);
             SkoomingSkyrim::SyncActor(a_actor);
 
-            // Vector watches and SkyrimNet nudges.
-            if (!player) {
-                std::vector<std::string> names;
-                for (auto& [v, t] : g_watches) names.push_back(v);
-                const bool nudge = SkyrimNet::IsConnected() && cfg.snNudges > 0 && eng->HasState(a_actor);
-                if (nudge) {
-                    for (auto& v : Definitions::GetSingleton()->VectorNames()) {
-                        if (!IsSocialVector(v)) names.push_back(v);
-                    }
-                }
-                std::sort(names.begin(), names.end());
-                names.erase(std::unique(names.begin(), names.end()), names.end());
-                for (const auto& v : names) {
-                    auto* const target = IsSocialVector(v) ? RE::PlayerCharacter::GetSingleton() : nullptr;
-                    const float value  = eng->Vector(a_actor, v, target);
-                    auto&       last  = g_lastVector[{ a_actor->GetFormID(), v }];
-                    for (auto& [wv, th] : g_watches) {
-                        if (Normalize(wv) == v && last < th && value >= th) {
-                            SendModEvent("Animus_OnVectorCrossed", v, value, a_actor);
-                        }
-                    }
-                    last = value;
-                    if (!nudge || IsSocialVector(v)) continue;
-                    BackgroundMood background;
-                    const float    pull     = eng->Vector(a_actor, v, target);
-                    auto&          lastPull = g_lastNudge[{ a_actor->GetFormID(), v }];
-                    if (lastPull < 85.0f && pull >= 85.0f) {
-                        static constexpr std::array<float, 4> kCooldown{ 0.0f, 4.0f, 2.0f, 1.0f };
-                        auto& t = g_nudgeTime[{ a_actor->GetFormID(), v }];
-                        if (a_now - t >= kCooldown[std::clamp(cfg.snNudges, 0, 3)]) {
-                            t = a_now;
-                            const std::string who = a_actor->GetName();
-                            std::string line;
-                            if (v == "drink") line = who + " keeps glancing toward the drinks.";
-                            else if (v == "gamble") line = who + " is itching for a wager.";
-                            else if (v == "aggression") line = who + " looks ready to start a fight.";
-                            else if (v == "flee") line = who + " looks like they want to be anywhere else.";
-                            else if (v == "approach") line = who + " is in a bold, flirtatious mood.";
-                            else if (v == "arousal") line = who + " seems distracted by desire.";
-                            else line = who + " feels a strong pull toward " + v + ".";
-                            SkyrimNet::Nudge(a_actor, std::format("animus_{}_{:08X}", v, a_actor->GetFormID()), line, 120000);
-                        }
-                    }
-                    lastPull = pull;
+            // A craving others could notice.
+            if (!player && SkyrimNet::IsConnected() && cfg.snNudges > 0) {
+                static constexpr std::array<float, 4> kCooldown{ 0.0f, 8.0f, 4.0f, 2.0f };
+                std::string substance;
+                auto&       t = g_hintTime.try_emplace(a_actor->GetFormID(), -1000.0f).first->second;
+                if (a_now - t >= kCooldown[std::clamp(cfg.snNudges, 0, 3)] && eng->Craving(a_actor, substance) >= 0.6f) {
+                    t = a_now;
+                    const std::string who = a_actor->GetName();
+                    const auto        sub = Normalize(substance);
+                    const std::string line = sub == "alcohol"  ? who + " keeps glancing toward the drinks."
+                                           : sub == "gambling" ? who + " is itching for a wager."
+                                                               : who + " is restless and fidgety.";
+                    SkyrimNet::Nudge(a_actor, std::format("animus_craving_{:08X}", a_actor->GetFormID()), line, 120000);
                 }
             }
 
@@ -451,17 +417,6 @@ namespace Animus::Psyche::Runtime
                 }
             }
 
-            // Proximity cues for person-targeted Id entries.
-            if (!player && eng->HasState(a_actor)) {
-                for (const auto& e : eng->IdEntries(a_actor)) {
-                    if (!e.target) continue;
-                    auto* t = RE::TESForm::LookupByID<RE::Actor>(e.target);
-                    if (t && t->Is3DLoaded() && t->GetPosition().GetDistance(a_actor->GetPosition()) < 1500.0f) {
-                        eng->TriggerCue(a_actor, e.target, 0.5f);
-                    }
-                }
-            }
-
             // First-seen rank toward the player (for "relationship changed in play").
             if (!player && !g_firstPlayerRank.contains(id)) {
                 g_firstPlayerRank[id] = eng->RelationshipRank(a_actor, RE::PlayerCharacter::GetSingleton());
@@ -508,9 +463,18 @@ namespace Animus::Psyche::Runtime
                     Engine::GetSingleton()->NoteAttacked(victim, attacker);
                     // Betrayal: a real attack by the player on someone who trusts them.
                     if (attacker->IsPlayerRef() && !victim->IsPlayerRef() && victim->IsHostileToActor(attacker)) {
-                        auto* eng = Engine::GetSingleton();
-                        if (eng->RelationshipRank(victim, attacker) >= 1.0f) {
+                        auto*      eng   = Engine::GetSingleton();
+                        auto*      av    = victim->AsActorValueOwner();
+                        auto*      brawl = RE::TESForm::LookupByID<RE::TESQuest>(kBrawl);
+                        const bool foe   = av && av->GetBaseActorValue(RE::ActorValue::kAggression) >= 1.0f;  // hostile by nature
+                        if (brawl && brawl->IsRunning()) {
+                            // a fair fight
+                        } else if (eng->RelationshipRank(victim, attacker) >= 1.0f) {
                             eng->BondToGrudge(victim, attacker->GetFormID(), "attacked");
+                        } else if (!foe && victim->HasKeywordString("ActorTypeNPC")) {
+                            Reason r;
+                            r.weight = -0.5f; r.cause = "attacked"; r.visibility = Visibility::Public;
+                            eng->AddDisposition(victim, attacker->GetFormID(), std::move(r));
                         }
                     }
                 }
@@ -597,7 +561,9 @@ namespace Animus::Psyche::Runtime
                     we.location   = loc ? loc->GetFormID() : 0;
                     we.subject    = PersonalityStore::DataKey(victim);
                     we.cause      = killer ? killer->GetFormID() : 0;
-                    we.causeKnown = killer && killer->IsPlayerRef() && !hostileVictim;
+                    // Someone who fought back is hostile by now; a bounty shows it was still murder.
+                    auto* crime   = victim->GetCrimeFaction();
+                    we.causeKnown = killer && killer->IsPlayerRef() && (!hostileVictim || (crime && killer->GetCrimeGoldValue(crime) > 0));
                     we.text       = std::format("{} has died.", victim->GetName());
                     WorldLog::GetSingleton()->Add(we);
                     if (loc) {
@@ -624,6 +590,18 @@ namespace Animus::Psyche::Runtime
                 const auto  p     = PersonalityStore::GetSingleton()->Get(npc);
                 const float greed = -p.facets[static_cast<std::size_t>(Facet::GreedAvoidance)];
                 Engine::GetSingleton()->AddShift(npc, 0.3f * (1.0f + 0.5f * greed), 0.0f, 0.1f);
+                // A present, not trade, a planted item or a follower carrying things.
+                auto*      ui      = RE::UI::GetSingleton();
+                const bool barter  = ui && ui->IsMenuOpen(RE::BarterMenu::MENU_NAME);
+                const bool planted = ui && ui->IsMenuOpen(RE::ContainerMenu::MENU_NAME) &&
+                                     RE::ContainerMenu::GetContainerMode() == RE::ContainerMenu::ContainerMode::kPickpocket;
+                if (!barter && !planted && !npc->IsPlayerTeammate()) {
+                    const float gold = static_cast<float>(item->GetGoldValue()) * static_cast<float>(std::max(1, e->itemCount));
+                    Reason      r;
+                    r.weight = (0.05f + 0.1f * std::min(1.0f, gold / 200.0f)) * (1.0f + 0.5f * greed);
+                    r.cause = "gift"; r.visibility = Visibility::Close;
+                    Engine::GetSingleton()->AddDisposition(npc, e->oldContainer, std::move(r));
+                }
                 return RE::BSEventNotifyControl::kContinue;
             }
 
@@ -693,15 +671,6 @@ namespace Animus::Psyche::Runtime
         Engine::GetSingleton()->NotifyUse(a_actor, sub->name, potency);
     }
 
-    void WatchVector(const std::string& a_vector, float a_threshold)
-    {
-        std::scoped_lock lk(g_lock);
-        for (auto& [v, t] : g_watches) {
-            if (Normalize(v) == Normalize(a_vector) && t == a_threshold) return;
-        }
-        g_watches.emplace_back(Normalize(a_vector), a_threshold);
-    }
-
     bool PlayerRankChanged(RE::Actor* a_actor, float& a_from, float& a_to)
     {
         if (!a_actor) return false;
@@ -736,7 +705,16 @@ namespace Animus::Psyche::Runtime
             std::scoped_lock lk(g_lock);
             const std::size_t n = std::min<std::size_t>(20, actors.size());
             for (std::size_t i = 0; i < n; ++i) {
-                UpdateActor(actors[(g_cursor + i) % actors.size()], now);
+                auto* a = actors[(g_cursor + i) % actors.size()];
+                UpdateActor(a, now);
+                // Who they are with: people they have feelings about, and anyone an Id entry is about.
+                const auto with = [&](RE::Actor* b) {
+                    if (a == b || a->GetPosition().GetDistance(b->GetPosition()) >= 1500.0f) return;
+                    Engine::GetSingleton()->Meet(a, b);
+                    if (Engine::GetSingleton()->HasState(a)) Engine::GetSingleton()->TriggerCue(a, b->GetFormID(), 0.5f);
+                };
+                for (auto* b : actors) with(b);
+                with(player);
             }
             if (!actors.empty()) g_cursor = (g_cursor + n) % actors.size();
             UpdateActor(player, now);
@@ -791,6 +769,7 @@ namespace Animus::Psyche::Runtime
             SkyrimNet::Signs::Refresh();
             SkyrimNet::Actions::Refresh();
             SkyrimNet::Memories::Flush();
+            SkyrimNet::Conversations::Tick();
             SkoomingSkyrim::Tick();
         }
     }
@@ -801,13 +780,7 @@ namespace Animus::Psyche::Runtime
         if (!a_intfc->OpenRecord('PSRT', 3)) return;
         a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_firstPlayerRank.size()));
         for (auto& [id, r] : g_firstPlayerRank) { a_intfc->WriteRecordData(id); a_intfc->WriteRecordData(r); }
-        a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_watches.size()));
-        for (auto& [v, t] : g_watches) {
-            const auto len = static_cast<std::uint32_t>(v.size());
-            a_intfc->WriteRecordData(len);
-            a_intfc->WriteRecordData(v.data(), len);
-            a_intfc->WriteRecordData(t);
-        }
+        a_intfc->WriteRecordData(std::uint32_t{ 0 });  // was a list of watches; LoadRecord still skips it
         a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_ownedLegacy.size()));
         for (auto& [a, f] : g_ownedLegacy) { a_intfc->WriteRecordData(a); a_intfc->WriteRecordData(f); }
         a_intfc->WriteRecordData(static_cast<std::uint8_t>(g_helgenLogged ? 1 : 0));
@@ -821,7 +794,6 @@ namespace Animus::Psyche::Runtime
         if (a_type != 'PSRT') return false;
         std::scoped_lock lk(g_lock);
         g_firstPlayerRank.clear();
-        g_watches.clear();
         g_helgenLogged = false;
         g_siegeCity    = 0;
         g_battlesLogged.clear();
@@ -842,7 +814,6 @@ namespace Animus::Psyche::Runtime
             if (len) a_intfc->ReadRecordData(v.data(), len);
             float t = 0.0f;
             a_intfc->ReadRecordData(t);
-            g_watches.emplace_back(v, t);
         }
         if (a_version >= 2) {
             a_intfc->ReadRecordData(n);
@@ -871,10 +842,7 @@ namespace Animus::Psyche::Runtime
     {
         std::scoped_lock lk(g_lock);
         g_firstPlayerRank.clear();
-        g_watches.clear();
-        g_lastVector.clear();
-        g_lastNudge.clear();
-        g_nudgeTime.clear();
+        g_hintTime.clear();
         g_lastRank.clear();
         g_intoxicated.clear();
         g_triggered.clear();

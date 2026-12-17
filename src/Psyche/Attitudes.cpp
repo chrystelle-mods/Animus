@@ -297,6 +297,8 @@ namespace Animus::Psyche::Attitudes
         return Clamp1(1.0f - (1.0f - a_patience) * m);
     }
 
+    float Offence(bool a_towardPlayer) { return Multiplier(ValueFor(Cfg().irritable, Cfg().irritableYou, a_towardPlayer)); }
+
     float Outsider(RE::Actor* a_actor, RE::Actor* a_target)
     {
         if (!a_actor || !a_target || a_actor == a_target) return 0.0f;

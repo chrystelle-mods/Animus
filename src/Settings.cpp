@@ -126,8 +126,8 @@ namespace Animus::Settings
                 s.sameSexPercent     = std::clamp(p->value("sameSexPercent", s.sameSexPercent), 0, 100);
                 s.bisexualPercent    = std::clamp(p->value("bisexualPercent", s.bisexualPercent), 0, 100);
                 s.useBodyGender      = p->value("useBodyGender", s.useBodyGender);
-                s.snPulls            = p->value("snPulls", s.snPulls);
                 s.snMemories         = p->value("snMemories", s.snMemories);
+                s.snConversations    = p->value("snConversations", s.snConversations);
                 s.snNudges           = std::clamp(p->value("snNudges", s.snNudges), 0, 3);
                 s.snSubstanceActions = p->value("snSubstanceActions", s.snSubstanceActions);
                 s.snBuying           = p->value("snBuying", s.snBuying);
@@ -193,7 +193,7 @@ namespace Animus::Settings
             j["psyche"]         = {
                 { "sameSexPercent", s.sameSexPercent }, { "bisexualPercent", s.bisexualPercent },
                 { "useBodyGender", s.useBodyGender },
-                { "snPulls", s.snPulls }, { "snMemories", s.snMemories },
+                { "snMemories", s.snMemories }, { "snConversations", s.snConversations },
                 { "snNudges", s.snNudges }, { "snSubstanceActions", s.snSubstanceActions }, { "snBuying", s.snBuying }, { "snAskPlayer", s.snAskPlayer },
                 { "snOnTheHouse", s.snOnTheHouse }, { "snShortLivedEvents", s.snShortLivedEvents },
                 { "snChoices", s.snChoices }, { "snChoicesTalk", s.snChoicesTalk }, { "snChoicesTyping", s.snChoicesTyping },

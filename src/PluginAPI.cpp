@@ -46,7 +46,7 @@ namespace
     // The concrete interface. A THIN export layer: every method forwards to AddictionManager, the same
     // singleton src/Papyrus.cpp's API_* natives call — no logic of its own. Main-thread only (documented
     // in the shipped header): these touch the manager, player, and magic effects.
-    class AnimusAPIImpl final : public AnimusAPI::IVAnimus6
+    class AnimusAPIImpl final : public AnimusAPI::IVAnimus7
     {
     public:
         std::uint32_t GetVersion() override { return AnimusAPI::kInterfaceVersionLatest; }
@@ -162,7 +162,7 @@ namespace
             auto d = Psyche::ParseMood(S(dim));
             return a && d ? Psyche::ToPublic(E()->GetMood(a).Get(*d)) : 50.0f;
         }
-        float GetVector(RE::Actor* a, const char* v, RE::Actor* t, bool baseline) override { return a ? E()->Vector(a, S(v), t, baseline) : 50.0f; }
+        float Reserved1(RE::Actor*, const char*, RE::Actor*, bool) override { return 50.0f; }
         float GetAttraction(RE::Actor* a, RE::Actor* t) override { return E()->Attraction(a, t) * 100.0f; }
         float GetInterest(RE::Actor* a, RE::Actor* t) override { return E()->Interest(a, t) * 100.0f; }
         float GetArousal(RE::Actor* a) override { return a ? E()->Arousal(a) * 100.0f : 0.0f; }
@@ -173,28 +173,12 @@ namespace
         {
             auto k = Psyche::ParseIdKind(S(kind));
             if (!a || !k) return false;
-            for (const auto& e : E()->IdEntries(a)) {
-                if (e.kind == *k && (!target || e.target == target)) return true;
-            }
-            return false;
+            return E()->HasFeeling(a, *k, target);
         }
         void NotifyActorUse(RE::Actor* a, const char* sub, float amount) override { E()->NotifyUse(a, S(sub), amount); }
         void ReportGameEvent(const char* type, RE::Actor* subject, RE::Actor* cause, float strength) override
         {
-            if (!subject) return;
-            const auto t = Psyche::Normalize(S(type));
-            const float s = std::clamp(strength, 0.0f, 3.0f);
-            if (t == "attack") E()->NoteAttacked(subject, cause);
-            else if (t == "insult" || t == "humiliation") E()->AddShift(subject, -0.2f * s, 0.3f * s, -0.3f * s);
-            else if (t == "gift") E()->AddShift(subject, 0.3f * s, 0.0f, 0.1f * s);
-            else if (t == "help" || t == "healed") E()->AddShift(subject, 0.2f * s, -0.1f * s, 0.1f * s);
-            else if (t == "trade") E()->AddShift(subject, 0.1f * s, 0.0f, 0.0f);
-            else if (t == "theft" || t == "robbed") E()->AddShift(subject, -0.2f * s, 0.2f * s, -0.2f * s);
-            else if (t == "rescue") E()->NoteRescue(subject, cause);
-            else if (t == "betrayal" && cause) E()->BondToGrudge(subject, cause->GetFormID(), "betrayed");
-            else if (t == "scene" || t == "consensualscene") E()->AddShift(subject, 0.3f * s, -0.3f * s, 0.0f);
-            else if (t == "victim" || t == "victimscene") E()->AddStress(subject, 0.7f * std::min(s, 1.0f), cause ? cause->GetFormID() : 0, "victim");
-            else if (t == "pregnant" || t == "pregnancy") E()->AddShift(subject, 0.1f * s, 0.1f * s, 0.0f);
+            E()->Report(S(type), subject, cause, strength);
         }
         void AddStress(RE::Actor* a, float amount, std::uint32_t cue) override { E()->AddStress(a, std::clamp(amount, 0.0f, 100.0f) / 100.0f, cue); }
         void AddIdEntry(RE::Actor* a, const char* kind, std::uint32_t target, float strength, const char* vis) override
@@ -234,6 +218,15 @@ namespace
         float GetFrustration(RE::Actor* a) override { return E()->Frustration(a) * 100.0f; }
         void  HoldFace(RE::Actor* a, float seconds) override { Face::Hold(a, seconds); }
         void  PlayDrinkIdle(RE::Actor* a) override { DrinkIdle::Play(a); }
+        float GetDisposition(RE::Actor* a, RE::Actor* target) override { return E()->Disposition(a, target) * 100.0f; }
+        void  AddDisposition(RE::Actor* a, std::uint32_t target, float weight, const char* sentence, const char* vis) override
+        {
+            Psyche::Reason r;
+            r.weight     = std::clamp(weight, -100.0f, 100.0f) / 100.0f;
+            r.note       = Psyche::Shorten(S(sentence));
+            r.visibility = Psyche::ParseVisibility(S(vis)).value_or(Psyche::Visibility::Private);
+            E()->AddDisposition(a, target, std::move(r));
+        }
         void  NotifyOffscreenSex(RE::Actor* const* actors, std::uint32_t count, RE::Actor* victim) override
         {
             if (actors) Psyche::Scenes::ReportOffscreen({ actors, actors + count }, victim);

@@ -7,7 +7,7 @@ namespace SKSE
     class SerializationInterface;
 }
 
-// Game-facing glue for Psyche: event sinks, the slow tick, condition factions, vector watches.
+// Game-facing glue for Psyche: event sinks, the slow tick, condition factions.
 namespace Animus::Psyche::Runtime
 {
     void OnPostLoad();
@@ -17,8 +17,6 @@ namespace Animus::Psyche::Runtime
     // A consumable was used by an actor (the cast sink calls this for the player and NPCs).
     void OnConsume(RE::Actor* a_actor, RE::AlchemyItem* a_item);
     void OnConsume(RE::Actor* a_actor, RE::IngredientItem* a_item);  // eaten, matched by keyword only
-
-    void WatchVector(const std::string& a_vector, float a_threshold);
 
     // Did this NPC's relationship rank toward the player change since Animus first saw them?
     bool PlayerRankChanged(RE::Actor* a_actor, float& a_from, float& a_to);

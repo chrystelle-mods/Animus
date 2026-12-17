@@ -45,8 +45,8 @@ namespace Animus::Settings
         int   bisexualPercent     = 10;    // % attracted to both
         bool  useBodyGender       = true;  // Use SoS / TNG gender
         // SkyrimNet
-        bool  snPulls             = true;
         bool  snMemories          = true;  // lasting feelings saved as memories
+        bool  snConversations     = true;  // what was said can change how NPCs feel about someone
         int   snNudges            = 2;     // 0 Off, 1 Rare, 2 Normal, 3 Often
         bool  snSubstanceActions  = true;  // NPCs can choose to drink, smoke or take something
         bool  snBuying            = true;  // ...and buy it from a merchant nearby

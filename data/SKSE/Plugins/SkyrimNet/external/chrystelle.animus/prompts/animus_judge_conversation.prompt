@@ -1,0 +1,25 @@
+{# Animus disposition: after a conversation, what the NPC will still hold for or against the other person
+   (src/SkyrimNet/Conversations.cpp). Context: npcName, otherName, lines (who, text; oldest first).
+   What the NPC already feels is left out on purpose: the question is only what the other person did. #}
+[ system ]
+You judge one finished conversation in a Skyrim role-play. Decide whether {{ otherName }} said or did anything that {{ npcName }} would still remember a month from now when thinking of {{ otherName }}.
+
+# Rules
+- Judge only what {{ otherName }} said or did. How {{ npcName }} talks is not evidence: cold, rude or flirtatious words from {{ npcName }} count for nothing.
+- Almost every conversation leaves nothing. Small talk, questions, trade, directions, ordinary politeness and mild rudeness are forgotten: answer false.
+- Remembered: a real insult or humiliation, a threat, a betrayed secret, a lie found out, a sincere apology, real comfort, a promise that matters, unusual kindness, standing up for them.
+- If {{ otherName }} did both good and bad, judge what would stay with {{ npcName }} in the end.
+- weight, from -60 to 60: 10 to 20 is a small thing they would still mention, 25 to 40 is a clear hurt or kindness, above 40 is something they would never forget. Negative is bad.
+- sentence: what {{ otherName }} did, in {{ npcName }}'s own words, first person, past tense, one sentence of at most 20 words. Name {{ otherName }}. Only what happened in this conversation.
+- Write the sentence in the language of the conversation.
+- Reply with one JSON object and nothing else: {"remember": false} or {"remember": true, "weight": -25, "sentence": "..."}
+[ end system ]
+
+[ user ]
+# The conversation, oldest first
+{% for line in lines %}
+{{ line.who }}: {{ line.text }}
+{% endfor %}
+
+Would {{ npcName }} still remember something {{ otherName }} did here in a month? Answer as JSON.
+[ end user ]
